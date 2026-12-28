@@ -60,6 +60,9 @@ function checkDefault(){
   assert.equal(items.primaryValue.textContent,'27.10');
   assert.equal(items.rateUnit.textContent,'GiB required');
   assert.equal(items.metricValue.textContent,'25.03 GiB');
+  assert.equal(items.roomNow.textContent,'12.90 GiB free');
+  assert.equal(items.cacheNow.textContent,'40.0 MiB cache');
+  assert.equal(items.bandwidthNow.textContent,'17.2 GB/s effective');
   assert.equal(items.caution.hidden,true);
   assert.equal(items.timing.attrs['aria-pressed'],'false');
   assert.equal(items.timeTitle.textContent,'Memory by component');
@@ -74,6 +77,35 @@ function checkTiming(){
   assert.equal(items.timeTitle.textContent,'Simulated time per token');
 }
 checkDefault();
+// The short contexts round to the same total. The cache readout should still change.
+for(const [tokens,mib,required] of [[363,'3.5','27.07'],[1024,'10.0','27.07'],[4096,'40.0','27.10'],
+  [16384,'160.0','27.22'],[32768,'320.0','27.37'],[131072,'1280.0','28.31'],[524288,'5120.0','32.06']]){
+  items.context.value=tokens;items.context.hooks.change();
+  assert.equal(items.cacheNow.textContent,mib+' MiB cache');
+  assert.equal(items.primaryValue.textContent,required);
+  assert.equal(items.metricValue.textContent,'25.03 GiB');
+  assert.equal(items.bandwidthNow.textContent,'17.2 GB/s effective');
+}
+assert.equal(items.bytes.textContent,'4.38 GB');
+selectMix('iq3');
+assert.equal(items.fit.textContent,'Over capacity');
+items.reset.click();
+// The slider controls transfer time even when the timing column is hidden.
+for(const [pct,bw,rate] of [[35,'8.6','2.48'],[95,'23.3','6.51']]){
+  items.util.value=pct;items.util.hooks.input();
+  assert.equal(items.bandwidthNow.textContent,bw+' GB/s effective');
+  assert.equal(items.bw.textContent,bw+' GB/s');
+  assert.equal(items.util.attrs['aria-valuetext'],pct+' percent, '+items.bandwidthNow.textContent);
+  assert.equal(items.primaryValue.textContent,'27.10');
+  assert.equal(items.roomNow.textContent,'12.90 GiB free');
+  assert.equal(items.bytes.textContent,'3.31 GB');
+  items.timing.click();
+  assert.equal(items.primaryValue.textContent,rate);
+  items.timing.click();
+}
+assert.equal(items.io24.textContent,'648.8');
+items.reset.click();
+checkDefault();
 assert(html.includes('98,976') && html.includes('29,112'));
 assert(html.includes('/hardware/results/replay.txt'));
 assert(fs.existsSync(__dirname+'/docs/mistral-5-nano-memory.mp4'));
@@ -87,6 +119,7 @@ assert.equal(items.fit.textContent,'Over capacity');
 assert.equal(items.ssdLink.hidden,false);
 assert.equal(items.primaryValue.textContent,'27.10');
 assert.equal(items.spare.textContent,'3.10 GiB short');
+assert.equal(items.roomNow.textContent,'3.10 GiB short');
 assert.equal(items.plot.style['--limit'],'37.5%');
 assert.equal((items.rows.innerHTML.match(/class="extra"/g)||[]).length,4);
 selectMix('iq1');
@@ -132,6 +165,7 @@ items.peak.value='paper';items.peak.hooks.change();
 assert.match(items.hwline.textContent,/34\.00 GB\/s peak \(paper bandwidth\)/);
 assert.equal(items.primaryValue.textContent,'6.53');
 assert.equal(items.bw.textContent,'23.8 GB/s');
+assert.equal(items.bandwidthNow.textContent,'23.8 GB/s effective');
 assert.equal(box.simulate('iq2',box.settings()).cycles,38287664);
 items.reserve.value='0';items.reserve.hooks.change();
 assert.equal(items.primaryValue.textContent,'6.64');

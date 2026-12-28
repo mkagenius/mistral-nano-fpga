@@ -21,9 +21,11 @@ def generate():
         data['sets'][mix]={}
         for ctx in (363,1024,4096,16384,32768,131072,524288):
             c,state,read,experts=inventory(mix,ctx)
+            jobs=workload(mix,ctx)
+            attention=sum(j.capacity for j in jobs if j.name=='attention state')
             groups=Counter((j.phase,j.group,j.traffic,j.macs,j.unpack,j.tiles)
-                           for j in workload(mix,ctx) if j.traffic)
-            data['sets'][mix][ctx]={'cap':c,'cache':state,'read':read,'experts':experts,
+                           for j in jobs if j.traffic)
+            data['sets'][mix][ctx]={'cap':c,'cache':state,'attention':attention,'read':read,'experts':experts,
                                     'jobs':[[*key,n] for key,n in groups.items()]}
     html=(HERE/'template.html').read_text()
     # Embed the fonts and all three photos so the simulator works offline.
