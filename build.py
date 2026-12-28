@@ -1,4 +1,5 @@
 """Write the offline interface using the exact same event inventory as the CLI."""
+from base64 import b64encode
 from collections import Counter
 import json
 from design import HERE,MIXES
@@ -15,7 +16,13 @@ def generate():
             data['sets'][mix][ctx]={'cap':c,'cache':state,'read':read,'experts':experts,
                                     'jobs':[[*key,n] for key,n in groups.items()]}
     html=(HERE/'template.html').read_text()
-    assert html.count('/*DATA*/')==1
+    # Keep the simulator portable. Neither the fonts nor the photo require network access.
+    assets=HERE/'assets'
+    for token in ('/*DATA*/','/*TYPE*/','{{DEMO}}'):
+        assert html.count(token)==1, token
+    html=html.replace('/*TYPE*/',(assets/'typography.css').read_text(encoding='utf-8'))
+    photo=b64encode((assets/'hummingbird-demo.jpg').read_bytes()).decode('ascii')
+    html=html.replace('{{DEMO}}','data:image/jpeg;base64,'+photo)
     html=html.replace('/*DATA*/',json.dumps(data,separators=(',',':')))
     (HERE/'docs').mkdir(exist_ok=True)
     (HERE/'docs/index.html').write_text(html, encoding='utf-8')

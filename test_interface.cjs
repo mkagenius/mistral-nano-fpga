@@ -3,7 +3,7 @@ const fs = require('node:fs'),vm = require('node:vm'),assert = require('node:ass
 const html = fs.readFileSync(__dirname+'/docs/index.html','utf8');
 const script = html.split('<script>')[1].split('</script>')[0];
 class NodeStub {
-  constructor(id){this.id=id;this.dataset={};this.style={};this.classList={toggle(){}};this.hooks={};this.attrs={};this.children=[]}
+  constructor(id){this.id=id;this.dataset={};this.style={setProperty(k,v){this[k]=v}};this.classList={toggle(){}};this.hooks={};this.attrs={};this.children=[]}
   setAttribute(key,value){this.attrs[key]=value}
   appendChild(child){this.children.push(child)}
   addEventListener(name,fn){this.hooks[name]=fn}
@@ -19,7 +19,7 @@ const buttons = ['24','40','64'].map(n=>Object.assign(new NodeStub(''),{dataset:
 let exportBlob = null;
 const document = {
   body:new NodeStub('body'),createElement:tag=>new NodeStub(tag),
-  querySelectorAll:q=>q==='[data-ram]'?buttons:[items.context,items.mix,items.mac,items.dec,items.layout,items.reserve],
+  querySelectorAll:q=>q==='[data-ram]'?buttons:[items.context,items.mac,items.dec,items.layout,items.reserve],
   getElementById:id=>items[id]
 };
 const box=vm.createContext({document,Blob,URL:{createObjectURL:b=>{exportBlob=b;return 'download'},revokeObjectURL(){}},setTimeout:fn=>fn()});
@@ -29,12 +29,32 @@ assert.equal(items.spare.textContent,'12.90 GiB free');
 items.board.hooks.click({target:buttons[0]});
 assert.equal(items.fit.textContent,'Over capacity');
 assert.equal(items.speed.textContent,'—');
-items.mix.value='iq1';items.mix.hooks.change();
+assert.equal(items.plot.style['--limit'],'37.5%');
+assert.equal((items.rows.innerHTML.match(/class="extra"/g)||[]).length,4);
+const selectMix=id=>items.rows.hooks.click({target:{closest:()=>({dataset:{id}})},detail:1});
+selectMix('iq1');
 assert.equal(items.speed.textContent,'5.07');
 items.util.value=60;items.util.hooks.input();
 assert.equal(items.pct.textContent,'60%');
 items.reset.click();
 assert.equal(items.speed.textContent,'4.91');
+assert.equal(items.plot.style['--limit'],'62.5%');
+assert.equal(items.advanced.hidden,true);
+items.tune.click();
+assert.equal(items.advanced.hidden,false);
+assert.equal(items.tune.attrs['aria-expanded'],'true');
+selectMix('iq2h');
+assert.equal(items.speed.textContent,'5.57');
+assert.equal(items.spare.textContent,'13.65 GiB free');
+items.board.hooks.click({target:buttons[2]});
+assert.equal(items.plot.style['--limit'],'100%');
+assert(!items.rows.innerHTML.includes('class="extra"'));
+items.reset.click();
+assert.equal(items.advanced.hidden,true);
+assert.equal(items.tune.attrs['aria-expanded'],'false');
+assert.equal(items.speed.textContent,'4.91');
+assert(html.includes('data:image/jpeg;base64,')&&html.includes('data:font/woff;base64,'));
+assert(html.includes('https://doi.org/10.1145/3748173.3779189'));
 items.save.click();
 assert(exportBlob && exportBlob.size>200);
 const scenarios=fs.readFileSync(__dirname+'/results/scenarios.csv','utf8').trim().split(/\r?\n/);
