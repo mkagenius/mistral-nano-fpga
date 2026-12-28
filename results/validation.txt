@@ -1,0 +1,38 @@
+Local CPU verification · 28 December 2026
+Command   python3 reproduce.py --full
+v24.24.0
+c++ (Debian 14.2.0-19) 14.2.0
+
+Python 3.12.16 / NumPy 2.3.5 / x86_64
+Single synthetic decode step, 4,095 prior tokens, seed 7. No trained weights.
+PASS  All 450 CSV rows reproduced
+PASS  1,103 consecutive trace events reproduced
+test_numerical_read_ledger (test_lab.Decode.test_numerical_read_ledger) ... ok
+test_packed_blocks (test_lab.Decode.test_packed_blocks) ... ok
+test_shapes (test_lab.Decode.test_shapes) ... ok
+test_cache (test_lab.Timing.test_cache) ... ok
+test_perfetto (test_lab.Timing.test_perfetto) ... ok
+test_placement (test_lab.Timing.test_placement) ... ok
+test_reservation (test_lab.Timing.test_reservation) ... ok
+test_sizing (test_lab.Timing.test_sizing) ... ok
+test_speed_controls (test_lab.Timing.test_speed_controls) ... ok
+iq2_xxs    1,048,576 values matched
+q4_0         131,072 values matched
+q8_0         131,072 values matched
+mxfp4        131,072 values matched
+iq1_s      1,048,576 values matched
+iq3_xxs    1,048,576 values matched
+All 3,538,944 values matched.
+Controls, export and all 450 reference cases passed.
+mix     board   total GiB    bytes/token        cycles     tok/s
+iq1       24      21.852  3,202,643,708    49,297,036     5.07
+iq2       40      27.102  3,312,744,188    50,867,276     4.91
+iq2h      40      26.352  2,910,089,468    44,886,055     5.57
+iq3       40      37.602  3,532,945,148    56,135,756     4.45
+mx4       64      51.646  5,486,884,604    66,393,785     3.77
+PASS  iq1    262,144 logits   3,103,712,448 matrix bytes   identical log
+PASS  iq2h   262,144 logits   2,811,158,208 matrix bytes   identical log
+PASS  iq2    262,144 logits   3,213,812,928 matrix bytes   identical log
+PASS  iq3    262,144 logits   3,434,013,888 matrix bytes   identical log
+PASS  mx4    262,144 logits   5,387,953,344 matrix bytes   identical log
+PASS  Validation finished. Timing remains an analytical projection.
