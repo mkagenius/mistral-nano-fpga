@@ -41,11 +41,39 @@ nav .byline{font-size:1.13rem;letter-spacing:-.05em;font-weight:700;gap:9px}
 nav .flex{gap:clamp(16px,2.5vw,34px)}
 nav .flex a:first-child{display:inline}
 nav .git{font-weight:700}
-.intro{display:grid;grid-template-columns:1.22fr 1fr;gap:6%;align-items:center;padding:38px 0 36px}
+.intro{display:grid;grid-template-columns:1.29fr 1fr;gap:6%;align-items:center;padding:25px 0 28px}
 h1{font-size:clamp(3rem,5.5vw,4.75rem);line-height:1;letter-spacing:-.06em}
 .intro p{font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.49;max-width:49ch;margin-top:21px;letter-spacing:-.02em;text-wrap:pretty}
-.photo{display:block;position:relative;aspect-ratio:2.05;overflow:hidden;background:#ebeeeb}
-.photo img{position:absolute;width:241%;height:auto;bottom:0;left:-24%}
+.heroFig{width:min(100%,360px);justify-self:center}
+.photo{display:block;position:relative;width:100%;aspect-ratio:999/761;overflow:hidden;cursor:zoom-in}
+.photo img{display:block;position:absolute;top:0;left:0;width:186.4865%;height:auto}
+.heroFig figcaption{align-items:baseline;flex-wrap:wrap;gap:5px 10px;line-height:1.4}
+.textbutton{font:inherit;color:var(--hot);text-decoration:underline;text-underline-offset:.21em}
+.sidePhoto{max-width:244px;margin-top:25px}
+.sidePhoto img{display:block;width:100%;height:auto}
+.sidePhoto figcaption{display:block;font-size:.835rem}
+#hardware .sidePhoto{max-width:194px}
+#figure{width:min(1160px,96vw);max-width:96vw;max-height:95vh;max-height:95dvh;padding:clamp(14px,2.2vw,30px);border:0;border-radius:6px;color:var(--ink);background:white}
+#figure::backdrop{background:#101716c7}
+body:has(#figure[open]){overflow:hidden}
+#figure h2{font-size:clamp(1.28rem,3vw,1.87rem)}
+#figure .row{margin-bottom:20px;gap:10px}
+#figure .row button{padding:6px 12px;border:1px solid var(--rule);border-radius:4px}
+#figure .view{overflow:auto;max-height:68vh}
+#figure img{display:block;width:100%;height:auto}
+#figure figcaption{display:block;line-height:1.55;margin-top:16px}
+#figure .wide{width:1863px;max-width:none;cursor:zoom-out}
+#figure .view button{display:block;width:100%;cursor:zoom-in}
+#figure .view button[aria-pressed=true]{width:auto}
+#figure .view button:focus-visible{outline-offset:-3px}
+#figure .small{margin-top:9px}
+@media(max-width:800px){
+ .sidePhoto{margin:0}
+ .plate{display:flex;justify-content:space-between;align-items:center;gap:14px}
+ .plate .sidePhoto,#hardware .sidePhoto{width:38%;max-width:155px;flex:none}
+ .sidePhoto figcaption{font-size:.8125rem}
+}
+@media(max-width:675px){.heroFig{width:min(92%,320px);margin:auto}.heroFig figcaption{font-size:.83rem}}
 figcaption{display:flex;justify-content:space-between;column-gap:8px;margin-top:9px}
 figcaption a{color:var(--ink)}
 #simulator,.breakdown,.article,footer{border-top:1px solid var(--ink)}
@@ -74,6 +102,7 @@ input[type=range]{display:block;accent-color:var(--ink);height:42px;width:100%;m
 #advanced:not([hidden]){display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:16px;background:var(--subtle);padding:18px;margin:20px 0}
 #advanced select{background-color:white}
 #advanced p{grid-column:1/-1}
+@media(min-width:801px){#advanced #busNote{grid-column:2/-1;align-self:center}}
 #hwline{margin-bottom:23px}
 .measure{display:grid;grid-template-columns:1fr 30%;gap:3.5%;align-items:start;margin-bottom:30px}
 .results{min-width:0}
@@ -189,7 +218,7 @@ footer{padding:22px 0 32px;font-size:.875rem;color:var(--muted)}
  .intro{display:block;padding:25px 0 20px}
  h1{font-size:clamp(2.56rem,10.9vw,3.4rem);line-height:1.025}
  .intro p{font-size:1.04rem;margin:14px 0 21px}
- .photo{aspect-ratio:2.15}figcaption{font-size:.8125rem}
+ figcaption{font-size:.8125rem}
  h2,.article h2,.breakdown h2{font-size:1.56rem}
  #simulator{padding-top:17px}
  .actions{gap:15px;font-size:.875rem}
@@ -237,7 +266,7 @@ footer{padding:22px 0 32px;font-size:.875rem;color:var(--muted)}
 @media(max-width:480px){
   .intro p{line-height:1.43}
   figcaption{display:block}
-  figcaption span::after{content:" · "}
+  .heroFig figcaption{display:flex}
   .plot button{line-height:1.3}
 }
 @media(max-width:355px){
@@ -260,15 +289,25 @@ footer{padding:22px 0 32px;font-size:.875rem;color:var(--muted)}
   <header class="intro">
     <div>
       <h1>Mistral 5 Nano<br>on an FPGA</h1>
-      <p>With 4,096 tokens of context, only <strong>IQ1</strong> fits in the <a href="#hardware">prototype’s 24&nbsp;GiB</a> of memory. At <strong>40&nbsp;GiB</strong>, four of the five formats we simulated fit. IQ2 needs 27.10&nbsp;GiB.</p>
+      <p>With 4,096 tokens of context and 2&nbsp;GiB reserved, only <strong>IQ1</strong> fits in the <a href="#hardware">prototype’s 24&nbsp;GiB</a> of memory. At <strong>40&nbsp;GiB</strong>, four of the five formats we simulated fit. IQ2 needs 27.10&nbsp;GiB.</p>
     </div>
-    <figure>
-      <a class="photo" href="https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM" aria-label="Watch Jindong Li's original Hummingbird+ demonstration">
-        <img src="{{DEMO}}" width="1280" height="720" alt="The green Hummingbird+ board with a black heatsink and a memory module, connected to a laptop.">
-      </a>
-      <figcaption><span>Hummingbird+ board</span><a href="https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM">Still from Jindong Li’s Qwen3 demo</a></figcaption>
+    <figure class="heroFig">
+      <button class="photo" id="viewBoard" aria-label="Open Figure 8 and its price table" aria-haspopup="dialog">
+        <img id="paperPhoto" src="{{FIG8}}" width="1863" height="870" alt="Hummingbird+ board with XCZU2CG at the center, a 16 GB SO-DIMM on the left and a 128 GB SSD on the right.">
+      </button>
+      <figcaption><span><a href="https://doi.org/10.1145/3748173.3779189">Li et al., Fig. 8</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><button class="textbutton" id="viewPrices" aria-haspopup="dialog">View price table</button></figcaption>
     </figure>
   </header>
+  <dialog id="figure" aria-labelledby="figureTitle">
+    <div class="row"><h2 id="figureTitle">Hummingbird+ bill of materials</h2><form method="dialog"><button autofocus>Close</button></form></div>
+    <figure>
+      <div class="view" id="pan">
+        <button id="zoom" aria-label="Toggle full resolution" aria-pressed="false"><img id="fullFigure" width="1863" height="870" alt="Figure 8. The two FPGA options cost $45 and $55. Memory is $20 plus $33, storage $17, other parts $10, fabrication and assembly $25. Total board cost is $150 or $160."></button>
+      </div>
+      <figcaption><a href="https://doi.org/10.1145/3748173.3779189">Hummingbird+</a>, Fig. 8, p. 243. © 2026 Jindong Li, Tenglong Li, Guobin Shen, Dongcheng Zhao, Qian Zhang and Yi Zeng, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Full figure extracted from the paper.</figcaption>
+    </figure>
+    <p class="small">Select the image to zoom. The photo shows the XCZU2CG option. The $45 price belongs to the XCZU3EG.</p>
+  </dialog>
   <section id="simulator" aria-labelledby="chartTitle">
     <div class="row">
       <h2 id="chartTitle">Which formats fit?</h2>
@@ -289,8 +328,9 @@ footer{padding:22px 0 32px;font-size:.875rem;color:var(--muted)}
       <label for="layout">Memory placement<select id="layout"><option value="hot">Balance frequent reads</option><option value="capacity">Split by capacity</option></select></label>
       <label for="mac">MACs per cycle<select id="mac"><option>32</option><option>64</option><option>128</option><option>256</option><option>512</option></select></label>
       <label for="dec">Unpacked weights/cycle<select id="dec"><option>16</option><option>32</option><option>64</option><option>128</option><option>256</option><option>512</option></select></label>
-      <label for="reserve">OS and scratch<select id="reserve"><option value="1">1 GiB</option><option value="2">2 GiB</option><option value="3">3 GiB</option><option value="4">4 GiB</option><option value="5">5 GiB</option></select></label>
-      <p class="small">The simulated core runs at 250 MHz. One MAC adds a product to an accumulator. The unpacker supplies the selected number of weights per cycle. Both rates are assumptions.</p>
+      <label for="reserve">OS and scratch<select id="reserve"><option value="0">0 GiB (bare metal)</option><option value="1">1 GiB</option><option value="2">2 GiB</option><option value="3">3 GiB</option><option value="4">4 GiB</option><option value="5">5 GiB</option></select></label>
+      <label for="peak">Peak bandwidth<select id="peak"><option value="base">Simulation default</option><option value="paper">34 GB/s (paper)</option></select></label>
+      <p class="small" id="busNote">The paper reports a 34 GB/s peak for its 24 GB board. The comparison assumes 17 GB/s per channel. The Nano core still uses an assumed 250 MHz clock. To model a bare-metal setup, set the OS reserve to zero.</p>
     </div>
     <p id="hwline" class="small"></p>
     <div class="measure">
@@ -335,16 +375,23 @@ footer{padding:22px 0 32px;font-size:.875rem;color:var(--muted)}
     </div>
   </section>
   <section class="article" id="hardware">
-    <h2>What did $50 buy?</h2>
+    <div class="plate">
+      <h2>What did $50 buy?</h2>
+      <figure class="sidePhoto">
+        <img src="{{FIG1}}" width="194" height="132" alt="Angled view of the Hummingbird+ board from Figure 1.">
+        <figcaption><a href="https://doi.org/10.1145/3748173.3779189">Li et al., Fig. 1</a> (detail), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+      </figure>
+    </div>
     <div class="copy">
-      <p><a href="https://adamgallas.github.io/">Jindong Li</a> quoted under $50 for the <strong>XCZU3EG chip</strong> alone. His team built a custom board with its own memory and a DIMM slot. On that board they measured <strong>18.5 tokens/s</strong> with four-bit Qwen3-30B-A3B. The <a href="https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM">original demonstration</a> shows the setup.</p>
-      <p>We used their memory layout as a starting point. We haven’t run Nano on their hardware. Li reports that the Qwen design already used all the configurable logic blocks, so even a model that fits in RAM could still need a different FPGA.</p>
+      <p>The authors paid <strong>$45 for the XCZU3EG chip</strong>. They estimated <strong>$150 for the complete 24 GB board</strong>. The <button class="textbutton" id="viewCost" aria-haspopup="dialog">price table in Figure 8</button> gives their supplier’s price. Mouser and Digi-Key list their own retail prices.</p>
+      <p>Memory cost $53, the SSD $17 and other parts $10. The team budgeted $25 per board for fabrication and assembly in a batch of 100. A one-off build could cost more. The Figure 8 photo shows the other option, an XCZU2CG chip at $55, for a $160 total.</p>
+      <p><a href="https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM">Jindong Li’s demo</a> reports 18.5 tokens/s for four-bit Qwen3-30B-A3B on the XCZU3EG. We simulated Nano with synthetic weights. Whether its logic fits on either chip remains untested.</p>
       <table aria-label="How the simulated boards relate to Hummingbird+"><tbody>
-        <tr><th scope="row">24 GiB</th><td>The closest match to the <a href="https://www.scilit.com/publications/b3383c5ad72ee9890828e8df5d054f45">published prototype</a>. We model 8 GiB on the board and a 16 GiB module.</td></tr>
-        <tr><th scope="row">40 GiB</th><td>The largest configuration Li describes, with 8 GiB on the board and a 32 GiB module.</td></tr>
-        <tr><th scope="row">64 GiB</th><td>A hypothetical redesign with two 32 GiB banks. It exceeds the original board’s expansion limit.</td></tr>
+        <tr><th scope="row">24 GiB</th><td>The paper’s prototype used 8 GB of onboard DDR4 and a 16 GB DDR4 SO-DIMM.</td></tr>
+        <tr><th scope="row">40 GiB</th><td>Section 7 describes expanding the same board with a 32 GB module. The $150 estimate covers the smaller module.</td></tr>
+        <tr><th scope="row">64 GiB</th><td>Two 32 GiB banks would need a different board.</td></tr>
       </tbody></table>
-      <p class="small">The authors describe installed RAM in GB. We interpret those capacities as binary GiB. We use decimal GB for data transfer.</p>
+      <p class="small">The simulator treats nominal RAM capacities as binary GiB and bandwidth as decimal GB/s. Under <a href="#simulator" id="showSettings">Hardware settings</a> you can compare the 24.53 GB/s baseline on the two smaller boards with the paper’s 34 GB/s peak. We assume equal channel speeds for that comparison.</p>
     </div>
   </section>
   <section class="article" id="evidence">
@@ -368,11 +415,18 @@ footer{padding:22px 0 32px;font-size:.875rem;color:var(--muted)}
     </div>
   </section>
   <section class="article" id="credits">
-    <h2>Original research</h2>
+    <div class="plate">
+      <h2>Original research</h2>
+      <figure class="sidePhoto">
+        <a href="https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM"><img src="{{DEMO}}" width="1280" height="720" alt="Watch Jindong Li’s original Qwen3 demonstration, showing the board connected to a laptop."></a>
+        <figcaption><a href="https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM">Jindong Li’s Qwen3 demo</a></figcaption>
+      </figure>
+    </div>
     <div class="copy">
       <p class="citation"><a href="https://doi.org/10.1145/3748173.3779189">Hummingbird+: Advancing FPGA-based LLM Deployment from Research Prototype to Edge Product</a></p>
       <p><a href="https://adamgallas.github.io/">Jindong Li</a>, Tenglong Li, Guobin Shen, Dongcheng Zhao, Qian Zhang and Yi Zeng. Institute of Automation, Chinese Academy of Sciences. <a href="https://wp.isfpga.org/program/">ACM/SIGDA FPGA 2026</a>, pp. 235–246.</p>
-      <p class="small">The photograph shows a detail from <a href="https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM">Jindong Li’s Qwen3 demonstration</a>. We developed this Nano simulator independently of <a href="https://github.com/adamgallas/fpga2027-ae-dsl">Li’s compiler</a>. The model dimensions come from <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">Mistral AI</a> and the packing formats from <a href="https://github.com/ggml-org/llama.cpp">GGML and llama.cpp</a>. <a href="https://x.com/crazyMLguy/status/2137376010249421069">@crazyMLguy’s post</a> prompted the experiment.</p>
+      <p class="small">Board photographs © 2026 Li et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We cropped the board details from Figures 1 and 8 on pp. 236 and 243. <a href="https://github.com/mkagenius/mistral-nano-fpga/tree/main/assets">Image credits and full figure</a>.</p>
+      <p class="small">We developed this Nano simulator independently of <a href="https://github.com/adamgallas/fpga2027-ae-dsl">Li’s compiler</a>. The model dimensions come from <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">Mistral AI</a> and the packing formats from <a href="https://github.com/ggml-org/llama.cpp">GGML and llama.cpp</a>. <a href="https://x.com/crazyMLguy/status/2137376010249421069">@crazyMLguy’s post</a> prompted the experiment.</p>
     </div>
   </section>
 </main>
@@ -389,11 +443,15 @@ function roundEven(x){
   return x-f===.5 ? f+(f%2) : Math.round(x);
 }
 function settings(){
-  return {ram,context:+$('context').value,eff:+$('util').value,mac:+$('mac').value,dec:+$('dec').value,reserve:+$('reserve').value,layout:$('layout').value};
+  return {ram,context:+$('context').value,eff:+$('util').value,mac:+$('mac').value,dec:+$('dec').value,reserve:+$('reserve').value,layout:$('layout').value,peak:$('peak').value};
+}
+function hardware(s){
+  const board=data.boards[s.ram];
+  return s.peak==='paper'?[board[0],board[1],17,17]:board;
 }
 function simulate(id,s){
   const {cap,cache,read,experts,jobs}=data.sets[id][s.context];
-  const [lo,hi,p0,p1]=data.boards[s.ram],bw=[p0*s.eff/100,p1*s.eff/100];
+  const [lo,hi,p0,p1]=hardware(s),bw=[p0*s.eff/100,p1*s.eff/100];
   const total=cap.reduce((a,b)=>a+b,0),need=total/G+s.reserve,spare=s.ram-need;
   const res={id,need,spare,weights:(total-cache)/G,state:cache/G,read,experts,fit:spare>=0,avail:bw[0]+bw[1],cycles:null,tps:null,ms:null};
   if(!res.fit)return res;
@@ -421,10 +479,10 @@ function simulate(id,s){
 }
 function update(){
   const s=settings(),id=$('mix').value,all=keys.map(k=>simulate(k,s)),o=all.find(r=>r.id===id);
-  const [n1,n2,b1,b2]=data.boards[ram],ok=o.fit;
+  const [n1,n2,b1,b2]=hardware(s),ok=o.fit;
   for(const b of document.querySelectorAll('[data-ram]'))b.setAttribute('aria-pressed',String(ram===+b.dataset.ram));
   const label=({24:'Prototype capacity',40:'Maximum expansion',64:'Hypothetical redesign'})[ram];
-  $('hwline').textContent=label+' ('+n1+' + '+n2+' GiB) · '+fmt(b1+b2,1)+' GB/s peak · Simulated with synthetic weights';
+  $('hwline').textContent=label+' ('+n1+' + '+n2+' GiB) · '+fmt(b1+b2,2)+' GB/s peak'+(s.peak==='paper'?' (paper bandwidth)':'')+' · Simulated with synthetic weights';
   $('pct').textContent=s.eff+'%';
   $('util').setAttribute('aria-valuetext',s.eff+' percent');
   $('which').textContent=names[id][0]+' · '+names[id][1]+'-bit head';
@@ -490,14 +548,36 @@ function bars(values,total,unit,labels){
     $('costs').appendChild(div);
   });
 }
+function setZoom(wide){
+  $('fullFigure').classList.toggle('wide',wide);
+  $('zoom').setAttribute('aria-pressed',String(wide));
+  $('pan').scrollLeft=0;
+  $('pan').scrollTop=0;
+}
+function showPaper(){
+  $('fullFigure').src=$('paperPhoto').src;
+  $('figure').showModal();
+  setZoom(false);
+}
+for(const id of ['viewPrices','viewCost','viewBoard'])$(id).addEventListener('click',showPaper);
+$('zoom').addEventListener('click',e=>{
+  const wide=$('zoom').getAttribute('aria-pressed')==='true';
+  const x=e.offsetX/$('fullFigure').clientWidth,y=e.offsetY/$('fullFigure').clientHeight;
+  setZoom(!wide);
+  if(!wide && e.detail){
+    $('pan').scrollLeft=x*$('fullFigure').clientWidth-$('pan').clientWidth/2;
+    $('pan').scrollTop=y*$('fullFigure').clientHeight-$('pan').clientHeight/2;
+  }
+});
 function advanced(open){
   $('advanced').hidden=!open;
   $('tune').setAttribute('aria-expanded',String(open));
 }
 $('tune').addEventListener('click',()=>advanced($('advanced').hidden));
+$('showSettings').addEventListener('click',()=>advanced(true));
 function reset(){
   ram=40;
-  for(const [k,v] of Object.entries({mix:'iq2',context:4096,util:70,mac:256,dec:256,layout:'hot',reserve:2}))$(k).value=v;
+  for(const [k,v] of Object.entries({mix:'iq2',context:4096,util:70,mac:256,dec:256,layout:'hot',reserve:2,peak:'base'}))$(k).value=v;
   advanced(false);
   update();
 }
@@ -511,8 +591,8 @@ document.querySelectorAll('select').forEach(s=>s.addEventListener('change',updat
 $('util').addEventListener('input',update);
 $('reset').addEventListener('click',reset);
 $('save').addEventListener('click',()=>{
-  const s=settings(),headers=['mix','board_gib','context_tokens','efficiency_pct','macs_per_cycle','weights_per_cycle','layout','reserve_gib','required_gib','spare_gib','traffic_bytes','fit','simulated_cycles','simulated_tokens_s'];
-  const lines=[headers,...keys.map(k=>{const o=simulate(k,s);return [k,ram,s.context,s.eff,s.mac,s.dec,s.layout,s.reserve,o.need,o.spare,o.read,o.fit,o.cycles??'',o.tps??''];})];
+  const s=settings(),headers=['mix','board_gib','context_tokens','efficiency_pct','macs_per_cycle','weights_per_cycle','layout','reserve_gib','required_gib','spare_gib','traffic_bytes','fit','simulated_cycles','simulated_tokens_s','peak_ps_gbs','peak_pl_gbs'];
+  const lines=[headers,...keys.map(k=>{const o=simulate(k,s);return [k,ram,s.context,s.eff,s.mac,s.dec,s.layout,s.reserve,o.need,o.spare,o.read,o.fit,o.cycles??'',o.tps??'',...hardware(s).slice(2)];})];
   const blob=new Blob([lines.map(r=>r.join(',')).join(String.fromCharCode(10))],{type:'text/csv'});
   const anchor=document.createElement('a');anchor.download='nano-'+ram+'GiB.csv';anchor.href=URL.createObjectURL(blob);
   document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(anchor.href),2000);

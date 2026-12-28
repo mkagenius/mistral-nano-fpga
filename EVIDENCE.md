@@ -26,6 +26,27 @@ Use the default command, `python3 simulate.py`. One token is decoded after 4,095
 
 The 4-bit head variant reads 402,653,184 fewer bytes from the output projection and 1,536 fewer from the embedding row. That is why it reaches 5.57 simulated tokens/s in the same setup. The trade-off in language quality has yet to be tested.
 
+## Using the bandwidth from the paper
+
+[Hummingbird+](https://doi.org/10.1145/3748173.3779189) reports a 34 GB/s peak for the two memory channels (§3.1). Its Qwen implementation divides weights equally between the two channels and uses a bare-metal setup (§6.2). Even half of Nano’s 25.03 GiB of IQ2 weights would exceed the 8 GiB processor-side memory. We instead distribute frequently read data first and let the larger module hold the excess. The simulator assumes we can implement that layout.
+
+The following runs change only the bandwidth setting and the reserve. We use 17 GB/s per channel as a simplifying assumption. With 70% efficiency, the combined limit is 23.8 GB/s. Applying that peak to 40 GiB extrapolates from the 24 GB board. The paper notes that module rank can affect speed (§6.1). We keep the independent Nano timing model at 250 MHz.
+
+| IQ2 at 4,096 tokens | Reserve | Total required | Modelled cycles | Simulated tokens/s |
+|---|---:|---:|---:|---:|
+| 40 GiB, 24.528 GB/s peak | 2 GiB | 27.10 GiB | 50,867,276 | 4.91 |
+| 40 GiB, 34 GB/s peak | 2 GiB | 27.10 GiB | 38,287,664 | 6.53 |
+| 40 GiB, 34 GB/s peak | 0 GiB | 25.10 GiB | 37,640,304 | 6.64 |
+| 24 GiB, 34 GB/s peak | 0 GiB | 25.10 GiB | — | Does not fit |
+
+```sh
+python3 simulate.py --mix iq2 --board 40 --context 4096 --efficiency 70 --peak-ps 17 --peak-pl 17 --reserve-gib 2
+python3 simulate.py --mix iq2 --board 40 --context 4096 --efficiency 70 --peak-ps 17 --peak-pl 17 --reserve-gib 0
+python3 simulate.py --mix iq2 --board 24 --context 4096 --efficiency 70 --peak-ps 17 --peak-pl 17 --reserve-gib 0
+```
+
+Removing the reserve makes more space for frequently read data on the smaller bank. That is why the model projects a small throughput gain. At 24 GiB, even the 4-bit head variant requires 24.35 GiB with a zero reserve. The [authors’ price table](assets/hummingbird-fig8.jpg) covers the 24 GB assembly. Footnote 1 identifies the FPGA cost as the authors’ supplier price, separate from Mouser and Digi-Key listings. Footnote 2 bases the $25 fabrication and assembly estimate on 100 boards. These figures do not authenticate any third-party seller.
+
 ## How much the assumptions matter
 
 | Change to the default | Modelled tokens/s |

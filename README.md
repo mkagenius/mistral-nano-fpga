@@ -8,15 +8,23 @@ This is an independent simulation using synthetic weights. It tests the dimensio
 
 ## How this compares with Hummingbird+
 
-[Jindong Li](https://adamgallas.github.io/) and colleagues demonstrated **Qwen3-30B-A3B**, reporting **18.5 decoded tokens/s** on a custom XCZU3EG board. We use the memory arrangement from that work as a starting point. We did not use their board, RTL, firmware or bitstream. Their measurement and the Nano projections concern different models and different implementations.
+[Jindong Li](https://adamgallas.github.io/) and colleagues ran **Qwen3-30B-A3B** on a custom XCZU3EG board. Table 5 of [Hummingbird+](https://doi.org/10.1145/3748173.3779189) reports **18 decoded tokens/s**. [Li’s demonstration](https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM) reports **18.5 tokens/s**. The Nano simulation uses the board’s memory capacities as a starting point. We did not run their board, RTL, firmware or bitstream.
 
 | Scenario | Published evidence | What the simulator does |
 |---|---|---|
-| 24 GiB | The [paper abstract](https://www.scilit.com/publications/b3383c5ad72ee9890828e8df5d054f45) describes a 24 GB prototype. | Models 8 + 16 GiB. This is the closest capacity match. The split follows from the 8 GB fixed memory reported by Li. |
-| 40 GiB | [Li’s board description](https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM) lists 8 GB LPDDR and a slot accepting 8 to 32 GB. | Models the upper end, 8 + 32 GiB. We have no Nano benchmark on that configuration. |
+| 24 GiB | Section 3.1 and Figure 8 show 8 GB onboard DDR4 and a 16 GB DDR4 SO-DIMM. | Models the prototype’s 8 + 16 GiB. At 4,096 tokens, IQ2 exceeds capacity even with no OS reserve. |
+| 40 GiB | Section 7 describes installing a 32 GB SO-DIMM on the same board. | Models the 8 + 32 GiB expansion. IQ2 fits in RAM. Whether the FPGA has enough logic is unknown. |
 | 64 GiB | This exceeds the published board range. | Proposes 32 + 32 GiB on a redesigned board. Memory support and layout require engineering validation. |
 
-The paper and author use “GB” for installed memory. The presets interpret nominal DRAM sizes as GiB. The 250 MHz core, memory rates, 256 MACs/cycle, unpacking throughput and 70% bus efficiency are assumptions. Li reported 100% use of configurable logic blocks with the Qwen design. Fitting the Nano datapath is a separate challenge. The author’s sub-$50 figure refers to the FPGA chip alone. This study provides no price or procurement claim for a complete system.
+The presets interpret nominal DRAM sizes in GB as GiB. The paper reports a combined peak of **34 GB/s**, clocks of 266 and 532 MHz and a bare-metal Qwen implementation (§§3.1–3.2, 6.2). Our original baseline assumes 24.528 GB/s on the two smaller boards, a 250 MHz core, 256 MACs and 256 unpacked weights per cycle, 70% bus efficiency and a 2 GiB reserve. Select **Hardware settings → Peak bandwidth → 34 GB/s (paper)** to change the memory rate while keeping the other assumptions fixed. The [worked comparison](EVIDENCE.md#using-the-bandwidth-from-the-paper) also tests a zero reserve.
+
+### What the $50 figure covers
+
+The authors paid their supplier **$45 for the XCZU3EG**. Their 24 GB board totals **$150** in Figure 8. The photograph shows the alternative **XCZU2CG**, listed at $55 for the chip and $160 for the board. Both totals include $53 for memory, $17 for the SSD, $10 for other parts and $25 for PCB fabrication and assembly. The last figure assumes a 100-unit batch. The paper provides no one-off retail quote or price for the 40 GB upgrade.
+
+[![Figure 8. Hummingbird+ board and component prices, including the two supplier prices and the production assumption.](assets/hummingbird-fig8.jpg)](assets/hummingbird-fig8.jpg)
+
+Figure 8, p. 243 of [Hummingbird+](https://doi.org/10.1145/3748173.3779189). © 2026 Jindong Li, Tenglong Li, Guobin Shen, Dongcheng Zhao, Qian Zhang and Yi Zeng, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Complete figure cropped from the page. [Image credits and modifications](assets/README.md).
 
 ## Research credits
 
@@ -24,7 +32,7 @@ The original hardware work is **[Hummingbird+: Advancing FPGA-based LLM Deployme
 
 [Li’s separate Qwen compiler artifact](https://github.com/adamgallas/fpga2027-ae-dsl/tree/1e10027600108feaf4ddf45991af46e6ac4cdaf8) informed our investigation. The timing engine in this repository was built independently. Credit to [Mistral AI](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) for the architecture and to the [GGML and llama.cpp contributors](https://github.com/ggml-org/llama.cpp) for the model graph and packed formats. The [third-party notice](vendor/ggml-LICENSE.txt) covers the included lookup tables and scalar decoder routines. The [post by @crazyMLguy](https://x.com/crazyMLguy/status/2137376010249421069) drew our attention to the hardware work.
 
-The [board image](assets/hummingbird-demo.jpg) comes from [Jindong Li’s video demonstration](https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM). The page shows a close-up of the Qwen3 hardware from the video thumbnail. Image credit belongs to Li and the Hummingbird+ team. The [web fonts](assets/typography.css) include Fraunces, DM Sans and DM Mono subsets with the SIL Open Font License and author notices embedded.
+The simulator shows the authors’ board photographs from [Figure 1, p. 236](assets/hummingbird-fig1.png) and [Figure 8, p. 243](assets/hummingbird-fig8.jpg). Select the main photo to open the complete price table and zoom into its footnotes. The separate [demo thumbnail](assets/hummingbird-demo.jpg) comes from [Li’s video](https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM). The [web fonts](assets/typography.css) include Fraunces, DM Sans and DM Mono subsets with the SIL Open Font License and author notices embedded.
 
 ## How to inspect the evidence
 
@@ -113,7 +121,7 @@ Run `python3 build.py` after editing the interface or the event model. Commit bo
 
 ## How the timing model works
 
-The presets model hypothetical Zynq boards with two independent controllers. Board capacity uses binary GiB. Bus rates use decimal GB/s. The smaller boards assume one 32-bit 2,400 MT/s link plus a 64-bit 1,866 MT/s link. The 64 GiB proposal assumes two 64-bit 1,866 MT/s links. These are assumptions drawn from candidate interface limits. They are not confirmed clocks for the research board. Both channels are derated by the chosen efficiency.
+Board capacity uses binary GiB. Bus rates use decimal GB/s. The baseline on the smaller boards assumes one 32-bit 2,400 MT/s link plus a 64-bit 1,866 MT/s link. This differs from the published board, which uses four 16-bit DDR4 chips on the processor side and a 64-bit memory channel on the programmable logic side (§6.1). The 64 GiB proposal assumes two 64-bit 1,866 MT/s links. The optional 34 GB/s comparison assumes two equal 17 GB/s peaks. Both channels are derated by the chosen efficiency.
 
 The OS reserve comes out of processor RAM. The default layout stripes frequently read weights and state in proportion to peak bandwidth, constrained by available capacity. It then assigns expert matrices and finally the input embedding table. The comparison policy stripes everything by available capacity. Changing from the latter to the default increases IQ2 from 3.70 to 4.91 modelled tokens/s on the 40 GiB board. Fractional striping assumes a custom data layout. Final physical mapping and alignment will change the result.
 

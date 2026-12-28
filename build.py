@@ -16,13 +16,17 @@ def generate():
             data['sets'][mix][ctx]={'cap':c,'cache':state,'read':read,'experts':experts,
                                     'jobs':[[*key,n] for key,n in groups.items()]}
     html=(HERE/'template.html').read_text()
-    # Keep the simulator portable. Neither the fonts nor the photo require network access.
+    # Embed the fonts and all three photos so the simulator works offline.
     assets=HERE/'assets'
-    for token in ('/*DATA*/','/*TYPE*/','{{DEMO}}'):
+    photos={'{{DEMO}}':('hummingbird-demo.jpg','jpeg'),
+            '{{FIG1}}':('hummingbird-fig1.png','png'),
+            '{{FIG8}}':('hummingbird-fig8.jpg','jpeg')}
+    for token in ('/*DATA*/','/*TYPE*/',*photos):
         assert html.count(token)==1, token
     html=html.replace('/*TYPE*/',(assets/'typography.css').read_text(encoding='utf-8'))
-    photo=b64encode((assets/'hummingbird-demo.jpg').read_bytes()).decode('ascii')
-    html=html.replace('{{DEMO}}','data:image/jpeg;base64,'+photo)
+    for token,(name,format_) in photos.items():
+        photo=b64encode((assets/name).read_bytes()).decode('ascii')
+        html=html.replace(token,'data:image/'+format_+';base64,'+photo)
     html=html.replace('/*DATA*/',json.dumps(data,separators=(',',':')))
     (HERE/'docs').mkdir(exist_ok=True)
     (HERE/'docs/index.html').write_text(html, encoding='utf-8')

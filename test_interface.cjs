@@ -5,6 +5,8 @@ const script = html.split('<script>')[1].split('</script>')[0];
 class NodeStub {
   constructor(id){this.id=id;this.dataset={};this.style={setProperty(k,v){this[k]=v}};this.classList={toggle(){}};this.hooks={};this.attrs={};this.children=[]}
   setAttribute(key,value){this.attrs[key]=value}
+  getAttribute(key){return this.attrs[key]}
+  showModal(){this.open=true}
   appendChild(child){this.children.push(child)}
   addEventListener(name,fn){this.hooks[name]=fn}
   closest(){return this}
@@ -19,7 +21,7 @@ const buttons = ['24','40','64'].map(n=>Object.assign(new NodeStub(''),{dataset:
 let exportBlob = null;
 const document = {
   body:new NodeStub('body'),createElement:tag=>new NodeStub(tag),
-  querySelectorAll:q=>q==='[data-ram]'?buttons:[items.context,items.mac,items.dec,items.layout,items.reserve],
+  querySelectorAll:q=>q==='[data-ram]'?buttons:[items.context,items.mac,items.dec,items.layout,items.reserve,items.peak],
   getElementById:id=>items[id]
 };
 const box=vm.createContext({document,Blob,URL:{createObjectURL:b=>{exportBlob=b;return 'download'},revokeObjectURL(){}},setTimeout:fn=>fn()});
@@ -53,8 +55,50 @@ items.reset.click();
 assert.equal(items.advanced.hidden,true);
 assert.equal(items.tune.attrs['aria-expanded'],'false');
 assert.equal(items.speed.textContent,'4.91');
-assert(html.includes('data:image/jpeg;base64,')&&html.includes('data:font/woff;base64,'));
+items.showSettings.click();
+assert.equal(items.advanced.hidden,false);
+items.peak.value='paper';items.peak.hooks.change();
+assert.match(items.hwline.textContent,/34\.00 GB\/s peak \(paper bandwidth\)/);
+assert.equal(items.speed.textContent,'6.53');
+assert.equal(items.bw.textContent,'23.8 GB/s');
+assert.equal(box.simulate('iq2',box.settings()).cycles,38287664);
+items.reserve.value='0';items.reserve.hooks.change();
+assert.equal(items.speed.textContent,'6.64');
+assert.equal(items.spare.textContent,'14.90 GiB free');
+assert.equal(box.simulate('iq2',box.settings()).cycles,37640304);
+items.save.click();
+exportBlob.text().then(text=>{
+  const [header,...rows]=text.split('\n');
+  assert.match(header,/,peak_ps_gbs,peak_pl_gbs$/);
+  assert.equal(rows.length,5);
+  for(const row of rows)assert.match(row,/,17,17$/);
+}).catch(err=>{console.error(err);process.exitCode=1});
+items.board.hooks.click({target:buttons[0]});
+assert.equal(items.spare.textContent,'1.10 GiB short');
+assert.equal(items.speed.textContent,'—');
+selectMix('iq2h');
+assert.equal(items.spare.textContent,'0.35 GiB short');
+items.reset.click();
+assert.equal(items.peak.value,'base');
+assert.equal(+items.reserve.value,2);
+assert.equal(items.speed.textContent,'4.91');
+for(const [file,mime] of [['fig8.jpg','jpeg'],['fig1.png','png'],['demo.jpg','jpeg']]){
+  const data=fs.readFileSync(__dirname+'/assets/hummingbird-'+file).toString('base64');
+  assert(html.includes('data:image/'+mime+';base64,'+data));
+}
+assert(html.includes('data:font/woff;base64,'));
 assert(html.includes('https://doi.org/10.1145/3748173.3779189'));
+assert(html.includes('https://creativecommons.org/licenses/by/4.0/'));
+items.paperPhoto.src='figure8';
+for(const entry of [items.viewBoard,items.viewPrices,items.viewCost]){
+  items.figure.open=false;
+  entry.click();
+  assert.equal(items.figure.open,true);
+  assert.equal(items.fullFigure.src,'figure8');
+  assert.equal(items.zoom.attrs['aria-pressed'],'false');
+  items.zoom.hooks.click({detail:0});
+  assert.equal(items.zoom.attrs['aria-pressed'],'true');
+}
 items.save.click();
 assert(exportBlob && exportBlob.size>200);
 const scenarios=fs.readFileSync(__dirname+'/results/scenarios.csv','utf8').trim().split(/\r?\n/);
