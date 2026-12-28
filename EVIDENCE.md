@@ -1,0 +1,45 @@
+# Evidence for the Nano simulation
+
+[Simulator](https://mkagenius.github.io/mistral-nano-fpga/) · [Source and credits](README.md) · [Replay log](results/validation.txt)
+
+## What the tests establish
+
+| Claim | How to check it | Boundary |
+|---|---|---|
+| The model dimensions and operator order are represented. | Compare [text parameters](nano-config.json) with [Mistral’s configuration](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/params.json). Read [design.py](design.py) and [numeric.py](numeric.py). | The CPU step uses synthetic weights and history. Several vector and recurrent operations are approximations. |
+| Packed values decode as expected. | [verify_decoders.py](verify_decoders.py) compares the NumPy decoders with six [GGML reference functions](vendor/decoder_reference.cc) on 4,096 generated blocks per format. | Exact agreement concerns 3,538,944 tested scalar values. It says nothing about the accuracy of a trained, quantized model. |
+| The timing model counts the same active matrices as the numerical exercise. | [test_lab.py](test_lab.py) checks each active matrix by layer, role, element count and packed size. See the [IQ1](results/iq1.json), [IQ2](results/iq2.json), [IQ2 with smaller head](results/iq2h.json), [IQ3](results/iq3.json) and [MXFP4](results/mx4.json) logs. | Synthetic expert IDs select equal-sized matrices. Rearranging memory or adding a cache could change physical traffic. |
+| The estimates are reproducible. | [reproduce.py](reproduce.py) rebuilds [450 scenarios](results/scenarios.csv) and a [timing trace](results/trace.json). [The Node test](test_interface.cjs) compares the page’s calculations with Python in a simulated DOM. | Agreement confirms implementation consistency. Both use the same assumptions. |
+| The candidate FPGA can execute Nano at the projected speed. | **Unverified.** This would take synthesis, place and route, correct outputs on a board and measured bandwidth and latency. | We have no Nano FPGA measurement, synthesis report, price quote or power reading. |
+
+## Deriving the 40 GiB IQ2 result
+
+Use the default command, `python3 simulate.py`. One token is decoded after 4,095 synthetic positions. All bytes below use integer counts before rounding. Divide by 1,073,741,824 to obtain GiB.
+
+1. Each routed expert contains two matrices of 768 × 4,096 elements. The IQ2_XXS format uses 66 bytes per 256 weights. That makes **1,622,016 bytes per expert**.
+2. The model stores 28 × 512 experts, or **23,253,221,376 bytes**. Only 28 × 10 experts are active on one token, so the corresponding reads are **454,164,480 bytes**.
+3. The untied input and output matrices each contain 262,144 × 3,072 elements at 34 bytes per 32 Q8_0 weights. The output projection alone reads **855,638,016 bytes**. The single input row adds 3,264 bytes. Other active Q4_0 matrices read 1,904,007,168 bytes.
+4. The resulting **3,213,812,928 matrix bytes** are recorded in [the numerical log](results/iq2.json). Including state and auxiliary transfers gives **3,312,744,188 bytes per token** in the event simulation. These are payload counts. Bus beat rounding also affects the timing.
+5. All packed weights and auxiliary parameters take 26,878,951,996 bytes. Add 73,596,928 bytes of cache and state plus a 2 GiB reserve. The total is **27.1015 GiB**, leaving **12.8985 GiB** on the 40 GiB preset.
+6. Two hypothetical channels provide 9.600 and 14.928 GB/s peak. At 70% efficiency their combined sustained limit is **17.1696 GB/s**. Dividing by payload gives an optimistic 5.18 tokens/s. The event model also accounts for the bus split, tile rounding, unpacking, MACs, launch costs and pipeline drains.
+7. The [trace](results/trace.json) totals **50,867,276 modelled cycles**. At an assumed 250 MHz this is **203.469 ms**, or **4.91 tokens/s**. Neither the cycles nor that clock were measured on hardware.
+
+The 4-bit head variant reads 402,653,184 fewer bytes from the output projection and 1,536 fewer from the embedding row. That is why it reaches 5.57 simulated tokens/s in the same setup. The trade-off in language quality has yet to be tested.
+
+## How much the assumptions matter
+
+| Change to the default | Modelled tokens/s |
+|---|---:|
+| 60% bus efficiency | 4.22 |
+| 70% bus efficiency | 4.91 |
+| 84% bus efficiency | 5.88 |
+| 64 unpacked weights/cycle at 70% efficiency | 2.63 |
+| Split memory by available capacity instead of frequent reads at 70% efficiency | 3.70 |
+
+These scenarios are sensitivity checks. Confidence intervals require real measurements. The original Qwen result is a separate research demonstration. The hardware comparison in the [README](README.md#how-this-compares-with-hummingbird) explains the distinction.
+
+## Repeat or challenge the result
+
+Run the [setup commands](README.md#reproduce) and then `.venv/bin/python reproduce.py --full`. The replay uses temporary files. Floating-point kernels can vary with CPU and BLAS. It reports exact matches separately from equal traffic counts. The [saved transcript](results/validation.txt) records the environment used here. The 450-case CSV uses the 60%, 70% and 84% settings, five contexts, three boards, five mixes and two placement policies. Blank rates indicate insufficient resident memory.
+
+For hardware validation, the most useful first measurements would be simultaneous throughput on both memory controllers and sustained weights per cycle from an IQ2 decoder, followed by FPGA resource utilization for the recurrent attention kernel. A real checkpoint evaluation on representative prompts is needed to compare answer quality.

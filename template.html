@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mistral 5 Nano on an FPGA · Interactive simulation</title>
+<meta name="description" content="Test 24, 40 and 64 GiB memory layouts for Mistral 5 Nano. Compare five synthetic weight mixes, examine memory traffic and replay the numerical checks.">
+<meta name="theme-color" content="#113d38">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f6f2;--ink:#182827;--sub:#526561;--line:#dce3dc;--green:#096858;--mint:#a5f0cd;--blue:#83c9ee;--orange:#f4b073;--white:#fff;--muted:#eff3ef;--warn:#a5371c;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{margin:0;background:var(--paper);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{max-width:1120px;margin:auto;padding:26px 30px 36px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4.25vw,46px);letter-spacing:-.055em;line-height:1.1;font-weight:700}
+h2{font-size:18px;letter-spacing:-.035em;font-weight:660}
+small,.sub{color:var(--sub);font-size:13px}
+.kicker{font:600 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.105em;color:var(--green)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.identity{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.identity svg{width:21px;height:21px;stroke:var(--green);fill:none;stroke-width:1.6;stroke-linecap:round}
+.buttons{display:flex;flex-wrap:wrap;gap:7px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:white;border:1px solid #cbd7cd;border-radius:9px;min-height:42px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:550}
+button:hover,select:hover{border-color:var(--green)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #42a99e;outline-offset:2px}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.top{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;min-width:0}
+.options{display:flex;flex-direction:column;gap:18px}
+label,legend,.key{display:block;font-size:13px;font-weight:620;margin-bottom:7px;letter-spacing:.004em}
+select{width:100%;padding:10px;min-height:44px;font-weight:470}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+.segment{display:flex;gap:5px}
+.segment button{flex:1;min-width:0;padding:8px 2px}
+.segment button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.between{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+label.between{margin-bottom:4px}
+output{color:var(--green);font-weight:650}
+input[type=range]{width:100%;accent-color:var(--green);margin:3px 0;height:22px;cursor:pointer}
+.edge{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--sub)}
+details{border-top:1px solid var(--line);padding-top:13px}
+summary{cursor:pointer;font-weight:610;font-size:14px;color:var(--green)}
+.details{display:grid;gap:12px;margin-top:15px}
+#ports{font-size:12px;margin-top:7px}
+.right{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-content:start}
+.hero{background:#113d38;color:#fff;border-radius:18px;padding:22px 25px}
+.hero .kicker{color:#b2cfc7}
+.hero .between{align-items:center}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#24534c;color:var(--mint);font-size:12px;border-radius:80px;padding:6px 11px;font-weight:600}
+.chip.bad{color:#ffddbc;background:#624734}
+.rate{font-size:clamp(51px,6.1vw,72px);letter-spacing:-.055em;line-height:1.06;margin:8px 0 18px;font-weight:600}
+.rate span{font-size:18px;font-weight:450;color:#cbe7de;letter-spacing:0}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #35605b;padding-top:14px}
+.stats span{color:#bccfc9;font-size:12px;display:block;margin-bottom:3px}
+.stats b{font-size:clamp(14px,2vw,20px);font-weight:570;letter-spacing:-.025em}
+.hero .note{font-size:12px;color:#cee2d9;margin-top:11px;line-height:1.45}
+#spare{font-weight:620;color:var(--green);font-size:14px}
+#spare.bad{color:var(--warn)}
+.stack{display:flex;height:19px;overflow:hidden;gap:0;background:#ebefec;border-radius:6px;margin:16px 0 12px}
+.legend{display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block;flex:none}
+.panel .sub{margin-top:6px}
+.bottom{margin-top:18px;display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+th,td{font-weight:450;text-align:right;padding:10px 7px;vertical-align:middle;border-top:1px solid #ebeeeb}
+th{font-size:12px;color:var(--sub);border-top:none}
+th:first-child,td:first-child{text-align:left}
+td:first-child{width:41%}
+td:last-child{font-weight:650}
+td button{background:transparent;color:var(--green);text-align:left;font-size:13px;line-height:1.3;display:block;padding:1px 0;min-height:26px;border:0;width:100%}
+td small{display:block;font-size:11.5px;margin-top:2px;font-weight:450}
+tr.active{background:#e9f6ef}
+tr.active td:first-child{box-shadow:inset 3px 0 var(--green)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#eef8f4}
+td.miss{color:var(--warn);font-weight:470}
+#costs{margin:17px 0 13px;display:grid;gap:13px}
+.bar .between{font-size:13px;margin-bottom:5px}
+.bar strong{font-weight:540}
+.track{height:7px;border-radius:2px;background:#edf2ee;overflow:hidden}
+.track i{display:block;background:#439b86;height:100%;border-radius:2px}
+.bar.leader .track i{background:#145e51}
+#analysis{font-size:12.5px}
+#pack{color:var(--sub);font-size:12px;margin-top:6px}
+footer{margin-top:17px}
+footer p{font-size:13px;color:var(--sub);max-width:92ch;margin-top:10px}
+a{color:var(--green);text-underline-offset:3px}
+#tip{font-size:12px}
+#legendShort{font-weight:580}
+@media(max-width:870px){main{padding:19px 16px}.top{grid-template-columns:260px minmax(0,1fr)}.bottom{grid-template-columns:minmax(0,1fr)}.panel,.hero{padding:17px}.stats{gap:6px}.chip{padding:5px 8px}.hero .kicker{letter-spacing:.06em}.stats span{font-size:11px}.legend{gap:8px 15px}.hero .note{font-size:12px}}
+@media(max-width:690px){.top,.bottom{grid-template-columns:minmax(0,1fr);gap:12px}.bottom{margin-top:12px}.right{gap:12px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.options>h2,.options>fieldset,.options>details,.options>.full{grid-column:1/-1}.options>h2{display:none}.options>div{min-width:0}.options input{height:23px}.stats b{font-size:16px}.buttons button{font-size:13px;min-height:38px}header{margin-bottom:14px}.options select{font-size:15px}.rate{font-size:53px}#pack{font-size:12px}.buttons{margin-top:1px}td button{min-height:42px}}
+@media(max-width:415px){main{padding:14px 10px}.panel,.hero{padding:14px}.between{flex-wrap:wrap;gap:4px}.options{gap:13px 10px}.stats b{font-size:14px}.stats span{font-size:11px}th,td{padding:7px 4px;font-size:12px}td button{font-size:12.5px}td small{font-size:11px}td:first-child{width:38%}.rate{font-size:47px}.hero .kicker{font-size:10px}.chip{font-size:11px}.legend{gap:8px}.edge{font-size:11px}.options select{padding:9px 4px}.rate span{font-size:16px}}
+
+.research{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:0 0 23px;padding:0 0 16px;border-bottom:1px solid var(--line);font-size:13px}
+.research a,.evidence a,.origin a{color:#0a6459;text-decoration-thickness:1px;text-underline-offset:3px}
+.research .home{display:flex;gap:7px;align-items:center;font-weight:650;letter-spacing:-.02em;text-decoration:none}
+.research .home svg{width:19px;height:19px}
+.rlinks{display:flex;flex-wrap:wrap;gap:9px 20px;font-size:13px;font-weight:540}
+header{margin-bottom:11px}
+.origin{margin:0 0 20px;max-width:93ch;font-size:14px;color:var(--sub);line-height:1.6}
+.origin b{color:var(--ink);font-weight:620}
+.evidence,.paper{margin-top:18px;padding:24px}
+.evidence h2,.paper h2{font-size:21px;letter-spacing:-.035em}
+.evidence p,.paper p{margin-top:9px;line-height:1.57;font-size:14px;color:var(--sub)}
+.paper h2 a{color:var(--ink)}
+.paper .kicker{margin-bottom:9px}
+.paper .by{font-weight:550;color:var(--ink)}
+.evidence .rlinks,.paper .rlinks{margin-top:15px}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:18px 0 16px}
+.caps div{padding-top:12px;border-top:2px solid #c1d9d2}
+.caps b{font-size:18px;font-weight:650;letter-spacing:-.02em}
+.caps p{font-size:13px;margin-top:4px}
+.evidence code{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.run{margin-top:14px;padding:12px 15px;background:var(--muted);border-radius:8px}
+#ports{line-height:1.55}
+#hwline{margin-top:4px;color:var(--green);font-size:12px;font-weight:600}
+#boardNote{color:var(--ink);font-weight:560}
+.credit{font-size:12px;color:var(--sub);margin:20px 0 0}
+@media(max-width:690px){.research{margin-bottom:16px;padding-bottom:10px;gap:7px}.rlinks{gap:8px 15px;font-size:13px}.origin{font-size:13px;margin-bottom:15px}.caps{grid-template-columns:1fr;gap:12px;margin:12px 0}.caps div{padding-top:10px}.evidence,.paper{padding:16px;margin-top:12px}.paper h2,.evidence h2{font-size:19px}.caps b{font-size:16px}.research .home{font-size:13px}.research a{padding:5px 0}}
+</style>
+</head>
+<body>
+<main>
+<nav class="research" aria-label="Research links">
+<a class="home" href="https://github.com/mkagenius/mistral-nano-fpga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14M17 8c0 5-10 2-10 9"/><circle cx="7" cy="4" r="2.3" fill="white"/><circle cx="17" cy="5" r="2.3" fill="white"/><circle cx="7" cy="20" r="2.3" fill="white"/></svg>mkagenius / mistral-nano-fpga</a>
+<div class="rlinks"><a href="#hardware">Hardware</a><a href="#evidence">Evidence</a><a href="#credits">Credits</a><a href="https://github.com/mkagenius/mistral-nano-fpga">GitHub ↗</a></div></nav>
+<header>
+<div><div class="identity"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3"/></svg><span class="kicker">FPGA decode simulator</span></div><h1>Mistral 5 Nano</h1></div>
+<div class="buttons"><button id="reset">Reset</button><button id="save" class="primary">Export comparison ↓</button></div>
+</header>
+<p class="origin">Inspired by <a href="https://adamgallas.github.io/">Jindong Li</a> and colleagues’ <a href="https://doi.org/10.1145/3748173.3779189">Hummingbird+ paper</a>. Their FPGA ran <b>Qwen3 at 18.5 tokens/s</b>. This independent simulation estimates what Mistral 5 Nano might need on a similar memory layout.</p>
+<section class="top">
+<div class="panel options">
+<h2>Test configuration</h2>
+<fieldset><legend>Board memory</legend><div class="segment" id="board"><button data-ram="24">24 GiB</button><button data-ram="40">40 GiB</button><button data-ram="64">64 GiB</button></div><p class="sub" id="ports"></p><p id="hwline"></p></fieldset>
+<div class="full"><label for="mix">Weight format</label><select id="mix"><option value="iq1">IQ1_S · 8-bit head</option><option value="iq2">IQ2_XXS · 8-bit head</option><option value="iq2h">IQ2_XXS · 4-bit head</option><option value="iq3">IQ3_XXS · 8-bit head</option><option value="mx4">MXFP4 · 8-bit head</option></select><p id="pack"></p></div>
+<div><label for="context">Context tokens</label><select id="context"><option value="363">363</option><option value="1024">1,024</option><option value="4096">4,096</option><option value="16384">16,384</option><option value="32768">32,768</option><option value="131072">131,072</option><option value="524288">524,288</option></select></div>
+<div><label class="between" for="util">Bus efficiency <output id="pct" for="util"></output></label><input type="range" id="util" min="35" max="95" step="1" value="70"><div class="edge"><span>35%</span><span>95%</span></div></div>
+<details id="advanced"><summary>Hardware assumptions</summary>
+<div class="details">
+<div><label for="layout">Memory placement</label><select id="layout"><option value="hot">Balance frequent reads first</option><option value="capacity">Split by usable capacity</option></select></div>
+<div><label for="mac">MACs per cycle</label><select id="mac"><option>32</option><option>64</option><option>128</option><option>256</option><option>512</option></select></div>
+<div><label for="dec">Weights unpacked per cycle</label><select id="dec"><option>16</option><option>32</option><option>64</option><option>128</option><option>256</option><option>512</option></select></div>
+<div><label for="reserve">OS and scratch space</label><select id="reserve"><option value="1">1 GiB</option><option value="2">2 GiB</option><option value="3">3 GiB</option><option value="4">4 GiB</option><option value="5">5 GiB</option></select></div>
+<p class="sub">Assumed 250 MHz core. One MAC is one multiply and accumulate. Lower the unpack rate to model a slow decoder.</p>
+</div></details>
+</div>
+<div class="right">
+<div class="hero" aria-live="polite">
+<div class="between"><span class="kicker">Estimated decode</span><span id="fit" class="chip"></span></div>
+<div class="rate"><b id="speed"></b> <span>tokens/s</span></div>
+<div class="stats"><div><span>Per token</span><b id="ms"></b></div><div><span>Data per token</span><b id="bytes"></b></div><div><span>Available rate</span><b id="bw"></b></div></div>
+<p class="note">Single stream with synthetic weights. These are modelled timings. FPGA fit and answer quality are unverified.</p>
+</div>
+<div class="panel">
+<div class="between"><h2>Memory budget</h2><span id="spare"></span></div>
+<p class="sub" id="need"></p>
+<div class="stack" id="bar" role="img"></div>
+<div class="legend" id="legend"></div>
+<p id="tip" class="sub"></p>
+</div>
+</div>
+</section>
+<div class="bottom">
+<section class="panel"><h2>Compare weight formats</h2><p class="sub">Select any row to inspect it on the same board.</p>
+<table aria-label="Decode estimates"><thead><tr><th>Experts / head</th><th>Total GiB</th><th>GB/token</th><th>Tokens/s</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="sub">Total includes state and reserved memory. The expert format only applies to the routed matrices.</p>
+</section>
+<section class="panel"><h2 id="timeTitle">Time per token</h2><p class="sub" id="costSub"></p><div id="costs"></div><p id="analysis" class="sub"></p></section>
+</div>
+<section class="panel evidence" id="hardware">
+<h2>Is this the same hardware?</h2>
+<p id="boardNote">Only the memory arrangements are comparable. We have no physical Hummingbird+ board and have not tested Nano on one.</p>
+<div class="caps">
+<div><b>24 GiB · Closest match</b><p>The paper describes a 24 GB prototype. This preset models 8 GiB of fixed memory plus a 16 GiB module.</p></div>
+<div><b>40 GiB · Expanded</b><p>Li reports an 8 GB LPDDR bank and a slot for up to 32 GB. This preset explores that maximum with a hypothetical Nano accelerator.</p></div>
+<div><b>64 GiB · Redesign</b><p>Two 32 GiB banks exceed the reported board design. This setting explores a new PCB and memory controllers.</p></div>
+</div>
+<p>The authors used an XCZU3EG and reported 100% use of its configurable logic blocks with Qwen. Fitting Nano in RAM cannot establish that its compute logic will fit. The quoted sub-$50 cost was for the FPGA chip alone.</p>
+</section>
+<section class="panel evidence" id="evidence">
+<h2>How to check the results</h2>
+<p>For the default IQ2 case, the 280 selected experts read 454 MB per step. The output projection alone reads 856 MB. Switching to the 4-bit head saves about 403 MB of traffic per token. The impact on answer quality needs testing with trained weights.</p>
+<p>We compared 3,538,944 decoded values with six GGML scalar routines. All matched. The interface also agreed with the Python timing model on all 450 saved scenarios. These checks validate the calculation. Hardware measurements remain open.</p>
+<div class="rlinks"><a href="https://github.com/mkagenius/mistral-nano-fpga/blob/main/EVIDENCE.md">Worked example ↗</a><a href="https://github.com/mkagenius/mistral-nano-fpga/blob/main/results/validation.txt">Run log ↗</a><a href="https://github.com/mkagenius/mistral-nano-fpga/blob/main/results/scenarios.csv">450 scenarios ↗</a><a href="https://github.com/mkagenius/mistral-nano-fpga/blob/main/results/trace.json">Event trace ↗</a></div>
+<div class="run"><code>python3 reproduce.py --full</code></div>
+<p><a href="https://github.com/mkagenius/mistral-nano-fpga#reproduce">Setup and replay instructions</a> cover the CPU test, timing model and exported results.</p>
+</section>
+<section class="panel paper" id="credits">
+<div class="kicker">Original research · FPGA 2026</div>
+<h2><a href="https://doi.org/10.1145/3748173.3779189">Hummingbird+: Advancing FPGA-based LLM Deployment from Research Prototype to Edge Product</a></h2>
+<p class="by"><a href="https://adamgallas.github.io/">Jindong Li</a>, Tenglong Li, Guobin Shen, Dongcheng Zhao, Qian Zhang and Yi Zeng</p>
+<p>Institute of Automation, Chinese Academy of Sciences · ACM/SIGDA International Symposium on Field-Programmable Gate Arrays · pp. 235–246</p>
+<div class="rlinks"><a href="https://doi.org/10.1145/3748173.3779189">Original paper ↗</a><a href="https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM">Author’s demo ↗</a><a href="https://wp.isfpga.org/program/">Conference program ↗</a><a href="https://github.com/adamgallas/fpga2027-ae-dsl">Li’s Qwen compiler ↗</a></div>
+<p>Credit to <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">Mistral AI</a> for the model and to <a href="https://github.com/ggml-org/llama.cpp">GGML and llama.cpp contributors</a> for the model graph and packing formats. <a href="https://x.com/crazyMLguy/status/2137376010249421069">@crazyMLguy’s post</a> prompted this experiment.</p>
+</section>
+<footer class="panel">
+<details style="border:0;padding:0"><summary>Model, method and sources</summary>
+<p>Each step visits 32 recurrent attention blocks, 8 sparse attention blocks and 4 dense feed-forward layers. In each of 28 routed layers, 10 of 512 experts run alongside a shared expert. All experts must reside in RAM. One output head projects to 262,144 logits.</p>
+<p>The Python reference exercised all five formats using random code words, synthetic state and full matrix dimensions. This page replays their operation counts analytically. It does not generate text. A storage format here is an explicit design choice. A downloaded GGUF can use a different mix.</p>
+<p>The two memory controllers operate in parallel. Each event streams tiles through read, unpack and multiply stages. Each stage runs at its selected limit, with a 96-cycle launch cost. Events drain sequentially. Rates exclude software, extra nonlinear operations, prefill, speculative decoding, offloading and vision. If weights cannot stay in RAM, a decode rate is withheld.</p>
+<p>These board configurations are hypotheses. The original demonstration ran Qwen. Extra FPGA logic, routing feasibility, memory timings and quantization quality all require separate tests. GB is decimal, GiB is binary.</p>
+<p><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/params.json" target="_blank" rel="noopener">Mistral parameters</a> · <a href="https://github.com/ggml-org/llama.cpp/blob/master/src/models/nemochonk.cpp" target="_blank" rel="noopener">Model graph</a> · <a href="https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-quants.c" target="_blank" rel="noopener">Quantization formats</a> · <a href="https://www.linkedin.com/posts/jindong-li-a108a0312_fpga-isfpga-isfpga2026-activity-7435609870176923648-XkuM" target="_blank" rel="noopener">Hummingbird+ demo</a> · <a href="https://docs.amd.com/r/en-US/ds925-zynq-ultrascale-plus/Programmable-Logic-PL-Performance-Characteristics" target="_blank" rel="noopener">AMD memory specifications</a></p>
+</details></footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),G=2**30,fmt=(x,n=2)=>x.toFixed(n);
+const names={iq1:['IQ1_S',8],iq2:['IQ2_XXS',8],iq2h:['IQ2_XXS',4],iq3:['IQ3_XXS',8],mx4:['MXFP4',8]};
+const keys=Object.keys(names);
+let ram=40;
+function roundEven(x){
+  const f=Math.floor(x);
+  return x-f===.5 ? f+(f%2) : Math.round(x);
+}
+function settings(){
+  return {ram,context:+$('context').value,eff:+$('util').value,mac:+$('mac').value,dec:+$('dec').value,reserve:+$('reserve').value,layout:$('layout').value};
+}
+function simulate(id,s){
+  const {cap,cache,read,experts,jobs}=data.sets[id][s.context];
+  const [lo,hi,p0,p1]=data.boards[s.ram],bw=[p0*s.eff/100,p1*s.eff/100];
+  const total=cap.reduce((a,b)=>a+b,0),need=total/G+s.reserve,spare=s.ram-need;
+  const res={id,need,spare,weights:(total-cache)/G,state:cache/G,read,experts,fit:spare>=0,avail:bw[0]+bw[1],cycles:null,tps:null,ms:null};
+  if(!res.fit)return res;
+  let a=(lo-s.reserve)*G,b=hi*G;
+  const wa=a/(a+b),target=p0/(p0+p1);
+  const splits=cap.map(amount=>{
+    if(s.layout==='capacity')return wa;
+    const x=Math.min(a,Math.max(roundEven(amount*target),amount-b));
+    a-=x;b-=amount-x;
+    return x/amount;
+  });
+  let cycles=0,phase=data.phases.map(()=>0),phaseBytes=phase.slice(),limits=[0,0,0,0];
+  const ceil=Math.ceil,clk=data.clock;
+  for(const [p,g,bytes,macs,unpack,tiles,count] of jobs){
+    const ps=roundEven(bytes*splits[g]);
+    const buses=[ps,bytes-ps].map((n,i)=>ceil(ceil(ceil(n/tiles)/64)*64*clk/(bw[i]*1e9)));
+    const mem=Math.max(...buses),dec=ceil(unpack/(s.dec*tiles)),alu=ceil(macs/(s.mac*tiles));
+    const mx=Math.max(mem,dec,alu);
+    const elapsed=(data.launch+mem+dec+alu+(tiles-1)*mx)*count;
+    limits[[mem,dec,alu].indexOf(mx)]+=mx*tiles*count;
+    limits[3]+=elapsed-mx*tiles*count;
+    cycles+=elapsed;phase[p]+=elapsed;phaseBytes[p]+=bytes*count;
+  }
+  return {...res,cycles,tps:clk/cycles,ms:cycles*1000/clk,phase:phase.map(t=>t*1000/clk),phaseBytes,limits};
+}
+function update(){
+  const s=settings(),id=$('mix').value,all=keys.map(k=>simulate(k,s)),o=all.find(r=>r.id===id);
+  const [n1,n2,b1,b2]=data.boards[ram],ok=o.fit;
+  for(const b of document.querySelectorAll('[data-ram]'))b.setAttribute('aria-pressed',String(ram===+b.dataset.ram));
+  $('ports').textContent=n1+' + '+n2+' GiB · '+fmt(b1+b2,1)+' GB/s peak';
+  $('hwline').textContent=({24:'Prototype capacity · simulated',40:'Expansion limit · simulated',64:'Proposed redesign · simulated'})[ram];
+  $('pct').textContent=s.eff+'%';
+  $('pack').textContent='Other projections use '+(id==='mx4'?'Q8_0':'Q4_0')+'. Embeddings and output use Q'+names[id][1]+'_0.';
+  $('fit').textContent=ok?'Fits in RAM':'Over capacity';
+  $('fit').classList.toggle('bad',!ok);
+  $('speed').textContent=ok?fmt(o.tps):'—';
+  $('ms').textContent=ok?fmt(o.ms,1)+' ms':'—';
+  $('bytes').textContent=fmt(o.read/1e9)+' GB';
+  $('bw').textContent=fmt(o.avail,1)+' GB/s';
+  $('spare').textContent=fmt(Math.abs(o.spare))+' GiB '+(ok?'free':'short');
+  $('spare').classList.toggle('bad',!ok);
+  $('need').textContent=fmt(o.need)+' GiB required on a '+ram+' GiB board';
+  const parts=[['Weights',o.weights,'#167967'],['State',o.state,'#5d9fce'],['Reserved',s.reserve,'#dfa05f']];
+  const bar=$('bar');bar.innerHTML='';$('legend').innerHTML='';
+  for(const [name,val,color] of parts){
+    const piece=document.createElement('span');
+    piece.style.backgroundColor=color;piece.style.width=(100*val/Math.max(ram,o.need))+'%';bar.appendChild(piece);
+    const entry=document.createElement('span');
+    entry.innerHTML='<i style="background:'+color+'"></i>'+name+' '+fmt(val)+' GiB';
+    $('legend').appendChild(entry);
+  }
+  bar.setAttribute('aria-label',$('need').textContent+'. '+$('spare').textContent);
+  if(!ok){
+    const next=[24,40,64].find(b=>b>=o.need);
+    $('tip').textContent=next?'The bar shows total demand. Try the '+next+' GiB board or a smaller mix.':'Demand exceeds every board. Try a smaller mix or a shorter context.';
+  }else{
+    $('tip').textContent=fmt(o.weights*G/1e9)+' GB of weights. All 14,336 routed experts stay resident.';
+  }
+  $('rows').innerHTML=all.map(r=>'<tr class="'+(r.id===id?'active':'')+'" data-id="'+r.id+'"><td><button aria-pressed="'+(r.id===id)+'">'+names[r.id][0]+'<small>'+names[r.id][1]+'-bit head</small></button></td><td>'+fmt(r.need)+'</td><td>'+fmt(r.read/1e9)+'</td><td class="'+(r.fit?'':'miss')+'">'+(r.fit?fmt(r.tps):'No fit')+'</td></tr>').join('');
+  $('costs').innerHTML='';
+  if(ok){
+    $('timeTitle').textContent='Time per token';
+    $('costSub').textContent=fmt(o.ms,1)+' ms across '+o.cycles.toLocaleString('en-US')+' simulated cycles';
+    const sum=o.phase.reduce((a,b)=>a+b,0);
+    const idx=o.limits.indexOf(Math.max(...o.limits));
+    const label=['Memory transfers','Unpacking','Matrix and state math','Pipeline overhead'][idx];
+    $('analysis').textContent=label+' · '+fmt(o.limits[idx]*100/o.cycles,0)+'% of the critical path. Routed experts use '+fmt(o.experts/o.read*100,1)+'% of all bytes moved.';
+    bars(o.phase,sum,'ms');
+  }else{
+    $('timeTitle').textContent='Memory by component';
+    $('costSub').textContent='Fully resident decoding is unavailable at this size.';
+    const z=data.sets[id][s.context];
+    const v=[(z.cap[0]-z.cache)/G,z.cap[1]/G,z.cap[2]/G,o.state,s.reserve];
+    bars(v,o.need,'GiB',['Other weights and output','Routed experts','Token embedding','Cache and recurrent state','OS and scratch']);
+    $('analysis').textContent='Offloading weights would require modelling another memory link.';
+  }
+}
+function bars(values,total,unit,labels=data.phases){
+  const hi=Math.max(...values);
+  values.forEach((x,i)=>{
+    const div=document.createElement('div');div.className='bar'+(x===hi?' leader':'');
+    div.innerHTML='<div class="between"><span>'+labels[i]+'</span><strong>'+fmt(x,unit==='ms'?1:2)+' '+unit+' · '+fmt(x/total*100,1)+'%</strong></div><div class="track"><i style="width:'+100*x/total+'%"></i></div>';
+    $('costs').appendChild(div);
+  });
+}
+function reset(){
+  ram=40;
+  for(const [k,v] of Object.entries({mix:'iq2',context:4096,util:70,mac:256,dec:256,layout:'hot',reserve:2}))$(k).value=v;
+  $('advanced').open=false;
+  update();
+}
+$('board').addEventListener('click',e=>{const b=e.target.closest('[data-ram]');if(b){ram=+b.dataset.ram;update();}});
+$('rows').addEventListener('click',e=>{
+  const tr=e.target.closest('tr');if(!tr)return;
+  $('mix').value=tr.dataset.id;update();
+  if(e.detail===0)$('rows').querySelector('.active button').focus();
+});
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',update));
+$('util').addEventListener('input',update);
+$('reset').addEventListener('click',reset);
+$('save').addEventListener('click',()=>{
+  const s=settings(),headers=['mix','board_gib','context_tokens','efficiency_pct','macs_per_cycle','weights_per_cycle','layout','reserve_gib','required_gib','spare_gib','traffic_bytes','fit','simulated_cycles','simulated_tokens_s'];
+  const lines=[headers,...keys.map(k=>{const o=simulate(k,s);return [k,ram,s.context,s.eff,s.mac,s.dec,s.layout,s.reserve,o.need,o.spare,o.read,o.fit,o.cycles??'',o.tps??''];})];
+  const blob=new Blob([lines.map(r=>r.join(',')).join(String.fromCharCode(10))],{type:'text/csv'});
+  const anchor=document.createElement('a');anchor.download='nano-'+ram+'GiB.csv';anchor.href=URL.createObjectURL(blob);
+  document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(anchor.href),2000);
+});
+reset();
+</script>
+</body>
+</html>
