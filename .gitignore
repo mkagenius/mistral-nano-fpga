@@ -5,3 +5,4 @@ __pycache__/
 numeric.json
 my-*.json
 my-*.csv
+/hardware/build/

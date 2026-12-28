@@ -1,6 +1,6 @@
 # Evidence for the Nano simulation
 
-[Simulator](https://mkagenius.github.io/mistral-nano-fpga/) · [Source and credits](README.md) · [Replay log](results/validation.txt)
+[Simulator](https://mkagenius.github.io/mistral-nano-fpga/) · [Source and credits](README.md) · [CPU replay](results/validation.txt) · [RTL replay](hardware/results/replay.txt)
 
 ## What the tests establish
 
@@ -10,9 +10,29 @@
 | Packed values decode as expected. | [verify_decoders.py](verify_decoders.py) compares the NumPy decoders with six [GGML reference functions](vendor/decoder_reference.cc) on 4,096 generated blocks per format. | Exact agreement concerns 3,538,944 tested scalar values. It says nothing about the accuracy of a trained, quantized model. |
 | The timing model counts the same active matrices as the numerical exercise. | [test_lab.py](test_lab.py) checks each active matrix by layer, role, element count and packed size. See the [IQ1](results/iq1.json), [IQ2](results/iq2.json), [IQ2 with smaller head](results/iq2h.json), [IQ3](results/iq3.json) and [MXFP4](results/mx4.json) logs. | Synthetic expert IDs select equal-sized matrices. Rearranging memory or adding a cache could change physical traffic. |
 | The estimates are reproducible. | [reproduce.py](reproduce.py) rebuilds [450 scenarios](results/scenarios.csv) and a [timing trace](results/trace.json). [The Node test](test_interface.cjs) compares the page’s calculations with Python in a simulated DOM. | Agreement confirms implementation consistency. Both use the same assumptions. |
-| The candidate FPGA can execute Nano at the projected speed. | **Unverified.** This would take synthesis, place and route, correct outputs on a board and measured bandwidth and latency. | We have no Nano FPGA measurement, synthesis report, price quote or power reading. |
+| The three circuits behave as specified on synthetic tests. | [C++ tests](hardware/tests/) drive [SystemVerilog](hardware/rtl/) through Verilator. See the [recorded results](hardware/results/replay.txt). | The recurrent unit uses a fixed-point reference. The selector receives scores already computed elsewhere. Only IQ2 has a dot-product circuit. |
+| A complete accelerator can run Nano on this FPGA. | **Unverified.** The [Yosys reports](hardware/results/) cover three blocks in isolation. | There is no integrated bitstream, board measurement or checkpoint evaluation. |
+
+## Why we withdrew the token rate
+
+The [historical trace](results/trace.json) budgets **29,112 cycles** for each of 32 events called `recurrent state + conv`. Run `python3 hardware/check_baseline.py` to check all 32 events and all four memory cases shown in the [video](docs/mistral-5-nano-memory.mp4).
+
+Our [16-column state engine](hardware/rtl/gdp_tile.sv) loads 128 rows, performs three sequential updates, then reads out the query. One update costs 128 dot-product cycles, two for residual and gain, and 128 to write the updated state. The [testbench](hardware/tests/gdp.cc) checks each output against the fixed-point recurrence and checks when it is valid.
+
+| One engine with no stalls | Clock cycles |
+|---|---:|
+| One tile, 128 + 3 × (128 + 2 + 128) + 128 + 1 | 1,031 |
+| Four tiles for a 64-column head | 4,124 |
+| All 24 heads, excluding convolution | **98,976** |
+| Original state and convolution budget | **29,112** |
+
+The new design needs **3.40×** that budget for the state work alone. The precision, parallelism and scope differ. This comparison rules out using the original schedule as evidence for this circuit. It gives no end-to-end slowdown factor. The historical timing calculations below remain available so others can reproduce the discrepancy.
+
+Synthesizing the blocks individually for the UltraScale+ family produced 266, 16 and 0 DSP48E2 primitives. Their sum is 282 of the 360 DSPs on the XCZU3EG. No one has tested these blocks together in this project. The complete design also needs other formats, data paths, control logic, buffers and a memory interface. See [the individual reports, limitations and warnings](hardware/README.md#what-was-tested).
 
 ## Deriving the 40 GiB IQ2 result
+
+Steps 1–5 describe storage and data movement. Steps 6–7 reproduce the original hypothetical timing model.
 
 Use the default command, `python3 simulate.py`. One token is decoded after 4,095 synthetic positions. All bytes below use integer counts before rounding. Divide by 1,073,741,824 to obtain GiB.
 
@@ -24,7 +44,7 @@ Use the default command, `python3 simulate.py`. One token is decoded after 4,095
 6. Two hypothetical channels provide 9.600 and 14.928 GB/s peak. At 70% efficiency their combined sustained limit is **17.1696 GB/s**. Dividing by payload gives an optimistic 5.18 tokens/s. The event model also accounts for the bus split, tile rounding, unpacking, MACs, launch costs and pipeline drains.
 7. The [trace](results/trace.json) totals **50,867,276 modelled cycles**. At an assumed 250 MHz this is **203.469 ms**, or **4.91 tokens/s**. Neither the cycles nor that clock were measured on hardware.
 
-The 4-bit head variant reads 402,653,184 fewer bytes from the output projection and 1,536 fewer from the embedding row. That is why it reaches 5.57 simulated tokens/s in the same setup. The trade-off in language quality has yet to be tested.
+The 4-bit head variant reads 402,653,184 fewer bytes from the output projection and 1,536 fewer from the embedding row. That change moves the original timing model to 5.57 simulated tokens/s. The trade-off in language quality has yet to be tested.
 
 ## Using the bandwidth from the paper
 
@@ -63,4 +83,4 @@ These scenarios are sensitivity checks. Confidence intervals require real measur
 
 Run the [setup commands](README.md#reproduce) and then `.venv/bin/python reproduce.py --full`. The replay uses temporary files. Floating-point kernels can vary with CPU and BLAS. It reports exact matches separately from equal traffic counts. The [saved transcript](results/validation.txt) records the environment used here. The 450-case CSV uses the 60%, 70% and 84% settings, five contexts, three boards, five mixes and two placement policies. Blank rates indicate insufficient resident memory.
 
-For hardware validation, the most useful first measurements would be simultaneous throughput on both memory controllers and sustained weights per cycle from an IQ2 decoder, followed by FPGA resource utilization for the recurrent attention kernel. A real checkpoint evaluation on representative prompts is needed to compare answer quality.
+For hardware validation, the most useful first measurements would be simultaneous throughput on both memory controllers and sustained weights per cycle from an integrated IQ2 decoder. Run the [hardware replay](hardware/README.md#reproduce) to compare any new implementation against these tests. A real checkpoint evaluation on representative prompts is needed to compare answer quality.
