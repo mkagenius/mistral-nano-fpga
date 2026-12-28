@@ -1,0 +1,30 @@
+The IQ1_S, IQ2_XXS, IQ3_XXS and sign tables in iq2.hex and iq1and3.hex come from ggml-org/llama.cpp,
+ggml/src/ggml-common.h, Git blob e50f025d46053b7a33de23c5ba566c8a0357f334.
+The rows are serialized in little-endian byte order, IQ2 then signs, and IQ1 then IQ3.
+
+MIT License
+
+Copyright (c) 2023-2026 The ggml authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+decoder_reference.cc also contains selected tables from the same ggml-common.h
+and the scalar row decoders from ggml/src/ggml-quants.c,
+Git blob e19c41c7ae3c53f50f6dac3e235421773ec7c98c.
+The MIT notice above applies to both.
