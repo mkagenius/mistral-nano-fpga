@@ -1,0 +1,2304 @@
+{
+ "PL": {
+  "allocations": {
+   "0/q": {
+    "offset": 0,
+    "bytes": 5308416
+   },
+   "0/k": {
+    "offset": 5308416,
+    "bytes": 15925248
+   },
+   "0/v": {
+    "offset": 21233664,
+    "bytes": 7962624
+   },
+   "0/beta": {
+    "offset": 29196288,
+    "bytes": 124416
+   },
+   "0/alpha": {
+    "offset": 29323264,
+    "bytes": 41472
+   },
+   "0/gate": {
+    "offset": 29368320,
+    "bytes": 2654208
+   },
+   "0/o": {
+    "offset": 32022528,
+    "bytes": 2654208
+   },
+   "0/dense-up": {
+    "offset": 34676736,
+    "bytes": 21233664
+   },
+   "0/dense-down": {
+    "offset": 55910400,
+    "bytes": 21233664
+   },
+   "1/q": {
+    "offset": 77144064,
+    "bytes": 5308416
+   },
+   "1/k": {
+    "offset": 82452480,
+    "bytes": 15925248
+   },
+   "1/v": {
+    "offset": 98377728,
+    "bytes": 7962624
+   },
+   "1/beta": {
+    "offset": 106340352,
+    "bytes": 124416
+   },
+   "1/alpha": {
+    "offset": 106467328,
+    "bytes": 41472
+   },
+   "1/gate": {
+    "offset": 106512384,
+    "bytes": 2654208
+   },
+   "1/o": {
+    "offset": 109166592,
+    "bytes": 2654208
+   },
+   "1/dense-up": {
+    "offset": 111820800,
+    "bytes": 21233664
+   },
+   "1/dense-down": {
+    "offset": 133054464,
+    "bytes": 21233664
+   },
+   "2/q": {
+    "offset": 154288128,
+    "bytes": 5308416
+   },
+   "2/k": {
+    "offset": 159596544,
+    "bytes": 15925248
+   },
+   "2/v": {
+    "offset": 175521792,
+    "bytes": 7962624
+   },
+   "2/beta": {
+    "offset": 183484416,
+    "bytes": 124416
+   },
+   "2/alpha": {
+    "offset": 183611392,
+    "bytes": 41472
+   },
+   "2/gate": {
+    "offset": 183656448,
+    "bytes": 2654208
+   },
+   "2/o": {
+    "offset": 186310656,
+    "bytes": 2654208
+   },
+   "3/q": {
+    "offset": 188964864,
+    "bytes": 7077888
+   },
+   "3/k": {
+    "offset": 196042752,
+    "bytes": 442368
+   },
+   "3/v": {
+    "offset": 196485120,
+    "bytes": 442368
+   },
+   "3/ik": {
+    "offset": 196927488,
+    "bytes": 221184
+   },
+   "3/iq": {
+    "offset": 197148672,
+    "bytes": 884736
+   },
+   "3/iw": {
+    "offset": 198033408,
+    "bytes": 6912
+   },
+   "3/o": {
+    "offset": 198041600,
+    "bytes": 7077888
+   },
+   "3/router": {
+    "offset": 205119488,
+    "bytes": 884736
+   },
+   "3/latent-in": {
+    "offset": 206004224,
+    "bytes": 1327104
+   },
+   "3/shared-up": {
+    "offset": 207331328,
+    "bytes": 7077888
+   },
+   "3/shared-down": {
+    "offset": 214409216,
+    "bytes": 7077888
+   },
+   "3/latent-out": {
+    "offset": 221487104,
+    "bytes": 1327104
+   },
+   "4/q": {
+    "offset": 222814208,
+    "bytes": 5308416
+   },
+   "4/k": {
+    "offset": 228122624,
+    "bytes": 15925248
+   },
+   "4/v": {
+    "offset": 244047872,
+    "bytes": 7962624
+   },
+   "4/beta": {
+    "offset": 252010496,
+    "bytes": 124416
+   },
+   "4/alpha": {
+    "offset": 252137472,
+    "bytes": 41472
+   },
+   "4/gate": {
+    "offset": 252182528,
+    "bytes": 2654208
+   },
+   "4/o": {
+    "offset": 254836736,
+    "bytes": 2654208
+   },
+   "4/router": {
+    "offset": 257490944,
+    "bytes": 884736
+   },
+   "4/latent-in": {
+    "offset": 258375680,
+    "bytes": 1327104
+   },
+   "4/shared-up": {
+    "offset": 259702784,
+    "bytes": 7077888
+   },
+   "4/shared-down": {
+    "offset": 266780672,
+    "bytes": 7077888
+   },
+   "4/latent-out": {
+    "offset": 273858560,
+    "bytes": 1327104
+   },
+   "5/q": {
+    "offset": 275185664,
+    "bytes": 5308416
+   },
+   "5/k": {
+    "offset": 280494080,
+    "bytes": 15925248
+   },
+   "5/v": {
+    "offset": 296419328,
+    "bytes": 7962624
+   },
+   "5/beta": {
+    "offset": 304381952,
+    "bytes": 124416
+   },
+   "5/alpha": {
+    "offset": 304508928,
+    "bytes": 41472
+   },
+   "5/gate": {
+    "offset": 304553984,
+    "bytes": 2654208
+   },
+   "5/o": {
+    "offset": 307208192,
+    "bytes": 2654208
+   },
+   "5/router": {
+    "offset": 309862400,
+    "bytes": 884736
+   },
+   "5/latent-in": {
+    "offset": 310747136,
+    "bytes": 1327104
+   },
+   "5/shared-up": {
+    "offset": 312074240,
+    "bytes": 7077888
+   },
+   "5/shared-down": {
+    "offset": 319152128,
+    "bytes": 7077888
+   },
+   "5/latent-out": {
+    "offset": 326230016,
+    "bytes": 1327104
+   },
+   "6/q": {
+    "offset": 327557120,
+    "bytes": 5308416
+   },
+   "6/k": {
+    "offset": 332865536,
+    "bytes": 15925248
+   },
+   "6/v": {
+    "offset": 348790784,
+    "bytes": 7962624
+   },
+   "6/beta": {
+    "offset": 356753408,
+    "bytes": 124416
+   },
+   "6/alpha": {
+    "offset": 356880384,
+    "bytes": 41472
+   },
+   "6/gate": {
+    "offset": 356925440,
+    "bytes": 2654208
+   },
+   "6/o": {
+    "offset": 359579648,
+    "bytes": 2654208
+   },
+   "7/q": {
+    "offset": 362233856,
+    "bytes": 7077888
+   },
+   "7/k": {
+    "offset": 369311744,
+    "bytes": 442368
+   },
+   "7/v": {
+    "offset": 369754112,
+    "bytes": 442368
+   },
+   "7/ik": {
+    "offset": 370196480,
+    "bytes": 221184
+   },
+   "7/iq": {
+    "offset": 370417664,
+    "bytes": 884736
+   },
+   "7/iw": {
+    "offset": 371302400,
+    "bytes": 6912
+   },
+   "7/o": {
+    "offset": 371310592,
+    "bytes": 7077888
+   },
+   "7/router": {
+    "offset": 378388480,
+    "bytes": 884736
+   },
+   "7/latent-in": {
+    "offset": 379273216,
+    "bytes": 1327104
+   },
+   "7/shared-up": {
+    "offset": 380600320,
+    "bytes": 7077888
+   },
+   "7/shared-down": {
+    "offset": 387678208,
+    "bytes": 7077888
+   },
+   "7/latent-out": {
+    "offset": 394756096,
+    "bytes": 1327104
+   },
+   "8/q": {
+    "offset": 396083200,
+    "bytes": 5308416
+   },
+   "8/k": {
+    "offset": 401391616,
+    "bytes": 15925248
+   },
+   "8/v": {
+    "offset": 417316864,
+    "bytes": 7962624
+   },
+   "8/beta": {
+    "offset": 425279488,
+    "bytes": 124416
+   },
+   "8/alpha": {
+    "offset": 425406464,
+    "bytes": 41472
+   },
+   "8/gate": {
+    "offset": 425451520,
+    "bytes": 2654208
+   },
+   "8/o": {
+    "offset": 428105728,
+    "bytes": 2654208
+   },
+   "8/router": {
+    "offset": 430759936,
+    "bytes": 884736
+   },
+   "8/latent-in": {
+    "offset": 431644672,
+    "bytes": 1327104
+   },
+   "8/shared-up": {
+    "offset": 432971776,
+    "bytes": 7077888
+   },
+   "8/shared-down": {
+    "offset": 440049664,
+    "bytes": 7077888
+   },
+   "8/latent-out": {
+    "offset": 447127552,
+    "bytes": 1327104
+   },
+   "9/q": {
+    "offset": 448454656,
+    "bytes": 5308416
+   },
+   "9/k": {
+    "offset": 453763072,
+    "bytes": 15925248
+   },
+   "9/v": {
+    "offset": 469688320,
+    "bytes": 7962624
+   },
+   "9/beta": {
+    "offset": 477650944,
+    "bytes": 124416
+   },
+   "9/alpha": {
+    "offset": 477777920,
+    "bytes": 41472
+   },
+   "9/gate": {
+    "offset": 477822976,
+    "bytes": 2654208
+   },
+   "9/o": {
+    "offset": 480477184,
+    "bytes": 2654208
+   },
+   "9/router": {
+    "offset": 483131392,
+    "bytes": 884736
+   },
+   "9/latent-in": {
+    "offset": 484016128,
+    "bytes": 1327104
+   },
+   "9/shared-up": {
+    "offset": 485343232,
+    "bytes": 7077888
+   },
+   "9/shared-down": {
+    "offset": 492421120,
+    "bytes": 7077888
+   },
+   "9/latent-out": {
+    "offset": 499499008,
+    "bytes": 1327104
+   },
+   "10/q": {
+    "offset": 500826112,
+    "bytes": 5308416
+   },
+   "10/k": {
+    "offset": 506134528,
+    "bytes": 15925248
+   },
+   "10/v": {
+    "offset": 522059776,
+    "bytes": 7962624
+   },
+   "10/beta": {
+    "offset": 530022400,
+    "bytes": 124416
+   },
+   "10/alpha": {
+    "offset": 530149376,
+    "bytes": 41472
+   },
+   "10/gate": {
+    "offset": 530194432,
+    "bytes": 2654208
+   },
+   "10/o": {
+    "offset": 532848640,
+    "bytes": 2654208
+   },
+   "10/router": {
+    "offset": 535502848,
+    "bytes": 884736
+   },
+   "10/latent-in": {
+    "offset": 536387584,
+    "bytes": 1327104
+   },
+   "10/shared-up": {
+    "offset": 537714688,
+    "bytes": 7077888
+   },
+   "10/shared-down": {
+    "offset": 544792576,
+    "bytes": 7077888
+   },
+   "10/latent-out": {
+    "offset": 551870464,
+    "bytes": 1327104
+   },
+   "11/q": {
+    "offset": 553197568,
+    "bytes": 5308416
+   },
+   "11/k": {
+    "offset": 558505984,
+    "bytes": 15925248
+   },
+   "11/v": {
+    "offset": 574431232,
+    "bytes": 7962624
+   },
+   "11/beta": {
+    "offset": 582393856,
+    "bytes": 124416
+   },
+   "11/alpha": {
+    "offset": 582520832,
+    "bytes": 41472
+   },
+   "11/gate": {
+    "offset": 582565888,
+    "bytes": 2654208
+   },
+   "11/o": {
+    "offset": 585220096,
+    "bytes": 2654208
+   },
+   "12/q": {
+    "offset": 587874304,
+    "bytes": 7077888
+   },
+   "12/k": {
+    "offset": 594952192,
+    "bytes": 442368
+   },
+   "12/v": {
+    "offset": 595394560,
+    "bytes": 442368
+   },
+   "12/ik": {
+    "offset": 595836928,
+    "bytes": 221184
+   },
+   "12/iq": {
+    "offset": 596058112,
+    "bytes": 884736
+   },
+   "12/iw": {
+    "offset": 596942848,
+    "bytes": 6912
+   },
+   "12/o": {
+    "offset": 596951040,
+    "bytes": 7077888
+   },
+   "12/router": {
+    "offset": 604028928,
+    "bytes": 884736
+   },
+   "12/latent-in": {
+    "offset": 604913664,
+    "bytes": 1327104
+   },
+   "12/shared-up": {
+    "offset": 606240768,
+    "bytes": 7077888
+   },
+   "12/shared-down": {
+    "offset": 613318656,
+    "bytes": 7077888
+   },
+   "12/latent-out": {
+    "offset": 620396544,
+    "bytes": 1327104
+   },
+   "13/q": {
+    "offset": 621723648,
+    "bytes": 5308416
+   },
+   "13/k": {
+    "offset": 627032064,
+    "bytes": 15925248
+   },
+   "13/v": {
+    "offset": 642957312,
+    "bytes": 7962624
+   },
+   "13/beta": {
+    "offset": 650919936,
+    "bytes": 124416
+   },
+   "13/alpha": {
+    "offset": 651046912,
+    "bytes": 41472
+   },
+   "13/gate": {
+    "offset": 651091968,
+    "bytes": 2654208
+   },
+   "13/o": {
+    "offset": 653746176,
+    "bytes": 2654208
+   },
+   "13/router": {
+    "offset": 656400384,
+    "bytes": 884736
+   },
+   "13/latent-in": {
+    "offset": 657285120,
+    "bytes": 1327104
+   },
+   "13/shared-up": {
+    "offset": 658612224,
+    "bytes": 7077888
+   },
+   "13/shared-down": {
+    "offset": 665690112,
+    "bytes": 7077888
+   },
+   "13/latent-out": {
+    "offset": 672768000,
+    "bytes": 1327104
+   },
+   "14/q": {
+    "offset": 674095104,
+    "bytes": 5308416
+   },
+   "14/k": {
+    "offset": 679403520,
+    "bytes": 15925248
+   },
+   "14/v": {
+    "offset": 695328768,
+    "bytes": 7962624
+   },
+   "14/beta": {
+    "offset": 703291392,
+    "bytes": 124416
+   },
+   "14/alpha": {
+    "offset": 703418368,
+    "bytes": 41472
+   },
+   "14/gate": {
+    "offset": 703463424,
+    "bytes": 2654208
+   },
+   "14/o": {
+    "offset": 706117632,
+    "bytes": 2654208
+   },
+   "14/router": {
+    "offset": 708771840,
+    "bytes": 884736
+   },
+   "14/latent-in": {
+    "offset": 709656576,
+    "bytes": 1327104
+   },
+   "14/shared-up": {
+    "offset": 710983680,
+    "bytes": 7077888
+   },
+   "14/shared-down": {
+    "offset": 718061568,
+    "bytes": 7077888
+   },
+   "14/latent-out": {
+    "offset": 725139456,
+    "bytes": 1327104
+   },
+   "15/q": {
+    "offset": 726466560,
+    "bytes": 5308416
+   },
+   "15/k": {
+    "offset": 731774976,
+    "bytes": 15925248
+   },
+   "15/v": {
+    "offset": 747700224,
+    "bytes": 7962624
+   },
+   "15/beta": {
+    "offset": 755662848,
+    "bytes": 124416
+   },
+   "15/alpha": {
+    "offset": 755789824,
+    "bytes": 41472
+   },
+   "15/gate": {
+    "offset": 755834880,
+    "bytes": 2654208
+   },
+   "15/o": {
+    "offset": 758489088,
+    "bytes": 2654208
+   },
+   "15/router": {
+    "offset": 761143296,
+    "bytes": 884736
+   },
+   "15/latent-in": {
+    "offset": 762028032,
+    "bytes": 1327104
+   },
+   "15/shared-up": {
+    "offset": 763355136,
+    "bytes": 7077888
+   },
+   "15/shared-down": {
+    "offset": 770433024,
+    "bytes": 7077888
+   },
+   "15/latent-out": {
+    "offset": 777510912,
+    "bytes": 1327104
+   },
+   "16/q": {
+    "offset": 778838016,
+    "bytes": 5308416
+   },
+   "16/k": {
+    "offset": 784146432,
+    "bytes": 15925248
+   },
+   "16/v": {
+    "offset": 800071680,
+    "bytes": 7962624
+   },
+   "16/beta": {
+    "offset": 808034304,
+    "bytes": 124416
+   },
+   "16/alpha": {
+    "offset": 808161280,
+    "bytes": 41472
+   },
+   "16/gate": {
+    "offset": 808206336,
+    "bytes": 2654208
+   },
+   "16/o": {
+    "offset": 810860544,
+    "bytes": 2654208
+   },
+   "17/q": {
+    "offset": 813514752,
+    "bytes": 7077888
+   },
+   "17/k": {
+    "offset": 820592640,
+    "bytes": 442368
+   },
+   "17/v": {
+    "offset": 821035008,
+    "bytes": 442368
+   },
+   "17/ik": {
+    "offset": 821477376,
+    "bytes": 221184
+   },
+   "17/iq": {
+    "offset": 821698560,
+    "bytes": 884736
+   },
+   "17/iw": {
+    "offset": 822583296,
+    "bytes": 6912
+   },
+   "17/o": {
+    "offset": 822591488,
+    "bytes": 7077888
+   },
+   "17/router": {
+    "offset": 829669376,
+    "bytes": 884736
+   },
+   "17/latent-in": {
+    "offset": 830554112,
+    "bytes": 1327104
+   },
+   "17/shared-up": {
+    "offset": 831881216,
+    "bytes": 7077888
+   },
+   "17/shared-down": {
+    "offset": 838959104,
+    "bytes": 7077888
+   },
+   "17/latent-out": {
+    "offset": 846036992,
+    "bytes": 1327104
+   },
+   "18/q": {
+    "offset": 847364096,
+    "bytes": 5308416
+   },
+   "18/k": {
+    "offset": 852672512,
+    "bytes": 15925248
+   },
+   "18/v": {
+    "offset": 868597760,
+    "bytes": 7962624
+   },
+   "18/beta": {
+    "offset": 876560384,
+    "bytes": 124416
+   },
+   "18/alpha": {
+    "offset": 876687360,
+    "bytes": 41472
+   },
+   "18/gate": {
+    "offset": 876732416,
+    "bytes": 2654208
+   },
+   "18/o": {
+    "offset": 879386624,
+    "bytes": 2654208
+   },
+   "18/router": {
+    "offset": 882040832,
+    "bytes": 884736
+   },
+   "18/latent-in": {
+    "offset": 882925568,
+    "bytes": 1327104
+   },
+   "18/shared-up": {
+    "offset": 884252672,
+    "bytes": 7077888
+   },
+   "18/shared-down": {
+    "offset": 891330560,
+    "bytes": 7077888
+   },
+   "18/latent-out": {
+    "offset": 898408448,
+    "bytes": 1327104
+   },
+   "19/q": {
+    "offset": 899735552,
+    "bytes": 5308416
+   },
+   "19/k": {
+    "offset": 905043968,
+    "bytes": 15925248
+   },
+   "19/v": {
+    "offset": 920969216,
+    "bytes": 7962624
+   },
+   "19/beta": {
+    "offset": 928931840,
+    "bytes": 124416
+   },
+   "19/alpha": {
+    "offset": 929058816,
+    "bytes": 41472
+   },
+   "19/gate": {
+    "offset": 929103872,
+    "bytes": 2654208
+   },
+   "19/o": {
+    "offset": 931758080,
+    "bytes": 2654208
+   },
+   "19/router": {
+    "offset": 934412288,
+    "bytes": 884736
+   },
+   "19/latent-in": {
+    "offset": 935297024,
+    "bytes": 1327104
+   },
+   "19/shared-up": {
+    "offset": 936624128,
+    "bytes": 7077888
+   },
+   "19/shared-down": {
+    "offset": 943702016,
+    "bytes": 7077888
+   },
+   "19/latent-out": {
+    "offset": 950779904,
+    "bytes": 1327104
+   },
+   "20/q": {
+    "offset": 952107008,
+    "bytes": 5308416
+   },
+   "20/k": {
+    "offset": 957415424,
+    "bytes": 15925248
+   },
+   "20/v": {
+    "offset": 973340672,
+    "bytes": 7962624
+   },
+   "20/beta": {
+    "offset": 981303296,
+    "bytes": 124416
+   },
+   "20/alpha": {
+    "offset": 981430272,
+    "bytes": 41472
+   },
+   "20/gate": {
+    "offset": 981475328,
+    "bytes": 2654208
+   },
+   "20/o": {
+    "offset": 984129536,
+    "bytes": 2654208
+   },
+   "20/router": {
+    "offset": 986783744,
+    "bytes": 884736
+   },
+   "20/latent-in": {
+    "offset": 987668480,
+    "bytes": 1327104
+   },
+   "20/shared-up": {
+    "offset": 988995584,
+    "bytes": 7077888
+   },
+   "20/shared-down": {
+    "offset": 996073472,
+    "bytes": 7077888
+   },
+   "20/latent-out": {
+    "offset": 1003151360,
+    "bytes": 1327104
+   },
+   "21/q": {
+    "offset": 1004478464,
+    "bytes": 5308416
+   },
+   "21/k": {
+    "offset": 1009786880,
+    "bytes": 15925248
+   },
+   "21/v": {
+    "offset": 1025712128,
+    "bytes": 7962624
+   },
+   "21/beta": {
+    "offset": 1033674752,
+    "bytes": 124416
+   },
+   "21/alpha": {
+    "offset": 1033801728,
+    "bytes": 41472
+   },
+   "21/gate": {
+    "offset": 1033846784,
+    "bytes": 2654208
+   },
+   "21/o": {
+    "offset": 1036500992,
+    "bytes": 2654208
+   },
+   "22/q": {
+    "offset": 1039155200,
+    "bytes": 7077888
+   },
+   "22/k": {
+    "offset": 1046233088,
+    "bytes": 442368
+   },
+   "22/v": {
+    "offset": 1046675456,
+    "bytes": 442368
+   },
+   "22/ik": {
+    "offset": 1047117824,
+    "bytes": 221184
+   },
+   "22/iq": {
+    "offset": 1047339008,
+    "bytes": 884736
+   },
+   "22/iw": {
+    "offset": 1048223744,
+    "bytes": 6912
+   },
+   "22/o": {
+    "offset": 1048231936,
+    "bytes": 7077888
+   },
+   "22/router": {
+    "offset": 1055309824,
+    "bytes": 884736
+   },
+   "22/latent-in": {
+    "offset": 1056194560,
+    "bytes": 1327104
+   },
+   "22/shared-up": {
+    "offset": 1057521664,
+    "bytes": 7077888
+   },
+   "22/shared-down": {
+    "offset": 1064599552,
+    "bytes": 7077888
+   },
+   "22/latent-out": {
+    "offset": 1071677440,
+    "bytes": 1327104
+   },
+   "23/q": {
+    "offset": 1073004544,
+    "bytes": 5308416
+   },
+   "23/k": {
+    "offset": 1078312960,
+    "bytes": 15925248
+   },
+   "23/v": {
+    "offset": 1094238208,
+    "bytes": 7962624
+   },
+   "23/beta": {
+    "offset": 1102200832,
+    "bytes": 124416
+   },
+   "23/alpha": {
+    "offset": 1102327808,
+    "bytes": 41472
+   },
+   "23/gate": {
+    "offset": 1102372864,
+    "bytes": 2654208
+   },
+   "23/o": {
+    "offset": 1105027072,
+    "bytes": 2654208
+   },
+   "23/router": {
+    "offset": 1107681280,
+    "bytes": 884736
+   },
+   "23/latent-in": {
+    "offset": 1108566016,
+    "bytes": 1327104
+   },
+   "23/shared-up": {
+    "offset": 1109893120,
+    "bytes": 7077888
+   },
+   "23/shared-down": {
+    "offset": 1116971008,
+    "bytes": 7077888
+   },
+   "23/latent-out": {
+    "offset": 1124048896,
+    "bytes": 1327104
+   },
+   "24/q": {
+    "offset": 1125376000,
+    "bytes": 5308416
+   },
+   "24/k": {
+    "offset": 1130684416,
+    "bytes": 15925248
+   },
+   "24/v": {
+    "offset": 1146609664,
+    "bytes": 7962624
+   },
+   "24/beta": {
+    "offset": 1154572288,
+    "bytes": 124416
+   },
+   "24/alpha": {
+    "offset": 1154699264,
+    "bytes": 41472
+   },
+   "24/gate": {
+    "offset": 1154744320,
+    "bytes": 2654208
+   },
+   "24/o": {
+    "offset": 1157398528,
+    "bytes": 2654208
+   },
+   "24/router": {
+    "offset": 1160052736,
+    "bytes": 884736
+   },
+   "24/latent-in": {
+    "offset": 1160937472,
+    "bytes": 1327104
+   },
+   "24/shared-up": {
+    "offset": 1162264576,
+    "bytes": 7077888
+   },
+   "24/shared-down": {
+    "offset": 1169342464,
+    "bytes": 7077888
+   },
+   "24/latent-out": {
+    "offset": 1176420352,
+    "bytes": 1327104
+   },
+   "25/q": {
+    "offset": 1177747456,
+    "bytes": 5308416
+   },
+   "25/k": {
+    "offset": 1183055872,
+    "bytes": 15925248
+   },
+   "25/v": {
+    "offset": 1198981120,
+    "bytes": 7962624
+   },
+   "25/beta": {
+    "offset": 1206943744,
+    "bytes": 124416
+   },
+   "25/alpha": {
+    "offset": 1207070720,
+    "bytes": 41472
+   },
+   "25/gate": {
+    "offset": 1207115776,
+    "bytes": 2654208
+   },
+   "25/o": {
+    "offset": 1209769984,
+    "bytes": 2654208
+   },
+   "25/router": {
+    "offset": 1212424192,
+    "bytes": 884736
+   },
+   "25/latent-in": {
+    "offset": 1213308928,
+    "bytes": 1327104
+   },
+   "25/shared-up": {
+    "offset": 1214636032,
+    "bytes": 7077888
+   },
+   "25/shared-down": {
+    "offset": 1221713920,
+    "bytes": 7077888
+   },
+   "25/latent-out": {
+    "offset": 1228791808,
+    "bytes": 1327104
+   },
+   "26/q": {
+    "offset": 1230118912,
+    "bytes": 5308416
+   },
+   "26/k": {
+    "offset": 1235427328,
+    "bytes": 15925248
+   },
+   "26/v": {
+    "offset": 1251352576,
+    "bytes": 7962624
+   },
+   "26/beta": {
+    "offset": 1259315200,
+    "bytes": 124416
+   },
+   "26/alpha": {
+    "offset": 1259442176,
+    "bytes": 41472
+   },
+   "26/gate": {
+    "offset": 1259487232,
+    "bytes": 2654208
+   },
+   "26/o": {
+    "offset": 1262141440,
+    "bytes": 2654208
+   },
+   "27/q": {
+    "offset": 1264795648,
+    "bytes": 7077888
+   },
+   "27/k": {
+    "offset": 1271873536,
+    "bytes": 442368
+   },
+   "27/v": {
+    "offset": 1272315904,
+    "bytes": 442368
+   },
+   "27/ik": {
+    "offset": 1272758272,
+    "bytes": 221184
+   },
+   "27/iq": {
+    "offset": 1272979456,
+    "bytes": 884736
+   },
+   "27/iw": {
+    "offset": 1273864192,
+    "bytes": 6912
+   },
+   "27/o": {
+    "offset": 1273872384,
+    "bytes": 7077888
+   },
+   "27/router": {
+    "offset": 1280950272,
+    "bytes": 884736
+   },
+   "27/latent-in": {
+    "offset": 1281835008,
+    "bytes": 1327104
+   },
+   "27/shared-up": {
+    "offset": 1283162112,
+    "bytes": 7077888
+   },
+   "27/shared-down": {
+    "offset": 1290240000,
+    "bytes": 7077888
+   },
+   "27/latent-out": {
+    "offset": 1297317888,
+    "bytes": 1327104
+   },
+   "28/q": {
+    "offset": 1298644992,
+    "bytes": 5308416
+   },
+   "28/k": {
+    "offset": 1303953408,
+    "bytes": 15925248
+   },
+   "28/v": {
+    "offset": 1319878656,
+    "bytes": 7962624
+   },
+   "28/beta": {
+    "offset": 1327841280,
+    "bytes": 124416
+   },
+   "28/alpha": {
+    "offset": 1327968256,
+    "bytes": 41472
+   },
+   "28/gate": {
+    "offset": 1328013312,
+    "bytes": 2654208
+   },
+   "28/o": {
+    "offset": 1330667520,
+    "bytes": 2654208
+   },
+   "28/router": {
+    "offset": 1333321728,
+    "bytes": 884736
+   },
+   "28/latent-in": {
+    "offset": 1334206464,
+    "bytes": 1327104
+   },
+   "28/shared-up": {
+    "offset": 1335533568,
+    "bytes": 7077888
+   },
+   "28/shared-down": {
+    "offset": 1342611456,
+    "bytes": 7077888
+   },
+   "28/latent-out": {
+    "offset": 1349689344,
+    "bytes": 1327104
+   },
+   "29/q": {
+    "offset": 1351016448,
+    "bytes": 5308416
+   },
+   "29/k": {
+    "offset": 1356324864,
+    "bytes": 15925248
+   },
+   "29/v": {
+    "offset": 1372250112,
+    "bytes": 7962624
+   },
+   "29/beta": {
+    "offset": 1380212736,
+    "bytes": 124416
+   },
+   "29/alpha": {
+    "offset": 1380339712,
+    "bytes": 41472
+   },
+   "29/gate": {
+    "offset": 1380384768,
+    "bytes": 2654208
+   },
+   "29/o": {
+    "offset": 1383038976,
+    "bytes": 2654208
+   },
+   "29/router": {
+    "offset": 1385693184,
+    "bytes": 884736
+   },
+   "29/latent-in": {
+    "offset": 1386577920,
+    "bytes": 1327104
+   },
+   "29/shared-up": {
+    "offset": 1387905024,
+    "bytes": 7077888
+   },
+   "29/shared-down": {
+    "offset": 1394982912,
+    "bytes": 7077888
+   },
+   "29/latent-out": {
+    "offset": 1402060800,
+    "bytes": 1327104
+   },
+   "30/q": {
+    "offset": 1403387904,
+    "bytes": 5308416
+   },
+   "30/k": {
+    "offset": 1408696320,
+    "bytes": 15925248
+   },
+   "30/v": {
+    "offset": 1424621568,
+    "bytes": 7962624
+   },
+   "30/beta": {
+    "offset": 1432584192,
+    "bytes": 124416
+   },
+   "30/alpha": {
+    "offset": 1432711168,
+    "bytes": 41472
+   },
+   "30/gate": {
+    "offset": 1432756224,
+    "bytes": 2654208
+   },
+   "30/o": {
+    "offset": 1435410432,
+    "bytes": 2654208
+   },
+   "30/router": {
+    "offset": 1438064640,
+    "bytes": 884736
+   },
+   "30/latent-in": {
+    "offset": 1438949376,
+    "bytes": 1327104
+   },
+   "30/shared-up": {
+    "offset": 1440276480,
+    "bytes": 7077888
+   },
+   "30/shared-down": {
+    "offset": 1447354368,
+    "bytes": 7077888
+   },
+   "30/latent-out": {
+    "offset": 1454432256,
+    "bytes": 1327104
+   },
+   "31/q": {
+    "offset": 1455759360,
+    "bytes": 5308416
+   },
+   "31/k": {
+    "offset": 1461067776,
+    "bytes": 15925248
+   },
+   "31/v": {
+    "offset": 1476993024,
+    "bytes": 7962624
+   },
+   "31/beta": {
+    "offset": 1484955648,
+    "bytes": 124416
+   },
+   "31/alpha": {
+    "offset": 1485082624,
+    "bytes": 41472
+   },
+   "31/gate": {
+    "offset": 1485127680,
+    "bytes": 2654208
+   },
+   "31/o": {
+    "offset": 1487781888,
+    "bytes": 2654208
+   },
+   "32/q": {
+    "offset": 1490436096,
+    "bytes": 7077888
+   },
+   "32/k": {
+    "offset": 1497513984,
+    "bytes": 442368
+   },
+   "32/v": {
+    "offset": 1497956352,
+    "bytes": 442368
+   },
+   "32/ik": {
+    "offset": 1498398720,
+    "bytes": 221184
+   },
+   "32/iq": {
+    "offset": 1498619904,
+    "bytes": 884736
+   },
+   "32/iw": {
+    "offset": 1499504640,
+    "bytes": 6912
+   },
+   "32/o": {
+    "offset": 1499512832,
+    "bytes": 7077888
+   },
+   "32/router": {
+    "offset": 1506590720,
+    "bytes": 884736
+   },
+   "32/latent-in": {
+    "offset": 1507475456,
+    "bytes": 1327104
+   },
+   "32/shared-up": {
+    "offset": 1508802560,
+    "bytes": 7077888
+   },
+   "32/shared-down": {
+    "offset": 1515880448,
+    "bytes": 7077888
+   },
+   "32/latent-out": {
+    "offset": 1522958336,
+    "bytes": 1327104
+   },
+   "33/q": {
+    "offset": 1524285440,
+    "bytes": 5308416
+   },
+   "33/k": {
+    "offset": 1529593856,
+    "bytes": 15925248
+   },
+   "33/v": {
+    "offset": 1545519104,
+    "bytes": 7962624
+   },
+   "33/beta": {
+    "offset": 1553481728,
+    "bytes": 124416
+   },
+   "33/alpha": {
+    "offset": 1553608704,
+    "bytes": 41472
+   },
+   "33/gate": {
+    "offset": 1553653760,
+    "bytes": 2654208
+   },
+   "33/o": {
+    "offset": 1556307968,
+    "bytes": 2654208
+   },
+   "33/router": {
+    "offset": 1558962176,
+    "bytes": 884736
+   },
+   "33/latent-in": {
+    "offset": 1559846912,
+    "bytes": 1327104
+   },
+   "33/shared-up": {
+    "offset": 1561174016,
+    "bytes": 7077888
+   },
+   "33/shared-down": {
+    "offset": 1568251904,
+    "bytes": 7077888
+   },
+   "33/latent-out": {
+    "offset": 1575329792,
+    "bytes": 1327104
+   },
+   "34/q": {
+    "offset": 1576656896,
+    "bytes": 5308416
+   },
+   "34/k": {
+    "offset": 1581965312,
+    "bytes": 15925248
+   },
+   "34/v": {
+    "offset": 1597890560,
+    "bytes": 7962624
+   },
+   "34/beta": {
+    "offset": 1605853184,
+    "bytes": 124416
+   },
+   "34/alpha": {
+    "offset": 1605980160,
+    "bytes": 41472
+   },
+   "34/gate": {
+    "offset": 1606025216,
+    "bytes": 2654208
+   },
+   "34/o": {
+    "offset": 1608679424,
+    "bytes": 2654208
+   },
+   "34/router": {
+    "offset": 1611333632,
+    "bytes": 884736
+   },
+   "34/latent-in": {
+    "offset": 1612218368,
+    "bytes": 1327104
+   },
+   "34/shared-up": {
+    "offset": 1613545472,
+    "bytes": 7077888
+   },
+   "34/shared-down": {
+    "offset": 1620623360,
+    "bytes": 7077888
+   },
+   "34/latent-out": {
+    "offset": 1627701248,
+    "bytes": 1327104
+   },
+   "35/q": {
+    "offset": 1629028352,
+    "bytes": 5308416
+   },
+   "35/k": {
+    "offset": 1634336768,
+    "bytes": 15925248
+   },
+   "35/v": {
+    "offset": 1650262016,
+    "bytes": 7962624
+   },
+   "35/beta": {
+    "offset": 1658224640,
+    "bytes": 124416
+   },
+   "35/alpha": {
+    "offset": 1658351616,
+    "bytes": 41472
+   },
+   "35/gate": {
+    "offset": 1658396672,
+    "bytes": 2654208
+   },
+   "35/o": {
+    "offset": 1661050880,
+    "bytes": 2654208
+   },
+   "36/q": {
+    "offset": 1663705088,
+    "bytes": 7077888
+   },
+   "36/k": {
+    "offset": 1670782976,
+    "bytes": 442368
+   },
+   "36/v": {
+    "offset": 1671225344,
+    "bytes": 442368
+   },
+   "36/ik": {
+    "offset": 1671667712,
+    "bytes": 221184
+   },
+   "36/iq": {
+    "offset": 1671888896,
+    "bytes": 884736
+   },
+   "36/iw": {
+    "offset": 1672773632,
+    "bytes": 6912
+   },
+   "36/o": {
+    "offset": 1672781824,
+    "bytes": 7077888
+   },
+   "36/router": {
+    "offset": 1679859712,
+    "bytes": 884736
+   },
+   "36/latent-in": {
+    "offset": 1680744448,
+    "bytes": 1327104
+   },
+   "36/shared-up": {
+    "offset": 1682071552,
+    "bytes": 7077888
+   },
+   "36/shared-down": {
+    "offset": 1689149440,
+    "bytes": 7077888
+   },
+   "36/latent-out": {
+    "offset": 1696227328,
+    "bytes": 1327104
+   },
+   "37/q": {
+    "offset": 1697554432,
+    "bytes": 5308416
+   },
+   "37/k": {
+    "offset": 1702862848,
+    "bytes": 15925248
+   },
+   "37/v": {
+    "offset": 1718788096,
+    "bytes": 7962624
+   },
+   "37/beta": {
+    "offset": 1726750720,
+    "bytes": 124416
+   },
+   "37/alpha": {
+    "offset": 1726877696,
+    "bytes": 41472
+   },
+   "37/gate": {
+    "offset": 1726922752,
+    "bytes": 2654208
+   },
+   "37/o": {
+    "offset": 1729576960,
+    "bytes": 2654208
+   },
+   "37/router": {
+    "offset": 1732231168,
+    "bytes": 884736
+   },
+   "37/latent-in": {
+    "offset": 1733115904,
+    "bytes": 1327104
+   },
+   "37/shared-up": {
+    "offset": 1734443008,
+    "bytes": 7077888
+   },
+   "37/shared-down": {
+    "offset": 1741520896,
+    "bytes": 7077888
+   },
+   "37/latent-out": {
+    "offset": 1748598784,
+    "bytes": 1327104
+   },
+   "38/q": {
+    "offset": 1749925888,
+    "bytes": 5308416
+   },
+   "38/k": {
+    "offset": 1755234304,
+    "bytes": 15925248
+   },
+   "38/v": {
+    "offset": 1771159552,
+    "bytes": 7962624
+   },
+   "38/beta": {
+    "offset": 1779122176,
+    "bytes": 124416
+   },
+   "38/alpha": {
+    "offset": 1779249152,
+    "bytes": 41472
+   },
+   "38/gate": {
+    "offset": 1779294208,
+    "bytes": 2654208
+   },
+   "38/o": {
+    "offset": 1781948416,
+    "bytes": 2654208
+   },
+   "38/dense-up": {
+    "offset": 1784602624,
+    "bytes": 21233664
+   },
+   "38/dense-down": {
+    "offset": 1805836288,
+    "bytes": 21233664
+   },
+   "39/q": {
+    "offset": 1827069952,
+    "bytes": 5308416
+   },
+   "39/k": {
+    "offset": 1832378368,
+    "bytes": 15925248
+   },
+   "39/v": {
+    "offset": 1848303616,
+    "bytes": 7962624
+   },
+   "39/beta": {
+    "offset": 1856266240,
+    "bytes": 124416
+   },
+   "39/alpha": {
+    "offset": 1856393216,
+    "bytes": 41472
+   },
+   "39/gate": {
+    "offset": 1856438272,
+    "bytes": 2654208
+   },
+   "39/o": {
+    "offset": 1859092480,
+    "bytes": 2654208
+   },
+   "39/dense-up": {
+    "offset": 1861746688,
+    "bytes": 21233664
+   },
+   "39/dense-down": {
+    "offset": 1882980352,
+    "bytes": 21233664
+   },
+   "40/output": {
+    "offset": 1904214016,
+    "bytes": 855638016
+   },
+   "bank 3": {
+    "offset": 2759852032,
+    "bytes": 830472192
+   },
+   "bank 4": {
+    "offset": 3590324224,
+    "bytes": 830472192
+   },
+   "bank 5": {
+    "offset": 4420796416,
+    "bytes": 830472192
+   },
+   "bank 7": {
+    "offset": 5251268608,
+    "bytes": 830472192
+   },
+   "bank 8": {
+    "offset": 6081740800,
+    "bytes": 830472192
+   },
+   "bank 9": {
+    "offset": 6912212992,
+    "bytes": 830472192
+   },
+   "bank 10": {
+    "offset": 7742685184,
+    "bytes": 830472192
+   },
+   "bank 12": {
+    "offset": 8573157376,
+    "bytes": 830472192
+   },
+   "bank 13": {
+    "offset": 9403629568,
+    "bytes": 830472192
+   },
+   "bank 14": {
+    "offset": 10234101760,
+    "bytes": 830472192
+   },
+   "bank 15": {
+    "offset": 11064573952,
+    "bytes": 830472192
+   },
+   "bank 17": {
+    "offset": 11895046144,
+    "bytes": 830472192
+   },
+   "bank 18": {
+    "offset": 12725518336,
+    "bytes": 830472192
+   },
+   "bank 19": {
+    "offset": 13555990528,
+    "bytes": 830472192
+   },
+   "bank 20": {
+    "offset": 14386462720,
+    "bytes": 830472192
+   },
+   "bank 22": {
+    "offset": 15216934912,
+    "bytes": 830472192
+   },
+   "bank 23": {
+    "offset": 16047407104,
+    "bytes": 830472192
+   },
+   "bank 24": {
+    "offset": 16877879296,
+    "bytes": 830472192
+   },
+   "bank 25": {
+    "offset": 17708351488,
+    "bytes": 830472192
+   },
+   "bank 27": {
+    "offset": 18538823680,
+    "bytes": 830472192
+   },
+   "bank 28": {
+    "offset": 19369295872,
+    "bytes": 830472192
+   },
+   "bank 29": {
+    "offset": 20199768064,
+    "bytes": 830472192
+   },
+   "bank 30": {
+    "offset": 21030240256,
+    "bytes": 830472192
+   },
+   "bank 32": {
+    "offset": 21860712448,
+    "bytes": 830472192
+   },
+   "bank 33": {
+    "offset": 22691184640,
+    "bytes": 830472192
+   },
+   "bank 34": {
+    "offset": 23521656832,
+    "bytes": 830472192
+   },
+   "bank 36": {
+    "offset": 24352129024,
+    "bytes": 830472192
+   },
+   "bank 37": {
+    "offset": 25182601216,
+    "bytes": 830472192
+   }
+  },
+  "capacity": 34359738368,
+  "used": 26013073408,
+  "free": 8346664960
+ },
+ "PS": {
+  "allocations": {
+   "OS and scratch": {
+    "offset": 0,
+    "bytes": 2147483648
+   },
+   "-1/embedding-1": {
+    "offset": 2147483648,
+    "bytes": 855638016
+   },
+   "0/recurrent state + conv": {
+    "offset": 3003121664,
+    "bytes": 989184
+   },
+   "0/attention parameters": {
+    "offset": 3004112896,
+    "bytes": 289020
+   },
+   "0/ffn parameters": {
+    "offset": 3004403712,
+    "bytes": 12348
+   },
+   "1/recurrent state + conv": {
+    "offset": 3004420096,
+    "bytes": 989184
+   },
+   "1/attention parameters": {
+    "offset": 3005411328,
+    "bytes": 289020
+   },
+   "1/ffn parameters": {
+    "offset": 3005702144,
+    "bytes": 12348
+   },
+   "2/recurrent state + conv": {
+    "offset": 3005718528,
+    "bytes": 989184
+   },
+   "2/attention parameters": {
+    "offset": 3006709760,
+    "bytes": 289020
+   },
+   "3/attention state": {
+    "offset": 3007000576,
+    "bytes": 5242880
+   },
+   "3/attention parameters": {
+    "offset": 3012243456,
+    "bytes": 37948
+   },
+   "3/ffn parameters": {
+    "offset": 3012284416,
+    "bytes": 29768
+   },
+   "4/recurrent state + conv": {
+    "offset": 3012317184,
+    "bytes": 989184
+   },
+   "4/attention parameters": {
+    "offset": 3013308416,
+    "bytes": 289020
+   },
+   "4/ffn parameters": {
+    "offset": 3013599232,
+    "bytes": 29768
+   },
+   "5/recurrent state + conv": {
+    "offset": 3013632000,
+    "bytes": 989184
+   },
+   "5/attention parameters": {
+    "offset": 3014623232,
+    "bytes": 289020
+   },
+   "5/ffn parameters": {
+    "offset": 3014914048,
+    "bytes": 29768
+   },
+   "6/recurrent state + conv": {
+    "offset": 3014946816,
+    "bytes": 989184
+   },
+   "6/attention parameters": {
+    "offset": 3015938048,
+    "bytes": 289020
+   },
+   "7/attention state": {
+    "offset": 3016228864,
+    "bytes": 5242880
+   },
+   "7/attention parameters": {
+    "offset": 3021471744,
+    "bytes": 37948
+   },
+   "7/ffn parameters": {
+    "offset": 3021512704,
+    "bytes": 29768
+   },
+   "8/recurrent state + conv": {
+    "offset": 3021545472,
+    "bytes": 989184
+   },
+   "8/attention parameters": {
+    "offset": 3022536704,
+    "bytes": 289020
+   },
+   "8/ffn parameters": {
+    "offset": 3022827520,
+    "bytes": 29768
+   },
+   "9/recurrent state + conv": {
+    "offset": 3022860288,
+    "bytes": 989184
+   },
+   "9/attention parameters": {
+    "offset": 3023851520,
+    "bytes": 289020
+   },
+   "9/ffn parameters": {
+    "offset": 3024142336,
+    "bytes": 29768
+   },
+   "10/recurrent state + conv": {
+    "offset": 3024175104,
+    "bytes": 989184
+   },
+   "10/attention parameters": {
+    "offset": 3025166336,
+    "bytes": 289020
+   },
+   "10/ffn parameters": {
+    "offset": 3025457152,
+    "bytes": 29768
+   },
+   "11/recurrent state + conv": {
+    "offset": 3025489920,
+    "bytes": 989184
+   },
+   "11/attention parameters": {
+    "offset": 3026481152,
+    "bytes": 289020
+   },
+   "12/attention state": {
+    "offset": 3026771968,
+    "bytes": 5242880
+   },
+   "12/attention parameters": {
+    "offset": 3032014848,
+    "bytes": 37948
+   },
+   "12/ffn parameters": {
+    "offset": 3032055808,
+    "bytes": 29768
+   },
+   "13/recurrent state + conv": {
+    "offset": 3032088576,
+    "bytes": 989184
+   },
+   "13/attention parameters": {
+    "offset": 3033079808,
+    "bytes": 289020
+   },
+   "13/ffn parameters": {
+    "offset": 3033370624,
+    "bytes": 29768
+   },
+   "14/recurrent state + conv": {
+    "offset": 3033403392,
+    "bytes": 989184
+   },
+   "14/attention parameters": {
+    "offset": 3034394624,
+    "bytes": 289020
+   },
+   "14/ffn parameters": {
+    "offset": 3034685440,
+    "bytes": 29768
+   },
+   "15/recurrent state + conv": {
+    "offset": 3034718208,
+    "bytes": 989184
+   },
+   "15/attention parameters": {
+    "offset": 3035709440,
+    "bytes": 289020
+   },
+   "15/ffn parameters": {
+    "offset": 3036000256,
+    "bytes": 29768
+   },
+   "16/recurrent state + conv": {
+    "offset": 3036033024,
+    "bytes": 989184
+   },
+   "16/attention parameters": {
+    "offset": 3037024256,
+    "bytes": 289020
+   },
+   "17/attention state": {
+    "offset": 3037315072,
+    "bytes": 5242880
+   },
+   "17/attention parameters": {
+    "offset": 3042557952,
+    "bytes": 37948
+   },
+   "17/ffn parameters": {
+    "offset": 3042598912,
+    "bytes": 29768
+   },
+   "18/recurrent state + conv": {
+    "offset": 3042631680,
+    "bytes": 989184
+   },
+   "18/attention parameters": {
+    "offset": 3043622912,
+    "bytes": 289020
+   },
+   "18/ffn parameters": {
+    "offset": 3043913728,
+    "bytes": 29768
+   },
+   "19/recurrent state + conv": {
+    "offset": 3043946496,
+    "bytes": 989184
+   },
+   "19/attention parameters": {
+    "offset": 3044937728,
+    "bytes": 289020
+   },
+   "19/ffn parameters": {
+    "offset": 3045228544,
+    "bytes": 29768
+   },
+   "20/recurrent state + conv": {
+    "offset": 3045261312,
+    "bytes": 989184
+   },
+   "20/attention parameters": {
+    "offset": 3046252544,
+    "bytes": 289020
+   },
+   "20/ffn parameters": {
+    "offset": 3046543360,
+    "bytes": 29768
+   },
+   "21/recurrent state + conv": {
+    "offset": 3046576128,
+    "bytes": 989184
+   },
+   "21/attention parameters": {
+    "offset": 3047567360,
+    "bytes": 289020
+   },
+   "22/attention state": {
+    "offset": 3047858176,
+    "bytes": 5242880
+   },
+   "22/attention parameters": {
+    "offset": 3053101056,
+    "bytes": 37948
+   },
+   "22/ffn parameters": {
+    "offset": 3053142016,
+    "bytes": 29768
+   },
+   "23/recurrent state + conv": {
+    "offset": 3053174784,
+    "bytes": 989184
+   },
+   "23/attention parameters": {
+    "offset": 3054166016,
+    "bytes": 289020
+   },
+   "23/ffn parameters": {
+    "offset": 3054456832,
+    "bytes": 29768
+   },
+   "24/recurrent state + conv": {
+    "offset": 3054489600,
+    "bytes": 989184
+   },
+   "24/attention parameters": {
+    "offset": 3055480832,
+    "bytes": 289020
+   },
+   "24/ffn parameters": {
+    "offset": 3055771648,
+    "bytes": 29768
+   },
+   "25/recurrent state + conv": {
+    "offset": 3055804416,
+    "bytes": 989184
+   },
+   "25/attention parameters": {
+    "offset": 3056795648,
+    "bytes": 289020
+   },
+   "25/ffn parameters": {
+    "offset": 3057086464,
+    "bytes": 29768
+   },
+   "26/recurrent state + conv": {
+    "offset": 3057119232,
+    "bytes": 989184
+   },
+   "26/attention parameters": {
+    "offset": 3058110464,
+    "bytes": 289020
+   },
+   "27/attention state": {
+    "offset": 3058401280,
+    "bytes": 5242880
+   },
+   "27/attention parameters": {
+    "offset": 3063644160,
+    "bytes": 37948
+   },
+   "27/ffn parameters": {
+    "offset": 3063685120,
+    "bytes": 29768
+   },
+   "28/recurrent state + conv": {
+    "offset": 3063717888,
+    "bytes": 989184
+   },
+   "28/attention parameters": {
+    "offset": 3064709120,
+    "bytes": 289020
+   },
+   "28/ffn parameters": {
+    "offset": 3064999936,
+    "bytes": 29768
+   },
+   "29/recurrent state + conv": {
+    "offset": 3065032704,
+    "bytes": 989184
+   },
+   "29/attention parameters": {
+    "offset": 3066023936,
+    "bytes": 289020
+   },
+   "29/ffn parameters": {
+    "offset": 3066314752,
+    "bytes": 29768
+   },
+   "30/recurrent state + conv": {
+    "offset": 3066347520,
+    "bytes": 989184
+   },
+   "30/attention parameters": {
+    "offset": 3067338752,
+    "bytes": 289020
+   },
+   "30/ffn parameters": {
+    "offset": 3067629568,
+    "bytes": 29768
+   },
+   "31/recurrent state + conv": {
+    "offset": 3067662336,
+    "bytes": 989184
+   },
+   "31/attention parameters": {
+    "offset": 3068653568,
+    "bytes": 289020
+   },
+   "32/attention state": {
+    "offset": 3068944384,
+    "bytes": 5242880
+   },
+   "32/attention parameters": {
+    "offset": 3074187264,
+    "bytes": 37948
+   },
+   "32/ffn parameters": {
+    "offset": 3074228224,
+    "bytes": 29768
+   },
+   "33/recurrent state + conv": {
+    "offset": 3074260992,
+    "bytes": 989184
+   },
+   "33/attention parameters": {
+    "offset": 3075252224,
+    "bytes": 289020
+   },
+   "33/ffn parameters": {
+    "offset": 3075543040,
+    "bytes": 29768
+   },
+   "34/recurrent state + conv": {
+    "offset": 3075575808,
+    "bytes": 989184
+   },
+   "34/attention parameters": {
+    "offset": 3076567040,
+    "bytes": 289020
+   },
+   "34/ffn parameters": {
+    "offset": 3076857856,
+    "bytes": 29768
+   },
+   "35/recurrent state + conv": {
+    "offset": 3076890624,
+    "bytes": 989184
+   },
+   "35/attention parameters": {
+    "offset": 3077881856,
+    "bytes": 289020
+   },
+   "36/attention state": {
+    "offset": 3078172672,
+    "bytes": 5242880
+   },
+   "36/attention parameters": {
+    "offset": 3083415552,
+    "bytes": 37948
+   },
+   "36/ffn parameters": {
+    "offset": 3083456512,
+    "bytes": 29768
+   },
+   "37/recurrent state + conv": {
+    "offset": 3083489280,
+    "bytes": 989184
+   },
+   "37/attention parameters": {
+    "offset": 3084480512,
+    "bytes": 289020
+   },
+   "37/ffn parameters": {
+    "offset": 3084771328,
+    "bytes": 29768
+   },
+   "38/recurrent state + conv": {
+    "offset": 3084804096,
+    "bytes": 989184
+   },
+   "38/attention parameters": {
+    "offset": 3085795328,
+    "bytes": 289020
+   },
+   "38/ffn parameters": {
+    "offset": 3086086144,
+    "bytes": 12348
+   },
+   "39/recurrent state + conv": {
+    "offset": 3086102528,
+    "bytes": 989184
+   },
+   "39/attention parameters": {
+    "offset": 3087093760,
+    "bytes": 289020
+   },
+   "39/ffn parameters": {
+    "offset": 3087384576,
+    "bytes": 12348
+   },
+   "40/output norm": {
+    "offset": 3087400960,
+    "bytes": 12300
+   }
+  },
+  "capacity": 8589934592,
+  "used": 3087413260,
+  "free": 5502521332
+ }
+}

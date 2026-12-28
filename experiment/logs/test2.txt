@@ -1,0 +1,6 @@
+PASS q4_0    1270 exact finite rows, 10 non-finite flags, 5 widths, random bubbles and resets
+PASS q8_0    1270 exact finite rows, 10 non-finite flags, 5 widths, random bubbles and resets
+PASS iq2_xxs 1270 exact finite rows, 10 non-finite flags, 5 widths, random bubbles and resets
+PASS 40 selections, 41,160 indices including ties
+PASS 288 recurrent tiles with feedback and bubbles, 589,824 states and 4,608 readouts
+PASS 64 multipliers in the row array. [2449748, 327760, 43515, 25367] [clock edges, matrix words, IQ2 holds, injected matrix gaps]

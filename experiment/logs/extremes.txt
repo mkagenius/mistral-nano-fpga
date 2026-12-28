@@ -1,0 +1,4 @@
+PASS 12 bits, 1152 extreme rows across three formats, signed half scales and both input limits.
+Absolute scaled sum bound as a fraction of 2**79 0.0609901025891304
+PASS 16 bits, 1152 extreme rows across three formats, signed half scales and both input limits.
+Absolute scaled sum bound as a fraction of 2**79 0.9758416414260864

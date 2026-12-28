@@ -1,0 +1,1 @@
+PASS synthetic GGUF directories with 486 expected tensors, 1 format change and 1 truncated header.

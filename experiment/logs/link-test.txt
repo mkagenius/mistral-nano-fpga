@@ -1,0 +1,3 @@
+PASS 115182 exact finite rows, 18 bad scales, 108 framed commands
+PASS 9 invalid commands, 12 response faults, randomized stalls, both ports, no reset between valid commands
+{'pl_read_bytes': 15316032, 'ps_read_bytes': 15316032, 'pl_bursts': 3792, 'ps_bursts': 3792, 'max_outstanding': 8, 'r_stall_cycles': 179819, 'output_stall_cycles': 513193, 'pl_stream_cycles': 511980, 'ps_stream_cycles': 1547281, 'commands': 108, 'input_bytes': 561600, 'output_bytes': 1382400}

@@ -1,0 +1,4 @@
+PASS 41472 exact matrix rows, 90 descriptors on the 128/512-bit ports
+PASS three invalid descriptors, 12 injected error responses or RLAST faults, random stalls, unaligned-to-page starts, 40-bit end boundary
+PASS direct GDP and both selection modes
+{'pl_read_bytes': 9393216, 'ps_read_bytes': 9393216, 'pl_bursts': 2337, 'ps_bursts': 2337, 'max_outstanding': 8, 'r_stall_cycles': 74603, 'output_stall_cycles': 324254, 'pl_stream_cycles': 303702, 'ps_stream_cycles': 925910, 'commands': 90}

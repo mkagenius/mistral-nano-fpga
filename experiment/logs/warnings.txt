@@ -1,0 +1,278 @@
+synth1
+3 checks found zero structural problems.
+ABC: Warning: The network is combinational.
+Lexer warning: The SystemVerilog keyword `bit' (at <pyosys>/share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Warning: Replacing memory \factor with list of registers. See rtl/group32.sv:57
+Warning: Replacing memory \l16 with list of registers. See rtl/group32.sv:66
+Warning: Replacing memory \l2 with list of registers. See rtl/group32.sv:63
+Warning: Replacing memory \l4 with list of registers. See rtl/group32.sv:64
+Warning: Replacing memory \l8 with list of registers. See rtl/group32.sv:65
+Warning: Replacing memory \p with list of registers. See rtl/group32.sv:62
+Warning: Replacing memory \shift with list of registers. See rtl/group32.sv:59
+Warning: Replacing memory \wt with list of registers. See rtl/group32.sv:31
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.0.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.0.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.1.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.1.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.10.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.10.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.2.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.2.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.3.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.3.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.4.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.4.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.5.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.5.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.6.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.6.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.7.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.7.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.8.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.8.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.9.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000001.act_ram.0.9.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.ADDRARDADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.ADDRBWRADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DINADIN from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DINPADINP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTADOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTBDOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTPADOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTPBDOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.ADDRARDADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.ADDRBWRADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DINADIN from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTADOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTBDOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTPADOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTPBDOUTP from 8 bits to 4 bits.
+
+synth2
+3 checks found zero structural problems.
+ABC: Warning: The network is combinational.
+Lexer warning: The SystemVerilog keyword `bit' (at <pyosys>/share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Warning: Replacing memory \factor with list of registers. See rtl/group32.sv:57
+Warning: Replacing memory \l16 with list of registers. See rtl/group32.sv:66
+Warning: Replacing memory \l2 with list of registers. See rtl/group32.sv:63
+Warning: Replacing memory \l4 with list of registers. See rtl/group32.sv:64
+Warning: Replacing memory \l8 with list of registers. See rtl/group32.sv:65
+Warning: Replacing memory \p with list of registers. See rtl/group32.sv:62
+Warning: Replacing memory \shift with list of registers. See rtl/group32.sv:59
+Warning: Replacing memory \wt with list of registers. See rtl/group32.sv:31
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.0.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.0.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.1.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.1.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.10.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.10.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.2.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.2.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.3.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.3.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.4.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.4.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.5.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.5.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.6.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.6.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.7.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.7.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.8.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.8.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.9.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000010.act_ram.0.9.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.ADDRARDADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.ADDRBWRADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DINADIN from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DINPADINP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTADOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTBDOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTPADOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTPBDOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.ADDRARDADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.ADDRBWRADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DINADIN from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTADOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTBDOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTPADOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTPBDOUTP from 8 bits to 4 bits.
+
+synth4
+3 checks found zero structural problems.
+ABC: Warning: The network is combinational.
+Lexer warning: The SystemVerilog keyword `bit' (at <pyosys>/share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Warning: Replacing memory \factor with list of registers. See rtl/group32.sv:57
+Warning: Replacing memory \l16 with list of registers. See rtl/group32.sv:66
+Warning: Replacing memory \l2 with list of registers. See rtl/group32.sv:63
+Warning: Replacing memory \l4 with list of registers. See rtl/group32.sv:64
+Warning: Replacing memory \l8 with list of registers. See rtl/group32.sv:65
+Warning: Replacing memory \p with list of registers. See rtl/group32.sv:62
+Warning: Replacing memory \shift with list of registers. See rtl/group32.sv:59
+Warning: Replacing memory \wt with list of registers. See rtl/group32.sv:31
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.0.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.0.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.1.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.1.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.10.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.10.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.2.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.2.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.3.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.3.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.4.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.4.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.5.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.5.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.6.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.6.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.7.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.7.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.8.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.8.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.9.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.9.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.ADDRARDADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.ADDRBWRADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DINADIN from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DINPADINP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTADOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTBDOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTPADOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTPBDOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.ADDRARDADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.ADDRBWRADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DINADIN from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTADOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTBDOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTPADOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTPBDOUTP from 8 bits to 4 bits.
+
+soc
+3 checks found zero structural problems.
+ABC: Warning: The network is combinational.
+Lexer warning: The SystemVerilog keyword `bit' (at <pyosys>/share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Warning: Replacing memory \factor with list of registers. See rtl/group32.sv:57
+Warning: Replacing memory \l16 with list of registers. See rtl/group32.sv:66
+Warning: Replacing memory \l2 with list of registers. See rtl/group32.sv:63
+Warning: Replacing memory \l4 with list of registers. See rtl/group32.sv:64
+Warning: Replacing memory \l8 with list of registers. See rtl/group32.sv:65
+Warning: Replacing memory \p with list of registers. See rtl/group32.sv:62
+Warning: Replacing memory \shift with list of registers. See rtl/group32.sv:59
+Warning: Replacing memory \wt with list of registers. See rtl/group32.sv:31
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.0.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.0.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.1.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.1.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.10.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.10.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.2.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.2.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.3.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.3.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.4.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.4.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.5.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.5.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.6.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.6.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.7.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.7.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.8.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.8.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.9.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod\matrix\R=s32'00000000000000000000000000000100.act_ram.0.9.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.ADDRARDADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.ADDRBWRADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DINADIN from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DINPADINP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTADOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTBDOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTPADOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTPBDOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.ADDRARDADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.ADDRBWRADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DINADIN from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTADOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTBDOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTPADOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTPBDOUTP from 8 bits to 4 bits.
+
+link
+3 checks found zero structural problems.
+ABC: Warning: The network is combinational.
+Lexer warning: The SystemVerilog keyword `bit' (at <pyosys>/share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Warning: Replacing memory \factor with list of registers. See rtl/group32.sv:57
+Warning: Replacing memory \l16 with list of registers. See rtl/group32.sv:66
+Warning: Replacing memory \l2 with list of registers. See rtl/group32.sv:63
+Warning: Replacing memory \l4 with list of registers. See rtl/group32.sv:64
+Warning: Replacing memory \l8 with list of registers. See rtl/group32.sv:65
+Warning: Replacing memory \p with list of registers. See rtl/group32.sv:62
+Warning: Replacing memory \shift with list of registers. See rtl/group32.sv:59
+Warning: Replacing memory \wt with list of registers. See rtl/group32.sv:31
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.0.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.0.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.1.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.1.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.10.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.10.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.2.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.2.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.3.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.3.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.4.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.4.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.5.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.5.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.6.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.6.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.7.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.7.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.8.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.8.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.9.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$22ac01189bf6995a825d029f9b589b282bf6900b\matrix.act_ram.0.9.ADDRBWRADDR from 16 bits to 14 bits.
+
+wide
+3 checks found zero structural problems.
+ABC: Warning: The network is combinational.
+Lexer warning: The SystemVerilog keyword `bit' (at <pyosys>/share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Warning: Replacing memory \factor with list of registers. See rtl/group32.sv:57
+Warning: Replacing memory \l16 with list of registers. See rtl/group32.sv:66
+Warning: Replacing memory \l2 with list of registers. See rtl/group32.sv:63
+Warning: Replacing memory \l4 with list of registers. See rtl/group32.sv:64
+Warning: Replacing memory \l8 with list of registers. See rtl/group32.sv:65
+Warning: Replacing memory \p with list of registers. See rtl/group32.sv:62
+Warning: Replacing memory \shift with list of registers. See rtl/group32.sv:59
+Warning: Replacing memory \wt with list of registers. See rtl/group32.sv:31
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.0.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.0.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.1.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.1.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.10.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.10.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.11.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.11.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.12.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.12.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.13.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.13.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.14.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.14.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.2.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.2.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.3.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.3.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.4.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.4.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.5.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.5.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.6.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.6.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.7.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.7.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.8.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.8.ADDRBWRADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.9.ADDRARDADDR from 16 bits to 14 bits.
+Warning: Resizing cell port $paramod$02e90eaf107f8207ac1cd9816d3e94148383b001\matrix.act_ram.0.9.ADDRBWRADDR from 16 bits to 14 bits.
+

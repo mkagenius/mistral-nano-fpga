@@ -1,0 +1,188 @@
+{
+  "mapping": {
+    "yosys": {
+      "core1": {
+        "lut_logic": 6920,
+        "ff": 3941,
+        "bram36": 7.5,
+        "dsp": 50
+      },
+      "core2": {
+        "lut_logic": 9045,
+        "ff": 6039,
+        "bram36": 7.5,
+        "dsp": 84
+      },
+      "core4": {
+        "lut_logic": 13351,
+        "ff": 10235,
+        "bram36": 7.5,
+        "dsp": 152
+      },
+      "system": {
+        "lut_logic": 15163,
+        "ff": 11509,
+        "bram36": 7.5,
+        "dsp": 152
+      },
+      "link": {
+        "lut_logic": 10904,
+        "ff": 10389,
+        "bram36": 5.5,
+        "dsp": 137
+      },
+      "wide": {
+        "lut_logic": 11486,
+        "ff": 11573,
+        "bram36": 7.5,
+        "dsp": 141
+      }
+    },
+    "capacity": {
+      "lut_logic": 70560,
+      "ff": 141120,
+      "bram36": 216,
+      "dsp": 360
+    },
+    "hummingbird_fig9_mig": {
+      "lut_logic": 14969,
+      "ff": 20274,
+      "bram36": 25.5,
+      "dsp": 3
+    },
+    "amd_xcku5p_UltraScalePlus_mm2s_128DW_2_200": {
+      "lut_logic": 3264,
+      "ff": 5590,
+      "bram36": 8,
+      "dsp": 0
+    },
+    "arithmetic_only_wide_plus_mig_plus_dma": {
+      "lut_logic": 29719,
+      "ff": 37437,
+      "bram36": 41.0,
+      "dsp": 144
+    }
+  },
+  "storage": {
+    "custom_weights": 26878951996,
+    "model_state": 73596928,
+    "all_resident_without_alignment": 29100032572,
+    "free_24_ps": 595587072,
+    "free_24_pl": 184139776,
+    "optional_processor_copy": 84295680,
+    "free_24_ps_after_copy": 511291392,
+    "staged_step_bytes": 64884736,
+    "backing_file_bytes": 4395630592,
+    "resident_plan_free_ps": 5502521332,
+    "resident_plan_free_pl": 8346664960
+  },
+  "runs": {
+    "iq2": {
+      "cycles": 61277404,
+      "matrix_bytes": 3213809664,
+      "argmax": 20278
+    },
+    "iq2h": {
+      "cycles": 54985948,
+      "matrix_bytes": 2811156480,
+      "argmax": 25782
+    },
+    "backed": {
+      "cycles": 61277404,
+      "matrix_bytes": 3213809664,
+      "argmax": 20278
+    },
+    "system": {
+      "cycles": 90477502,
+      "matrix_bytes": 3213809664,
+      "argmax": 20278
+    },
+    "link": {
+      "cycles": 86661251,
+      "matrix_bytes": 3213809664,
+      "argmax": 34133
+    },
+    "resident": {
+      "cycles": 76382327,
+      "matrix_bytes": 3213809664,
+      "argmax": 34133
+    },
+    "wide": {
+      "cycles": 86779884,
+      "matrix_bytes": 3213809664,
+      "argmax": 13545
+    },
+    "resident-wide": {
+      "cycles": 76495728,
+      "matrix_bytes": 3213809664,
+      "argmax": 13545
+    }
+  },
+  "floor": {
+    "wide": {
+      "cycles": 63152484,
+      "min_MHz_at_five": 315.76242
+    },
+    "resident-wide": {
+      "cycles": 57492324,
+      "min_MHz_at_five": 287.46162
+    }
+  },
+  "cpu": {
+    "sparse_state_mac_terms": 150994944,
+    "recurrent_convolution_mac_terms": 46202880
+  },
+  "precision": {
+    "activations": {
+      "shared_expert_slots": 1168,
+      "total_slots": 1400,
+      "same_top_id": 3,
+      "runs": 5,
+      "min_cosine": 0.331759877798171,
+      "max_cosine": 0.9785453446295628
+    },
+    "wide": {
+      "shared_expert_slots": 1400,
+      "total_slots": 1400,
+      "same_top_id": 5,
+      "runs": 5,
+      "min_cosine": 0.9999985759249539,
+      "max_cosine": 0.9999997203158466
+    }
+  },
+  "feedback": [
+    [
+      4094,
+      0,
+      13545
+    ],
+    [
+      4095,
+      13545,
+      124612
+    ],
+    [
+      4096,
+      124612,
+      172296
+    ]
+  ],
+  "usd": {
+    "paper_board": 150,
+    "paper_chip": 45,
+    "non_fpga_batch_inputs": 105,
+    "chip_ceiling_for_300_without_extras": 195,
+    "chip_plus_module_ceiling_for_40_without_extras": 228,
+    "win_source_single": 117.771,
+    "mouser_single": 1408.43,
+    "hybrid_examples_only": [
+      222.771,
+      1513.43
+    ]
+  },
+  "gguf_file_bytes": {
+    "UD-IQ2_XXS": 26760020512,
+    "UD-Q2_K_XL": 38325811744,
+    "UD-IQ3_XXS": 41400149536
+  }
+}

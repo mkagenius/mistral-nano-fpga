@@ -1,0 +1,2942 @@
+{
+ "summary": {
+  "iq2_bytes": 26878951996,
+  "state_bytes": 73596928,
+  "bytes_per_pair": 1622016,
+  "bank_bytes": 830472192,
+  "resident_expert_banks": 24,
+  "nvme_payload_per_step": 64884736,
+  "offloaded_layers": [
+   3,
+   13,
+   23,
+   33
+  ],
+  "ps_layers": [
+   5,
+   9,
+   14,
+   19,
+   24,
+   29,
+   34
+  ],
+  "pl_layers": [
+   4,
+   7,
+   8,
+   10,
+   12,
+   15,
+   17,
+   18,
+   20,
+   22,
+   25,
+   27,
+   28,
+   30,
+   32,
+   36,
+   37
+  ],
+  "baseline_token_traffic": 3312744188,
+  "pl_base": 2843689532
+ },
+ "PL": {
+  "capacity": 17179869184,
+  "used": 16995729408,
+  "free": 184139776,
+  "allocations": [
+   {
+    "name": "0/q",
+    "offset": 0,
+    "bytes": 5308416
+   },
+   {
+    "name": "0/k",
+    "offset": 5308416,
+    "bytes": 15925248
+   },
+   {
+    "name": "0/v",
+    "offset": 21233664,
+    "bytes": 7962624
+   },
+   {
+    "name": "0/beta",
+    "offset": 29196288,
+    "bytes": 124416
+   },
+   {
+    "name": "0/alpha",
+    "offset": 29323264,
+    "bytes": 41472
+   },
+   {
+    "name": "0/gate",
+    "offset": 29368320,
+    "bytes": 2654208
+   },
+   {
+    "name": "0/recurrent state + conv",
+    "offset": 32022528,
+    "bytes": 989184
+   },
+   {
+    "name": "0/o",
+    "offset": 33013760,
+    "bytes": 2654208
+   },
+   {
+    "name": "0/attention parameters",
+    "offset": 35667968,
+    "bytes": 289020
+   },
+   {
+    "name": "0/dense-up",
+    "offset": 35958784,
+    "bytes": 21233664
+   },
+   {
+    "name": "0/dense-down",
+    "offset": 57192448,
+    "bytes": 21233664
+   },
+   {
+    "name": "0/ffn parameters",
+    "offset": 78426112,
+    "bytes": 12348
+   },
+   {
+    "name": "1/q",
+    "offset": 78442496,
+    "bytes": 5308416
+   },
+   {
+    "name": "1/k",
+    "offset": 83750912,
+    "bytes": 15925248
+   },
+   {
+    "name": "1/v",
+    "offset": 99676160,
+    "bytes": 7962624
+   },
+   {
+    "name": "1/beta",
+    "offset": 107638784,
+    "bytes": 124416
+   },
+   {
+    "name": "1/alpha",
+    "offset": 107765760,
+    "bytes": 41472
+   },
+   {
+    "name": "1/gate",
+    "offset": 107810816,
+    "bytes": 2654208
+   },
+   {
+    "name": "1/recurrent state + conv",
+    "offset": 110465024,
+    "bytes": 989184
+   },
+   {
+    "name": "1/o",
+    "offset": 111456256,
+    "bytes": 2654208
+   },
+   {
+    "name": "1/attention parameters",
+    "offset": 114110464,
+    "bytes": 289020
+   },
+   {
+    "name": "1/dense-up",
+    "offset": 114401280,
+    "bytes": 21233664
+   },
+   {
+    "name": "1/dense-down",
+    "offset": 135634944,
+    "bytes": 21233664
+   },
+   {
+    "name": "1/ffn parameters",
+    "offset": 156868608,
+    "bytes": 12348
+   },
+   {
+    "name": "2/q",
+    "offset": 156884992,
+    "bytes": 5308416
+   },
+   {
+    "name": "2/k",
+    "offset": 162193408,
+    "bytes": 15925248
+   },
+   {
+    "name": "2/v",
+    "offset": 178118656,
+    "bytes": 7962624
+   },
+   {
+    "name": "2/beta",
+    "offset": 186081280,
+    "bytes": 124416
+   },
+   {
+    "name": "2/alpha",
+    "offset": 186208256,
+    "bytes": 41472
+   },
+   {
+    "name": "2/gate",
+    "offset": 186253312,
+    "bytes": 2654208
+   },
+   {
+    "name": "2/recurrent state + conv",
+    "offset": 188907520,
+    "bytes": 989184
+   },
+   {
+    "name": "2/o",
+    "offset": 189898752,
+    "bytes": 2654208
+   },
+   {
+    "name": "2/attention parameters",
+    "offset": 192552960,
+    "bytes": 289020
+   },
+   {
+    "name": "3/q",
+    "offset": 192843776,
+    "bytes": 7077888
+   },
+   {
+    "name": "3/k",
+    "offset": 199921664,
+    "bytes": 442368
+   },
+   {
+    "name": "3/v",
+    "offset": 200364032,
+    "bytes": 442368
+   },
+   {
+    "name": "3/ik",
+    "offset": 200806400,
+    "bytes": 221184
+   },
+   {
+    "name": "3/iq",
+    "offset": 201027584,
+    "bytes": 884736
+   },
+   {
+    "name": "3/iw",
+    "offset": 201912320,
+    "bytes": 6912
+   },
+   {
+    "name": "3/attention state",
+    "offset": 201920512,
+    "bytes": 5242880
+   },
+   {
+    "name": "3/o",
+    "offset": 207163392,
+    "bytes": 7077888
+   },
+   {
+    "name": "3/attention parameters",
+    "offset": 214241280,
+    "bytes": 37948
+   },
+   {
+    "name": "3/router",
+    "offset": 214282240,
+    "bytes": 884736
+   },
+   {
+    "name": "3/latent-in",
+    "offset": 215166976,
+    "bytes": 1327104
+   },
+   {
+    "name": "3/shared-up",
+    "offset": 216494080,
+    "bytes": 7077888
+   },
+   {
+    "name": "3/shared-down",
+    "offset": 223571968,
+    "bytes": 7077888
+   },
+   {
+    "name": "3/latent-out",
+    "offset": 230649856,
+    "bytes": 1327104
+   },
+   {
+    "name": "3/ffn parameters",
+    "offset": 231976960,
+    "bytes": 29768
+   },
+   {
+    "name": "4/q",
+    "offset": 232009728,
+    "bytes": 5308416
+   },
+   {
+    "name": "4/k",
+    "offset": 237318144,
+    "bytes": 15925248
+   },
+   {
+    "name": "4/v",
+    "offset": 253243392,
+    "bytes": 7962624
+   },
+   {
+    "name": "4/beta",
+    "offset": 261206016,
+    "bytes": 124416
+   },
+   {
+    "name": "4/alpha",
+    "offset": 261332992,
+    "bytes": 41472
+   },
+   {
+    "name": "4/gate",
+    "offset": 261378048,
+    "bytes": 2654208
+   },
+   {
+    "name": "4/recurrent state + conv",
+    "offset": 264032256,
+    "bytes": 989184
+   },
+   {
+    "name": "4/o",
+    "offset": 265023488,
+    "bytes": 2654208
+   },
+   {
+    "name": "4/attention parameters",
+    "offset": 267677696,
+    "bytes": 289020
+   },
+   {
+    "name": "4/router",
+    "offset": 267968512,
+    "bytes": 884736
+   },
+   {
+    "name": "4/latent-in",
+    "offset": 268853248,
+    "bytes": 1327104
+   },
+   {
+    "name": "4/shared-up",
+    "offset": 270180352,
+    "bytes": 7077888
+   },
+   {
+    "name": "4/shared-down",
+    "offset": 277258240,
+    "bytes": 7077888
+   },
+   {
+    "name": "4/latent-out",
+    "offset": 284336128,
+    "bytes": 1327104
+   },
+   {
+    "name": "4/ffn parameters",
+    "offset": 285663232,
+    "bytes": 29768
+   },
+   {
+    "name": "5/q",
+    "offset": 285696000,
+    "bytes": 5308416
+   },
+   {
+    "name": "5/k",
+    "offset": 291004416,
+    "bytes": 15925248
+   },
+   {
+    "name": "5/v",
+    "offset": 306929664,
+    "bytes": 7962624
+   },
+   {
+    "name": "5/beta",
+    "offset": 314892288,
+    "bytes": 124416
+   },
+   {
+    "name": "5/alpha",
+    "offset": 315019264,
+    "bytes": 41472
+   },
+   {
+    "name": "5/gate",
+    "offset": 315064320,
+    "bytes": 2654208
+   },
+   {
+    "name": "5/recurrent state + conv",
+    "offset": 317718528,
+    "bytes": 989184
+   },
+   {
+    "name": "5/o",
+    "offset": 318709760,
+    "bytes": 2654208
+   },
+   {
+    "name": "5/attention parameters",
+    "offset": 321363968,
+    "bytes": 289020
+   },
+   {
+    "name": "5/router",
+    "offset": 321654784,
+    "bytes": 884736
+   },
+   {
+    "name": "5/latent-in",
+    "offset": 322539520,
+    "bytes": 1327104
+   },
+   {
+    "name": "5/shared-up",
+    "offset": 323866624,
+    "bytes": 7077888
+   },
+   {
+    "name": "5/shared-down",
+    "offset": 330944512,
+    "bytes": 7077888
+   },
+   {
+    "name": "5/latent-out",
+    "offset": 338022400,
+    "bytes": 1327104
+   },
+   {
+    "name": "5/ffn parameters",
+    "offset": 339349504,
+    "bytes": 29768
+   },
+   {
+    "name": "6/q",
+    "offset": 339382272,
+    "bytes": 5308416
+   },
+   {
+    "name": "6/k",
+    "offset": 344690688,
+    "bytes": 15925248
+   },
+   {
+    "name": "6/v",
+    "offset": 360615936,
+    "bytes": 7962624
+   },
+   {
+    "name": "6/beta",
+    "offset": 368578560,
+    "bytes": 124416
+   },
+   {
+    "name": "6/alpha",
+    "offset": 368705536,
+    "bytes": 41472
+   },
+   {
+    "name": "6/gate",
+    "offset": 368750592,
+    "bytes": 2654208
+   },
+   {
+    "name": "6/recurrent state + conv",
+    "offset": 371404800,
+    "bytes": 989184
+   },
+   {
+    "name": "6/o",
+    "offset": 372396032,
+    "bytes": 2654208
+   },
+   {
+    "name": "6/attention parameters",
+    "offset": 375050240,
+    "bytes": 289020
+   },
+   {
+    "name": "7/q",
+    "offset": 375341056,
+    "bytes": 7077888
+   },
+   {
+    "name": "7/k",
+    "offset": 382418944,
+    "bytes": 442368
+   },
+   {
+    "name": "7/v",
+    "offset": 382861312,
+    "bytes": 442368
+   },
+   {
+    "name": "7/ik",
+    "offset": 383303680,
+    "bytes": 221184
+   },
+   {
+    "name": "7/iq",
+    "offset": 383524864,
+    "bytes": 884736
+   },
+   {
+    "name": "7/iw",
+    "offset": 384409600,
+    "bytes": 6912
+   },
+   {
+    "name": "7/attention state",
+    "offset": 384417792,
+    "bytes": 5242880
+   },
+   {
+    "name": "7/o",
+    "offset": 389660672,
+    "bytes": 7077888
+   },
+   {
+    "name": "7/attention parameters",
+    "offset": 396738560,
+    "bytes": 37948
+   },
+   {
+    "name": "7/router",
+    "offset": 396779520,
+    "bytes": 884736
+   },
+   {
+    "name": "7/latent-in",
+    "offset": 397664256,
+    "bytes": 1327104
+   },
+   {
+    "name": "7/shared-up",
+    "offset": 398991360,
+    "bytes": 7077888
+   },
+   {
+    "name": "7/shared-down",
+    "offset": 406069248,
+    "bytes": 7077888
+   },
+   {
+    "name": "7/latent-out",
+    "offset": 413147136,
+    "bytes": 1327104
+   },
+   {
+    "name": "7/ffn parameters",
+    "offset": 414474240,
+    "bytes": 29768
+   },
+   {
+    "name": "8/q",
+    "offset": 414507008,
+    "bytes": 5308416
+   },
+   {
+    "name": "8/k",
+    "offset": 419815424,
+    "bytes": 15925248
+   },
+   {
+    "name": "8/v",
+    "offset": 435740672,
+    "bytes": 7962624
+   },
+   {
+    "name": "8/beta",
+    "offset": 443703296,
+    "bytes": 124416
+   },
+   {
+    "name": "8/alpha",
+    "offset": 443830272,
+    "bytes": 41472
+   },
+   {
+    "name": "8/gate",
+    "offset": 443875328,
+    "bytes": 2654208
+   },
+   {
+    "name": "8/recurrent state + conv",
+    "offset": 446529536,
+    "bytes": 989184
+   },
+   {
+    "name": "8/o",
+    "offset": 447520768,
+    "bytes": 2654208
+   },
+   {
+    "name": "8/attention parameters",
+    "offset": 450174976,
+    "bytes": 289020
+   },
+   {
+    "name": "8/router",
+    "offset": 450465792,
+    "bytes": 884736
+   },
+   {
+    "name": "8/latent-in",
+    "offset": 451350528,
+    "bytes": 1327104
+   },
+   {
+    "name": "8/shared-up",
+    "offset": 452677632,
+    "bytes": 7077888
+   },
+   {
+    "name": "8/shared-down",
+    "offset": 459755520,
+    "bytes": 7077888
+   },
+   {
+    "name": "8/latent-out",
+    "offset": 466833408,
+    "bytes": 1327104
+   },
+   {
+    "name": "8/ffn parameters",
+    "offset": 468160512,
+    "bytes": 29768
+   },
+   {
+    "name": "9/q",
+    "offset": 468193280,
+    "bytes": 5308416
+   },
+   {
+    "name": "9/k",
+    "offset": 473501696,
+    "bytes": 15925248
+   },
+   {
+    "name": "9/v",
+    "offset": 489426944,
+    "bytes": 7962624
+   },
+   {
+    "name": "9/beta",
+    "offset": 497389568,
+    "bytes": 124416
+   },
+   {
+    "name": "9/alpha",
+    "offset": 497516544,
+    "bytes": 41472
+   },
+   {
+    "name": "9/gate",
+    "offset": 497561600,
+    "bytes": 2654208
+   },
+   {
+    "name": "9/recurrent state + conv",
+    "offset": 500215808,
+    "bytes": 989184
+   },
+   {
+    "name": "9/o",
+    "offset": 501207040,
+    "bytes": 2654208
+   },
+   {
+    "name": "9/attention parameters",
+    "offset": 503861248,
+    "bytes": 289020
+   },
+   {
+    "name": "9/router",
+    "offset": 504152064,
+    "bytes": 884736
+   },
+   {
+    "name": "9/latent-in",
+    "offset": 505036800,
+    "bytes": 1327104
+   },
+   {
+    "name": "9/shared-up",
+    "offset": 506363904,
+    "bytes": 7077888
+   },
+   {
+    "name": "9/shared-down",
+    "offset": 513441792,
+    "bytes": 7077888
+   },
+   {
+    "name": "9/latent-out",
+    "offset": 520519680,
+    "bytes": 1327104
+   },
+   {
+    "name": "9/ffn parameters",
+    "offset": 521846784,
+    "bytes": 29768
+   },
+   {
+    "name": "10/q",
+    "offset": 521879552,
+    "bytes": 5308416
+   },
+   {
+    "name": "10/k",
+    "offset": 527187968,
+    "bytes": 15925248
+   },
+   {
+    "name": "10/v",
+    "offset": 543113216,
+    "bytes": 7962624
+   },
+   {
+    "name": "10/beta",
+    "offset": 551075840,
+    "bytes": 124416
+   },
+   {
+    "name": "10/alpha",
+    "offset": 551202816,
+    "bytes": 41472
+   },
+   {
+    "name": "10/gate",
+    "offset": 551247872,
+    "bytes": 2654208
+   },
+   {
+    "name": "10/recurrent state + conv",
+    "offset": 553902080,
+    "bytes": 989184
+   },
+   {
+    "name": "10/o",
+    "offset": 554893312,
+    "bytes": 2654208
+   },
+   {
+    "name": "10/attention parameters",
+    "offset": 557547520,
+    "bytes": 289020
+   },
+   {
+    "name": "10/router",
+    "offset": 557838336,
+    "bytes": 884736
+   },
+   {
+    "name": "10/latent-in",
+    "offset": 558723072,
+    "bytes": 1327104
+   },
+   {
+    "name": "10/shared-up",
+    "offset": 560050176,
+    "bytes": 7077888
+   },
+   {
+    "name": "10/shared-down",
+    "offset": 567128064,
+    "bytes": 7077888
+   },
+   {
+    "name": "10/latent-out",
+    "offset": 574205952,
+    "bytes": 1327104
+   },
+   {
+    "name": "10/ffn parameters",
+    "offset": 575533056,
+    "bytes": 29768
+   },
+   {
+    "name": "11/q",
+    "offset": 575565824,
+    "bytes": 5308416
+   },
+   {
+    "name": "11/k",
+    "offset": 580874240,
+    "bytes": 15925248
+   },
+   {
+    "name": "11/v",
+    "offset": 596799488,
+    "bytes": 7962624
+   },
+   {
+    "name": "11/beta",
+    "offset": 604762112,
+    "bytes": 124416
+   },
+   {
+    "name": "11/alpha",
+    "offset": 604889088,
+    "bytes": 41472
+   },
+   {
+    "name": "11/gate",
+    "offset": 604934144,
+    "bytes": 2654208
+   },
+   {
+    "name": "11/recurrent state + conv",
+    "offset": 607588352,
+    "bytes": 989184
+   },
+   {
+    "name": "11/o",
+    "offset": 608579584,
+    "bytes": 2654208
+   },
+   {
+    "name": "11/attention parameters",
+    "offset": 611233792,
+    "bytes": 289020
+   },
+   {
+    "name": "12/q",
+    "offset": 611524608,
+    "bytes": 7077888
+   },
+   {
+    "name": "12/k",
+    "offset": 618602496,
+    "bytes": 442368
+   },
+   {
+    "name": "12/v",
+    "offset": 619044864,
+    "bytes": 442368
+   },
+   {
+    "name": "12/ik",
+    "offset": 619487232,
+    "bytes": 221184
+   },
+   {
+    "name": "12/iq",
+    "offset": 619708416,
+    "bytes": 884736
+   },
+   {
+    "name": "12/iw",
+    "offset": 620593152,
+    "bytes": 6912
+   },
+   {
+    "name": "12/attention state",
+    "offset": 620601344,
+    "bytes": 5242880
+   },
+   {
+    "name": "12/o",
+    "offset": 625844224,
+    "bytes": 7077888
+   },
+   {
+    "name": "12/attention parameters",
+    "offset": 632922112,
+    "bytes": 37948
+   },
+   {
+    "name": "12/router",
+    "offset": 632963072,
+    "bytes": 884736
+   },
+   {
+    "name": "12/latent-in",
+    "offset": 633847808,
+    "bytes": 1327104
+   },
+   {
+    "name": "12/shared-up",
+    "offset": 635174912,
+    "bytes": 7077888
+   },
+   {
+    "name": "12/shared-down",
+    "offset": 642252800,
+    "bytes": 7077888
+   },
+   {
+    "name": "12/latent-out",
+    "offset": 649330688,
+    "bytes": 1327104
+   },
+   {
+    "name": "12/ffn parameters",
+    "offset": 650657792,
+    "bytes": 29768
+   },
+   {
+    "name": "13/q",
+    "offset": 650690560,
+    "bytes": 5308416
+   },
+   {
+    "name": "13/k",
+    "offset": 655998976,
+    "bytes": 15925248
+   },
+   {
+    "name": "13/v",
+    "offset": 671924224,
+    "bytes": 7962624
+   },
+   {
+    "name": "13/beta",
+    "offset": 679886848,
+    "bytes": 124416
+   },
+   {
+    "name": "13/alpha",
+    "offset": 680013824,
+    "bytes": 41472
+   },
+   {
+    "name": "13/gate",
+    "offset": 680058880,
+    "bytes": 2654208
+   },
+   {
+    "name": "13/recurrent state + conv",
+    "offset": 682713088,
+    "bytes": 989184
+   },
+   {
+    "name": "13/o",
+    "offset": 683704320,
+    "bytes": 2654208
+   },
+   {
+    "name": "13/attention parameters",
+    "offset": 686358528,
+    "bytes": 289020
+   },
+   {
+    "name": "13/router",
+    "offset": 686649344,
+    "bytes": 884736
+   },
+   {
+    "name": "13/latent-in",
+    "offset": 687534080,
+    "bytes": 1327104
+   },
+   {
+    "name": "13/shared-up",
+    "offset": 688861184,
+    "bytes": 7077888
+   },
+   {
+    "name": "13/shared-down",
+    "offset": 695939072,
+    "bytes": 7077888
+   },
+   {
+    "name": "13/latent-out",
+    "offset": 703016960,
+    "bytes": 1327104
+   },
+   {
+    "name": "13/ffn parameters",
+    "offset": 704344064,
+    "bytes": 29768
+   },
+   {
+    "name": "14/q",
+    "offset": 704376832,
+    "bytes": 5308416
+   },
+   {
+    "name": "14/k",
+    "offset": 709685248,
+    "bytes": 15925248
+   },
+   {
+    "name": "14/v",
+    "offset": 725610496,
+    "bytes": 7962624
+   },
+   {
+    "name": "14/beta",
+    "offset": 733573120,
+    "bytes": 124416
+   },
+   {
+    "name": "14/alpha",
+    "offset": 733700096,
+    "bytes": 41472
+   },
+   {
+    "name": "14/gate",
+    "offset": 733745152,
+    "bytes": 2654208
+   },
+   {
+    "name": "14/recurrent state + conv",
+    "offset": 736399360,
+    "bytes": 989184
+   },
+   {
+    "name": "14/o",
+    "offset": 737390592,
+    "bytes": 2654208
+   },
+   {
+    "name": "14/attention parameters",
+    "offset": 740044800,
+    "bytes": 289020
+   },
+   {
+    "name": "14/router",
+    "offset": 740335616,
+    "bytes": 884736
+   },
+   {
+    "name": "14/latent-in",
+    "offset": 741220352,
+    "bytes": 1327104
+   },
+   {
+    "name": "14/shared-up",
+    "offset": 742547456,
+    "bytes": 7077888
+   },
+   {
+    "name": "14/shared-down",
+    "offset": 749625344,
+    "bytes": 7077888
+   },
+   {
+    "name": "14/latent-out",
+    "offset": 756703232,
+    "bytes": 1327104
+   },
+   {
+    "name": "14/ffn parameters",
+    "offset": 758030336,
+    "bytes": 29768
+   },
+   {
+    "name": "15/q",
+    "offset": 758063104,
+    "bytes": 5308416
+   },
+   {
+    "name": "15/k",
+    "offset": 763371520,
+    "bytes": 15925248
+   },
+   {
+    "name": "15/v",
+    "offset": 779296768,
+    "bytes": 7962624
+   },
+   {
+    "name": "15/beta",
+    "offset": 787259392,
+    "bytes": 124416
+   },
+   {
+    "name": "15/alpha",
+    "offset": 787386368,
+    "bytes": 41472
+   },
+   {
+    "name": "15/gate",
+    "offset": 787431424,
+    "bytes": 2654208
+   },
+   {
+    "name": "15/recurrent state + conv",
+    "offset": 790085632,
+    "bytes": 989184
+   },
+   {
+    "name": "15/o",
+    "offset": 791076864,
+    "bytes": 2654208
+   },
+   {
+    "name": "15/attention parameters",
+    "offset": 793731072,
+    "bytes": 289020
+   },
+   {
+    "name": "15/router",
+    "offset": 794021888,
+    "bytes": 884736
+   },
+   {
+    "name": "15/latent-in",
+    "offset": 794906624,
+    "bytes": 1327104
+   },
+   {
+    "name": "15/shared-up",
+    "offset": 796233728,
+    "bytes": 7077888
+   },
+   {
+    "name": "15/shared-down",
+    "offset": 803311616,
+    "bytes": 7077888
+   },
+   {
+    "name": "15/latent-out",
+    "offset": 810389504,
+    "bytes": 1327104
+   },
+   {
+    "name": "15/ffn parameters",
+    "offset": 811716608,
+    "bytes": 29768
+   },
+   {
+    "name": "16/q",
+    "offset": 811749376,
+    "bytes": 5308416
+   },
+   {
+    "name": "16/k",
+    "offset": 817057792,
+    "bytes": 15925248
+   },
+   {
+    "name": "16/v",
+    "offset": 832983040,
+    "bytes": 7962624
+   },
+   {
+    "name": "16/beta",
+    "offset": 840945664,
+    "bytes": 124416
+   },
+   {
+    "name": "16/alpha",
+    "offset": 841072640,
+    "bytes": 41472
+   },
+   {
+    "name": "16/gate",
+    "offset": 841117696,
+    "bytes": 2654208
+   },
+   {
+    "name": "16/recurrent state + conv",
+    "offset": 843771904,
+    "bytes": 989184
+   },
+   {
+    "name": "16/o",
+    "offset": 844763136,
+    "bytes": 2654208
+   },
+   {
+    "name": "16/attention parameters",
+    "offset": 847417344,
+    "bytes": 289020
+   },
+   {
+    "name": "17/q",
+    "offset": 847708160,
+    "bytes": 7077888
+   },
+   {
+    "name": "17/k",
+    "offset": 854786048,
+    "bytes": 442368
+   },
+   {
+    "name": "17/v",
+    "offset": 855228416,
+    "bytes": 442368
+   },
+   {
+    "name": "17/ik",
+    "offset": 855670784,
+    "bytes": 221184
+   },
+   {
+    "name": "17/iq",
+    "offset": 855891968,
+    "bytes": 884736
+   },
+   {
+    "name": "17/iw",
+    "offset": 856776704,
+    "bytes": 6912
+   },
+   {
+    "name": "17/attention state",
+    "offset": 856784896,
+    "bytes": 5242880
+   },
+   {
+    "name": "17/o",
+    "offset": 862027776,
+    "bytes": 7077888
+   },
+   {
+    "name": "17/attention parameters",
+    "offset": 869105664,
+    "bytes": 37948
+   },
+   {
+    "name": "17/router",
+    "offset": 869146624,
+    "bytes": 884736
+   },
+   {
+    "name": "17/latent-in",
+    "offset": 870031360,
+    "bytes": 1327104
+   },
+   {
+    "name": "17/shared-up",
+    "offset": 871358464,
+    "bytes": 7077888
+   },
+   {
+    "name": "17/shared-down",
+    "offset": 878436352,
+    "bytes": 7077888
+   },
+   {
+    "name": "17/latent-out",
+    "offset": 885514240,
+    "bytes": 1327104
+   },
+   {
+    "name": "17/ffn parameters",
+    "offset": 886841344,
+    "bytes": 29768
+   },
+   {
+    "name": "18/q",
+    "offset": 886874112,
+    "bytes": 5308416
+   },
+   {
+    "name": "18/k",
+    "offset": 892182528,
+    "bytes": 15925248
+   },
+   {
+    "name": "18/v",
+    "offset": 908107776,
+    "bytes": 7962624
+   },
+   {
+    "name": "18/beta",
+    "offset": 916070400,
+    "bytes": 124416
+   },
+   {
+    "name": "18/alpha",
+    "offset": 916197376,
+    "bytes": 41472
+   },
+   {
+    "name": "18/gate",
+    "offset": 916242432,
+    "bytes": 2654208
+   },
+   {
+    "name": "18/recurrent state + conv",
+    "offset": 918896640,
+    "bytes": 989184
+   },
+   {
+    "name": "18/o",
+    "offset": 919887872,
+    "bytes": 2654208
+   },
+   {
+    "name": "18/attention parameters",
+    "offset": 922542080,
+    "bytes": 289020
+   },
+   {
+    "name": "18/router",
+    "offset": 922832896,
+    "bytes": 884736
+   },
+   {
+    "name": "18/latent-in",
+    "offset": 923717632,
+    "bytes": 1327104
+   },
+   {
+    "name": "18/shared-up",
+    "offset": 925044736,
+    "bytes": 7077888
+   },
+   {
+    "name": "18/shared-down",
+    "offset": 932122624,
+    "bytes": 7077888
+   },
+   {
+    "name": "18/latent-out",
+    "offset": 939200512,
+    "bytes": 1327104
+   },
+   {
+    "name": "18/ffn parameters",
+    "offset": 940527616,
+    "bytes": 29768
+   },
+   {
+    "name": "19/q",
+    "offset": 940560384,
+    "bytes": 5308416
+   },
+   {
+    "name": "19/k",
+    "offset": 945868800,
+    "bytes": 15925248
+   },
+   {
+    "name": "19/v",
+    "offset": 961794048,
+    "bytes": 7962624
+   },
+   {
+    "name": "19/beta",
+    "offset": 969756672,
+    "bytes": 124416
+   },
+   {
+    "name": "19/alpha",
+    "offset": 969883648,
+    "bytes": 41472
+   },
+   {
+    "name": "19/gate",
+    "offset": 969928704,
+    "bytes": 2654208
+   },
+   {
+    "name": "19/recurrent state + conv",
+    "offset": 972582912,
+    "bytes": 989184
+   },
+   {
+    "name": "19/o",
+    "offset": 973574144,
+    "bytes": 2654208
+   },
+   {
+    "name": "19/attention parameters",
+    "offset": 976228352,
+    "bytes": 289020
+   },
+   {
+    "name": "19/router",
+    "offset": 976519168,
+    "bytes": 884736
+   },
+   {
+    "name": "19/latent-in",
+    "offset": 977403904,
+    "bytes": 1327104
+   },
+   {
+    "name": "19/shared-up",
+    "offset": 978731008,
+    "bytes": 7077888
+   },
+   {
+    "name": "19/shared-down",
+    "offset": 985808896,
+    "bytes": 7077888
+   },
+   {
+    "name": "19/latent-out",
+    "offset": 992886784,
+    "bytes": 1327104
+   },
+   {
+    "name": "19/ffn parameters",
+    "offset": 994213888,
+    "bytes": 29768
+   },
+   {
+    "name": "20/q",
+    "offset": 994246656,
+    "bytes": 5308416
+   },
+   {
+    "name": "20/k",
+    "offset": 999555072,
+    "bytes": 15925248
+   },
+   {
+    "name": "20/v",
+    "offset": 1015480320,
+    "bytes": 7962624
+   },
+   {
+    "name": "20/beta",
+    "offset": 1023442944,
+    "bytes": 124416
+   },
+   {
+    "name": "20/alpha",
+    "offset": 1023569920,
+    "bytes": 41472
+   },
+   {
+    "name": "20/gate",
+    "offset": 1023614976,
+    "bytes": 2654208
+   },
+   {
+    "name": "20/recurrent state + conv",
+    "offset": 1026269184,
+    "bytes": 989184
+   },
+   {
+    "name": "20/o",
+    "offset": 1027260416,
+    "bytes": 2654208
+   },
+   {
+    "name": "20/attention parameters",
+    "offset": 1029914624,
+    "bytes": 289020
+   },
+   {
+    "name": "20/router",
+    "offset": 1030205440,
+    "bytes": 884736
+   },
+   {
+    "name": "20/latent-in",
+    "offset": 1031090176,
+    "bytes": 1327104
+   },
+   {
+    "name": "20/shared-up",
+    "offset": 1032417280,
+    "bytes": 7077888
+   },
+   {
+    "name": "20/shared-down",
+    "offset": 1039495168,
+    "bytes": 7077888
+   },
+   {
+    "name": "20/latent-out",
+    "offset": 1046573056,
+    "bytes": 1327104
+   },
+   {
+    "name": "20/ffn parameters",
+    "offset": 1047900160,
+    "bytes": 29768
+   },
+   {
+    "name": "21/q",
+    "offset": 1047932928,
+    "bytes": 5308416
+   },
+   {
+    "name": "21/k",
+    "offset": 1053241344,
+    "bytes": 15925248
+   },
+   {
+    "name": "21/v",
+    "offset": 1069166592,
+    "bytes": 7962624
+   },
+   {
+    "name": "21/beta",
+    "offset": 1077129216,
+    "bytes": 124416
+   },
+   {
+    "name": "21/alpha",
+    "offset": 1077256192,
+    "bytes": 41472
+   },
+   {
+    "name": "21/gate",
+    "offset": 1077301248,
+    "bytes": 2654208
+   },
+   {
+    "name": "21/recurrent state + conv",
+    "offset": 1079955456,
+    "bytes": 989184
+   },
+   {
+    "name": "21/o",
+    "offset": 1080946688,
+    "bytes": 2654208
+   },
+   {
+    "name": "21/attention parameters",
+    "offset": 1083600896,
+    "bytes": 289020
+   },
+   {
+    "name": "22/q",
+    "offset": 1083891712,
+    "bytes": 7077888
+   },
+   {
+    "name": "22/k",
+    "offset": 1090969600,
+    "bytes": 442368
+   },
+   {
+    "name": "22/v",
+    "offset": 1091411968,
+    "bytes": 442368
+   },
+   {
+    "name": "22/ik",
+    "offset": 1091854336,
+    "bytes": 221184
+   },
+   {
+    "name": "22/iq",
+    "offset": 1092075520,
+    "bytes": 884736
+   },
+   {
+    "name": "22/iw",
+    "offset": 1092960256,
+    "bytes": 6912
+   },
+   {
+    "name": "22/attention state",
+    "offset": 1092968448,
+    "bytes": 5242880
+   },
+   {
+    "name": "22/o",
+    "offset": 1098211328,
+    "bytes": 7077888
+   },
+   {
+    "name": "22/attention parameters",
+    "offset": 1105289216,
+    "bytes": 37948
+   },
+   {
+    "name": "22/router",
+    "offset": 1105330176,
+    "bytes": 884736
+   },
+   {
+    "name": "22/latent-in",
+    "offset": 1106214912,
+    "bytes": 1327104
+   },
+   {
+    "name": "22/shared-up",
+    "offset": 1107542016,
+    "bytes": 7077888
+   },
+   {
+    "name": "22/shared-down",
+    "offset": 1114619904,
+    "bytes": 7077888
+   },
+   {
+    "name": "22/latent-out",
+    "offset": 1121697792,
+    "bytes": 1327104
+   },
+   {
+    "name": "22/ffn parameters",
+    "offset": 1123024896,
+    "bytes": 29768
+   },
+   {
+    "name": "23/q",
+    "offset": 1123057664,
+    "bytes": 5308416
+   },
+   {
+    "name": "23/k",
+    "offset": 1128366080,
+    "bytes": 15925248
+   },
+   {
+    "name": "23/v",
+    "offset": 1144291328,
+    "bytes": 7962624
+   },
+   {
+    "name": "23/beta",
+    "offset": 1152253952,
+    "bytes": 124416
+   },
+   {
+    "name": "23/alpha",
+    "offset": 1152380928,
+    "bytes": 41472
+   },
+   {
+    "name": "23/gate",
+    "offset": 1152425984,
+    "bytes": 2654208
+   },
+   {
+    "name": "23/recurrent state + conv",
+    "offset": 1155080192,
+    "bytes": 989184
+   },
+   {
+    "name": "23/o",
+    "offset": 1156071424,
+    "bytes": 2654208
+   },
+   {
+    "name": "23/attention parameters",
+    "offset": 1158725632,
+    "bytes": 289020
+   },
+   {
+    "name": "23/router",
+    "offset": 1159016448,
+    "bytes": 884736
+   },
+   {
+    "name": "23/latent-in",
+    "offset": 1159901184,
+    "bytes": 1327104
+   },
+   {
+    "name": "23/shared-up",
+    "offset": 1161228288,
+    "bytes": 7077888
+   },
+   {
+    "name": "23/shared-down",
+    "offset": 1168306176,
+    "bytes": 7077888
+   },
+   {
+    "name": "23/latent-out",
+    "offset": 1175384064,
+    "bytes": 1327104
+   },
+   {
+    "name": "23/ffn parameters",
+    "offset": 1176711168,
+    "bytes": 29768
+   },
+   {
+    "name": "24/q",
+    "offset": 1176743936,
+    "bytes": 5308416
+   },
+   {
+    "name": "24/k",
+    "offset": 1182052352,
+    "bytes": 15925248
+   },
+   {
+    "name": "24/v",
+    "offset": 1197977600,
+    "bytes": 7962624
+   },
+   {
+    "name": "24/beta",
+    "offset": 1205940224,
+    "bytes": 124416
+   },
+   {
+    "name": "24/alpha",
+    "offset": 1206067200,
+    "bytes": 41472
+   },
+   {
+    "name": "24/gate",
+    "offset": 1206112256,
+    "bytes": 2654208
+   },
+   {
+    "name": "24/recurrent state + conv",
+    "offset": 1208766464,
+    "bytes": 989184
+   },
+   {
+    "name": "24/o",
+    "offset": 1209757696,
+    "bytes": 2654208
+   },
+   {
+    "name": "24/attention parameters",
+    "offset": 1212411904,
+    "bytes": 289020
+   },
+   {
+    "name": "24/router",
+    "offset": 1212702720,
+    "bytes": 884736
+   },
+   {
+    "name": "24/latent-in",
+    "offset": 1213587456,
+    "bytes": 1327104
+   },
+   {
+    "name": "24/shared-up",
+    "offset": 1214914560,
+    "bytes": 7077888
+   },
+   {
+    "name": "24/shared-down",
+    "offset": 1221992448,
+    "bytes": 7077888
+   },
+   {
+    "name": "24/latent-out",
+    "offset": 1229070336,
+    "bytes": 1327104
+   },
+   {
+    "name": "24/ffn parameters",
+    "offset": 1230397440,
+    "bytes": 29768
+   },
+   {
+    "name": "25/q",
+    "offset": 1230430208,
+    "bytes": 5308416
+   },
+   {
+    "name": "25/k",
+    "offset": 1235738624,
+    "bytes": 15925248
+   },
+   {
+    "name": "25/v",
+    "offset": 1251663872,
+    "bytes": 7962624
+   },
+   {
+    "name": "25/beta",
+    "offset": 1259626496,
+    "bytes": 124416
+   },
+   {
+    "name": "25/alpha",
+    "offset": 1259753472,
+    "bytes": 41472
+   },
+   {
+    "name": "25/gate",
+    "offset": 1259798528,
+    "bytes": 2654208
+   },
+   {
+    "name": "25/recurrent state + conv",
+    "offset": 1262452736,
+    "bytes": 989184
+   },
+   {
+    "name": "25/o",
+    "offset": 1263443968,
+    "bytes": 2654208
+   },
+   {
+    "name": "25/attention parameters",
+    "offset": 1266098176,
+    "bytes": 289020
+   },
+   {
+    "name": "25/router",
+    "offset": 1266388992,
+    "bytes": 884736
+   },
+   {
+    "name": "25/latent-in",
+    "offset": 1267273728,
+    "bytes": 1327104
+   },
+   {
+    "name": "25/shared-up",
+    "offset": 1268600832,
+    "bytes": 7077888
+   },
+   {
+    "name": "25/shared-down",
+    "offset": 1275678720,
+    "bytes": 7077888
+   },
+   {
+    "name": "25/latent-out",
+    "offset": 1282756608,
+    "bytes": 1327104
+   },
+   {
+    "name": "25/ffn parameters",
+    "offset": 1284083712,
+    "bytes": 29768
+   },
+   {
+    "name": "26/q",
+    "offset": 1284116480,
+    "bytes": 5308416
+   },
+   {
+    "name": "26/k",
+    "offset": 1289424896,
+    "bytes": 15925248
+   },
+   {
+    "name": "26/v",
+    "offset": 1305350144,
+    "bytes": 7962624
+   },
+   {
+    "name": "26/beta",
+    "offset": 1313312768,
+    "bytes": 124416
+   },
+   {
+    "name": "26/alpha",
+    "offset": 1313439744,
+    "bytes": 41472
+   },
+   {
+    "name": "26/gate",
+    "offset": 1313484800,
+    "bytes": 2654208
+   },
+   {
+    "name": "26/recurrent state + conv",
+    "offset": 1316139008,
+    "bytes": 989184
+   },
+   {
+    "name": "26/o",
+    "offset": 1317130240,
+    "bytes": 2654208
+   },
+   {
+    "name": "26/attention parameters",
+    "offset": 1319784448,
+    "bytes": 289020
+   },
+   {
+    "name": "27/q",
+    "offset": 1320075264,
+    "bytes": 7077888
+   },
+   {
+    "name": "27/k",
+    "offset": 1327153152,
+    "bytes": 442368
+   },
+   {
+    "name": "27/v",
+    "offset": 1327595520,
+    "bytes": 442368
+   },
+   {
+    "name": "27/ik",
+    "offset": 1328037888,
+    "bytes": 221184
+   },
+   {
+    "name": "27/iq",
+    "offset": 1328259072,
+    "bytes": 884736
+   },
+   {
+    "name": "27/iw",
+    "offset": 1329143808,
+    "bytes": 6912
+   },
+   {
+    "name": "27/attention state",
+    "offset": 1329152000,
+    "bytes": 5242880
+   },
+   {
+    "name": "27/o",
+    "offset": 1334394880,
+    "bytes": 7077888
+   },
+   {
+    "name": "27/attention parameters",
+    "offset": 1341472768,
+    "bytes": 37948
+   },
+   {
+    "name": "27/router",
+    "offset": 1341513728,
+    "bytes": 884736
+   },
+   {
+    "name": "27/latent-in",
+    "offset": 1342398464,
+    "bytes": 1327104
+   },
+   {
+    "name": "27/shared-up",
+    "offset": 1343725568,
+    "bytes": 7077888
+   },
+   {
+    "name": "27/shared-down",
+    "offset": 1350803456,
+    "bytes": 7077888
+   },
+   {
+    "name": "27/latent-out",
+    "offset": 1357881344,
+    "bytes": 1327104
+   },
+   {
+    "name": "27/ffn parameters",
+    "offset": 1359208448,
+    "bytes": 29768
+   },
+   {
+    "name": "28/q",
+    "offset": 1359241216,
+    "bytes": 5308416
+   },
+   {
+    "name": "28/k",
+    "offset": 1364549632,
+    "bytes": 15925248
+   },
+   {
+    "name": "28/v",
+    "offset": 1380474880,
+    "bytes": 7962624
+   },
+   {
+    "name": "28/beta",
+    "offset": 1388437504,
+    "bytes": 124416
+   },
+   {
+    "name": "28/alpha",
+    "offset": 1388564480,
+    "bytes": 41472
+   },
+   {
+    "name": "28/gate",
+    "offset": 1388609536,
+    "bytes": 2654208
+   },
+   {
+    "name": "28/recurrent state + conv",
+    "offset": 1391263744,
+    "bytes": 989184
+   },
+   {
+    "name": "28/o",
+    "offset": 1392254976,
+    "bytes": 2654208
+   },
+   {
+    "name": "28/attention parameters",
+    "offset": 1394909184,
+    "bytes": 289020
+   },
+   {
+    "name": "28/router",
+    "offset": 1395200000,
+    "bytes": 884736
+   },
+   {
+    "name": "28/latent-in",
+    "offset": 1396084736,
+    "bytes": 1327104
+   },
+   {
+    "name": "28/shared-up",
+    "offset": 1397411840,
+    "bytes": 7077888
+   },
+   {
+    "name": "28/shared-down",
+    "offset": 1404489728,
+    "bytes": 7077888
+   },
+   {
+    "name": "28/latent-out",
+    "offset": 1411567616,
+    "bytes": 1327104
+   },
+   {
+    "name": "28/ffn parameters",
+    "offset": 1412894720,
+    "bytes": 29768
+   },
+   {
+    "name": "29/q",
+    "offset": 1412927488,
+    "bytes": 5308416
+   },
+   {
+    "name": "29/k",
+    "offset": 1418235904,
+    "bytes": 15925248
+   },
+   {
+    "name": "29/v",
+    "offset": 1434161152,
+    "bytes": 7962624
+   },
+   {
+    "name": "29/beta",
+    "offset": 1442123776,
+    "bytes": 124416
+   },
+   {
+    "name": "29/alpha",
+    "offset": 1442250752,
+    "bytes": 41472
+   },
+   {
+    "name": "29/gate",
+    "offset": 1442295808,
+    "bytes": 2654208
+   },
+   {
+    "name": "29/recurrent state + conv",
+    "offset": 1444950016,
+    "bytes": 989184
+   },
+   {
+    "name": "29/o",
+    "offset": 1445941248,
+    "bytes": 2654208
+   },
+   {
+    "name": "29/attention parameters",
+    "offset": 1448595456,
+    "bytes": 289020
+   },
+   {
+    "name": "29/router",
+    "offset": 1448886272,
+    "bytes": 884736
+   },
+   {
+    "name": "29/latent-in",
+    "offset": 1449771008,
+    "bytes": 1327104
+   },
+   {
+    "name": "29/shared-up",
+    "offset": 1451098112,
+    "bytes": 7077888
+   },
+   {
+    "name": "29/shared-down",
+    "offset": 1458176000,
+    "bytes": 7077888
+   },
+   {
+    "name": "29/latent-out",
+    "offset": 1465253888,
+    "bytes": 1327104
+   },
+   {
+    "name": "29/ffn parameters",
+    "offset": 1466580992,
+    "bytes": 29768
+   },
+   {
+    "name": "30/q",
+    "offset": 1466613760,
+    "bytes": 5308416
+   },
+   {
+    "name": "30/k",
+    "offset": 1471922176,
+    "bytes": 15925248
+   },
+   {
+    "name": "30/v",
+    "offset": 1487847424,
+    "bytes": 7962624
+   },
+   {
+    "name": "30/beta",
+    "offset": 1495810048,
+    "bytes": 124416
+   },
+   {
+    "name": "30/alpha",
+    "offset": 1495937024,
+    "bytes": 41472
+   },
+   {
+    "name": "30/gate",
+    "offset": 1495982080,
+    "bytes": 2654208
+   },
+   {
+    "name": "30/recurrent state + conv",
+    "offset": 1498636288,
+    "bytes": 989184
+   },
+   {
+    "name": "30/o",
+    "offset": 1499627520,
+    "bytes": 2654208
+   },
+   {
+    "name": "30/attention parameters",
+    "offset": 1502281728,
+    "bytes": 289020
+   },
+   {
+    "name": "30/router",
+    "offset": 1502572544,
+    "bytes": 884736
+   },
+   {
+    "name": "30/latent-in",
+    "offset": 1503457280,
+    "bytes": 1327104
+   },
+   {
+    "name": "30/shared-up",
+    "offset": 1504784384,
+    "bytes": 7077888
+   },
+   {
+    "name": "30/shared-down",
+    "offset": 1511862272,
+    "bytes": 7077888
+   },
+   {
+    "name": "30/latent-out",
+    "offset": 1518940160,
+    "bytes": 1327104
+   },
+   {
+    "name": "30/ffn parameters",
+    "offset": 1520267264,
+    "bytes": 29768
+   },
+   {
+    "name": "31/q",
+    "offset": 1520300032,
+    "bytes": 5308416
+   },
+   {
+    "name": "31/k",
+    "offset": 1525608448,
+    "bytes": 15925248
+   },
+   {
+    "name": "31/v",
+    "offset": 1541533696,
+    "bytes": 7962624
+   },
+   {
+    "name": "31/beta",
+    "offset": 1549496320,
+    "bytes": 124416
+   },
+   {
+    "name": "31/alpha",
+    "offset": 1549623296,
+    "bytes": 41472
+   },
+   {
+    "name": "31/gate",
+    "offset": 1549668352,
+    "bytes": 2654208
+   },
+   {
+    "name": "31/recurrent state + conv",
+    "offset": 1552322560,
+    "bytes": 989184
+   },
+   {
+    "name": "31/o",
+    "offset": 1553313792,
+    "bytes": 2654208
+   },
+   {
+    "name": "31/attention parameters",
+    "offset": 1555968000,
+    "bytes": 289020
+   },
+   {
+    "name": "32/q",
+    "offset": 1556258816,
+    "bytes": 7077888
+   },
+   {
+    "name": "32/k",
+    "offset": 1563336704,
+    "bytes": 442368
+   },
+   {
+    "name": "32/v",
+    "offset": 1563779072,
+    "bytes": 442368
+   },
+   {
+    "name": "32/ik",
+    "offset": 1564221440,
+    "bytes": 221184
+   },
+   {
+    "name": "32/iq",
+    "offset": 1564442624,
+    "bytes": 884736
+   },
+   {
+    "name": "32/iw",
+    "offset": 1565327360,
+    "bytes": 6912
+   },
+   {
+    "name": "32/attention state",
+    "offset": 1565335552,
+    "bytes": 5242880
+   },
+   {
+    "name": "32/o",
+    "offset": 1570578432,
+    "bytes": 7077888
+   },
+   {
+    "name": "32/attention parameters",
+    "offset": 1577656320,
+    "bytes": 37948
+   },
+   {
+    "name": "32/router",
+    "offset": 1577697280,
+    "bytes": 884736
+   },
+   {
+    "name": "32/latent-in",
+    "offset": 1578582016,
+    "bytes": 1327104
+   },
+   {
+    "name": "32/shared-up",
+    "offset": 1579909120,
+    "bytes": 7077888
+   },
+   {
+    "name": "32/shared-down",
+    "offset": 1586987008,
+    "bytes": 7077888
+   },
+   {
+    "name": "32/latent-out",
+    "offset": 1594064896,
+    "bytes": 1327104
+   },
+   {
+    "name": "32/ffn parameters",
+    "offset": 1595392000,
+    "bytes": 29768
+   },
+   {
+    "name": "33/q",
+    "offset": 1595424768,
+    "bytes": 5308416
+   },
+   {
+    "name": "33/k",
+    "offset": 1600733184,
+    "bytes": 15925248
+   },
+   {
+    "name": "33/v",
+    "offset": 1616658432,
+    "bytes": 7962624
+   },
+   {
+    "name": "33/beta",
+    "offset": 1624621056,
+    "bytes": 124416
+   },
+   {
+    "name": "33/alpha",
+    "offset": 1624748032,
+    "bytes": 41472
+   },
+   {
+    "name": "33/gate",
+    "offset": 1624793088,
+    "bytes": 2654208
+   },
+   {
+    "name": "33/recurrent state + conv",
+    "offset": 1627447296,
+    "bytes": 989184
+   },
+   {
+    "name": "33/o",
+    "offset": 1628438528,
+    "bytes": 2654208
+   },
+   {
+    "name": "33/attention parameters",
+    "offset": 1631092736,
+    "bytes": 289020
+   },
+   {
+    "name": "33/router",
+    "offset": 1631383552,
+    "bytes": 884736
+   },
+   {
+    "name": "33/latent-in",
+    "offset": 1632268288,
+    "bytes": 1327104
+   },
+   {
+    "name": "33/shared-up",
+    "offset": 1633595392,
+    "bytes": 7077888
+   },
+   {
+    "name": "33/shared-down",
+    "offset": 1640673280,
+    "bytes": 7077888
+   },
+   {
+    "name": "33/latent-out",
+    "offset": 1647751168,
+    "bytes": 1327104
+   },
+   {
+    "name": "33/ffn parameters",
+    "offset": 1649078272,
+    "bytes": 29768
+   },
+   {
+    "name": "34/q",
+    "offset": 1649111040,
+    "bytes": 5308416
+   },
+   {
+    "name": "34/k",
+    "offset": 1654419456,
+    "bytes": 15925248
+   },
+   {
+    "name": "34/v",
+    "offset": 1670344704,
+    "bytes": 7962624
+   },
+   {
+    "name": "34/beta",
+    "offset": 1678307328,
+    "bytes": 124416
+   },
+   {
+    "name": "34/alpha",
+    "offset": 1678434304,
+    "bytes": 41472
+   },
+   {
+    "name": "34/gate",
+    "offset": 1678479360,
+    "bytes": 2654208
+   },
+   {
+    "name": "34/recurrent state + conv",
+    "offset": 1681133568,
+    "bytes": 989184
+   },
+   {
+    "name": "34/o",
+    "offset": 1682124800,
+    "bytes": 2654208
+   },
+   {
+    "name": "34/attention parameters",
+    "offset": 1684779008,
+    "bytes": 289020
+   },
+   {
+    "name": "34/router",
+    "offset": 1685069824,
+    "bytes": 884736
+   },
+   {
+    "name": "34/latent-in",
+    "offset": 1685954560,
+    "bytes": 1327104
+   },
+   {
+    "name": "34/shared-up",
+    "offset": 1687281664,
+    "bytes": 7077888
+   },
+   {
+    "name": "34/shared-down",
+    "offset": 1694359552,
+    "bytes": 7077888
+   },
+   {
+    "name": "34/latent-out",
+    "offset": 1701437440,
+    "bytes": 1327104
+   },
+   {
+    "name": "34/ffn parameters",
+    "offset": 1702764544,
+    "bytes": 29768
+   },
+   {
+    "name": "35/q",
+    "offset": 1702797312,
+    "bytes": 5308416
+   },
+   {
+    "name": "35/k",
+    "offset": 1708105728,
+    "bytes": 15925248
+   },
+   {
+    "name": "35/v",
+    "offset": 1724030976,
+    "bytes": 7962624
+   },
+   {
+    "name": "35/beta",
+    "offset": 1731993600,
+    "bytes": 124416
+   },
+   {
+    "name": "35/alpha",
+    "offset": 1732120576,
+    "bytes": 41472
+   },
+   {
+    "name": "35/gate",
+    "offset": 1732165632,
+    "bytes": 2654208
+   },
+   {
+    "name": "35/recurrent state + conv",
+    "offset": 1734819840,
+    "bytes": 989184
+   },
+   {
+    "name": "35/o",
+    "offset": 1735811072,
+    "bytes": 2654208
+   },
+   {
+    "name": "35/attention parameters",
+    "offset": 1738465280,
+    "bytes": 289020
+   },
+   {
+    "name": "36/q",
+    "offset": 1738756096,
+    "bytes": 7077888
+   },
+   {
+    "name": "36/k",
+    "offset": 1745833984,
+    "bytes": 442368
+   },
+   {
+    "name": "36/v",
+    "offset": 1746276352,
+    "bytes": 442368
+   },
+   {
+    "name": "36/ik",
+    "offset": 1746718720,
+    "bytes": 221184
+   },
+   {
+    "name": "36/iq",
+    "offset": 1746939904,
+    "bytes": 884736
+   },
+   {
+    "name": "36/iw",
+    "offset": 1747824640,
+    "bytes": 6912
+   },
+   {
+    "name": "36/attention state",
+    "offset": 1747832832,
+    "bytes": 5242880
+   },
+   {
+    "name": "36/o",
+    "offset": 1753075712,
+    "bytes": 7077888
+   },
+   {
+    "name": "36/attention parameters",
+    "offset": 1760153600,
+    "bytes": 37948
+   },
+   {
+    "name": "36/router",
+    "offset": 1760194560,
+    "bytes": 884736
+   },
+   {
+    "name": "36/latent-in",
+    "offset": 1761079296,
+    "bytes": 1327104
+   },
+   {
+    "name": "36/shared-up",
+    "offset": 1762406400,
+    "bytes": 7077888
+   },
+   {
+    "name": "36/shared-down",
+    "offset": 1769484288,
+    "bytes": 7077888
+   },
+   {
+    "name": "36/latent-out",
+    "offset": 1776562176,
+    "bytes": 1327104
+   },
+   {
+    "name": "36/ffn parameters",
+    "offset": 1777889280,
+    "bytes": 29768
+   },
+   {
+    "name": "37/q",
+    "offset": 1777922048,
+    "bytes": 5308416
+   },
+   {
+    "name": "37/k",
+    "offset": 1783230464,
+    "bytes": 15925248
+   },
+   {
+    "name": "37/v",
+    "offset": 1799155712,
+    "bytes": 7962624
+   },
+   {
+    "name": "37/beta",
+    "offset": 1807118336,
+    "bytes": 124416
+   },
+   {
+    "name": "37/alpha",
+    "offset": 1807245312,
+    "bytes": 41472
+   },
+   {
+    "name": "37/gate",
+    "offset": 1807290368,
+    "bytes": 2654208
+   },
+   {
+    "name": "37/recurrent state + conv",
+    "offset": 1809944576,
+    "bytes": 989184
+   },
+   {
+    "name": "37/o",
+    "offset": 1810935808,
+    "bytes": 2654208
+   },
+   {
+    "name": "37/attention parameters",
+    "offset": 1813590016,
+    "bytes": 289020
+   },
+   {
+    "name": "37/router",
+    "offset": 1813880832,
+    "bytes": 884736
+   },
+   {
+    "name": "37/latent-in",
+    "offset": 1814765568,
+    "bytes": 1327104
+   },
+   {
+    "name": "37/shared-up",
+    "offset": 1816092672,
+    "bytes": 7077888
+   },
+   {
+    "name": "37/shared-down",
+    "offset": 1823170560,
+    "bytes": 7077888
+   },
+   {
+    "name": "37/latent-out",
+    "offset": 1830248448,
+    "bytes": 1327104
+   },
+   {
+    "name": "37/ffn parameters",
+    "offset": 1831575552,
+    "bytes": 29768
+   },
+   {
+    "name": "38/q",
+    "offset": 1831608320,
+    "bytes": 5308416
+   },
+   {
+    "name": "38/k",
+    "offset": 1836916736,
+    "bytes": 15925248
+   },
+   {
+    "name": "38/v",
+    "offset": 1852841984,
+    "bytes": 7962624
+   },
+   {
+    "name": "38/beta",
+    "offset": 1860804608,
+    "bytes": 124416
+   },
+   {
+    "name": "38/alpha",
+    "offset": 1860931584,
+    "bytes": 41472
+   },
+   {
+    "name": "38/gate",
+    "offset": 1860976640,
+    "bytes": 2654208
+   },
+   {
+    "name": "38/recurrent state + conv",
+    "offset": 1863630848,
+    "bytes": 989184
+   },
+   {
+    "name": "38/o",
+    "offset": 1864622080,
+    "bytes": 2654208
+   },
+   {
+    "name": "38/attention parameters",
+    "offset": 1867276288,
+    "bytes": 289020
+   },
+   {
+    "name": "38/dense-up",
+    "offset": 1867567104,
+    "bytes": 21233664
+   },
+   {
+    "name": "38/dense-down",
+    "offset": 1888800768,
+    "bytes": 21233664
+   },
+   {
+    "name": "38/ffn parameters",
+    "offset": 1910034432,
+    "bytes": 12348
+   },
+   {
+    "name": "39/q",
+    "offset": 1910050816,
+    "bytes": 5308416
+   },
+   {
+    "name": "39/k",
+    "offset": 1915359232,
+    "bytes": 15925248
+   },
+   {
+    "name": "39/v",
+    "offset": 1931284480,
+    "bytes": 7962624
+   },
+   {
+    "name": "39/beta",
+    "offset": 1939247104,
+    "bytes": 124416
+   },
+   {
+    "name": "39/alpha",
+    "offset": 1939374080,
+    "bytes": 41472
+   },
+   {
+    "name": "39/gate",
+    "offset": 1939419136,
+    "bytes": 2654208
+   },
+   {
+    "name": "39/recurrent state + conv",
+    "offset": 1942073344,
+    "bytes": 989184
+   },
+   {
+    "name": "39/o",
+    "offset": 1943064576,
+    "bytes": 2654208
+   },
+   {
+    "name": "39/attention parameters",
+    "offset": 1945718784,
+    "bytes": 289020
+   },
+   {
+    "name": "39/dense-up",
+    "offset": 1946009600,
+    "bytes": 21233664
+   },
+   {
+    "name": "39/dense-down",
+    "offset": 1967243264,
+    "bytes": 21233664
+   },
+   {
+    "name": "39/ffn parameters",
+    "offset": 1988476928,
+    "bytes": 12348
+   },
+   {
+    "name": "40/output norm",
+    "offset": 1988493312,
+    "bytes": 12300
+   },
+   {
+    "name": "40/output",
+    "offset": 1988509696,
+    "bytes": 855638016
+   },
+   {
+    "name": "additional staging",
+    "offset": 2844147712,
+    "bytes": 33554432
+   },
+   {
+    "name": "bank 4",
+    "offset": 2877702144,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 7",
+    "offset": 3708174336,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 8",
+    "offset": 4538646528,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 10",
+    "offset": 5369118720,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 12",
+    "offset": 6199590912,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 15",
+    "offset": 7030063104,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 17",
+    "offset": 7860535296,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 18",
+    "offset": 8691007488,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 20",
+    "offset": 9521479680,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 22",
+    "offset": 10351951872,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 25",
+    "offset": 11182424064,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 27",
+    "offset": 12012896256,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 28",
+    "offset": 12843368448,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 30",
+    "offset": 13673840640,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 32",
+    "offset": 14504312832,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 36",
+    "offset": 15334785024,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 37",
+    "offset": 16165257216,
+    "bytes": 830472192
+   }
+  ]
+ },
+ "PS": {
+  "capacity": 8589934592,
+  "used": 7994347520,
+  "free": 595587072,
+  "allocations": [
+   {
+    "name": "OS and scratch",
+    "offset": 0,
+    "bytes": 2147483648
+   },
+   {
+    "name": "two 16 MiB staging buffers",
+    "offset": 2147483648,
+    "bytes": 33554432
+   },
+   {
+    "name": "one input row",
+    "offset": 2181038080,
+    "bytes": 4096
+   },
+   {
+    "name": "bank 5",
+    "offset": 2181042176,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 9",
+    "offset": 3011514368,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 14",
+    "offset": 3841986560,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 19",
+    "offset": 4672458752,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 24",
+    "offset": 5502930944,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 29",
+    "offset": 6333403136,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 34",
+    "offset": 7163875328,
+    "bytes": 830472192
+   }
+  ]
+ },
+ "SSD": {
+  "capacity": null,
+  "used": 4395630592,
+  "free": null,
+  "allocations": [
+   {
+    "name": "input embedding with 4 KiB stride",
+    "offset": 0,
+    "bytes": 1073741824
+   },
+   {
+    "name": "bank 3",
+    "offset": 1073741824,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 13",
+    "offset": 1904214016,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 23",
+    "offset": 2734686208,
+    "bytes": 830472192
+   },
+   {
+    "name": "bank 33",
+    "offset": 3565158400,
+    "bytes": 830472192
+   }
+  ]
+ }
+}

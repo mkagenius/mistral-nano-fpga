@@ -1,0 +1,102 @@
+{
+ "7": {
+  "fp32": {
+   "shared_expert_slots": 280,
+   "cosine": 1.0000000000000002,
+   "argmax": 13545,
+   "same_top_id": true
+  },
+  "activations": {
+   "shared_expert_slots": 273,
+   "cosine": 0.9600981067670774,
+   "argmax": 34133,
+   "same_top_id": false
+  },
+  "wide": {
+   "shared_expert_slots": 280,
+   "cosine": 0.9999985759249539,
+   "argmax": 13545,
+   "same_top_id": true
+  }
+ },
+ "8": {
+  "fp32": {
+   "shared_expert_slots": 280,
+   "cosine": 1.0,
+   "argmax": 220969,
+   "same_top_id": true
+  },
+  "activations": {
+   "shared_expert_slots": 237,
+   "cosine": 0.7636915520203135,
+   "argmax": 220969,
+   "same_top_id": true
+  },
+  "wide": {
+   "shared_expert_slots": 280,
+   "cosine": 0.9999997203158466,
+   "argmax": 220969,
+   "same_top_id": true
+  }
+ },
+ "9": {
+  "fp32": {
+   "shared_expert_slots": 280,
+   "cosine": 0.9999999999999998,
+   "argmax": 2324,
+   "same_top_id": true
+  },
+  "activations": {
+   "shared_expert_slots": 108,
+   "cosine": 0.331759877798171,
+   "argmax": 87525,
+   "same_top_id": false
+  },
+  "wide": {
+   "shared_expert_slots": 280,
+   "cosine": 0.9999997029321475,
+   "argmax": 2324,
+   "same_top_id": true
+  }
+ },
+ "10": {
+  "fp32": {
+   "shared_expert_slots": 280,
+   "cosine": 1.0,
+   "argmax": 149269,
+   "same_top_id": true
+  },
+  "activations": {
+   "shared_expert_slots": 274,
+   "cosine": 0.9632917597252662,
+   "argmax": 149269,
+   "same_top_id": true
+  },
+  "wide": {
+   "shared_expert_slots": 280,
+   "cosine": 0.9999994448940183,
+   "argmax": 149269,
+   "same_top_id": true
+  }
+ },
+ "11": {
+  "fp32": {
+   "shared_expert_slots": 280,
+   "cosine": 1.0,
+   "argmax": 215801,
+   "same_top_id": true
+  },
+  "activations": {
+   "shared_expert_slots": 276,
+   "cosine": 0.9785453446295628,
+   "argmax": 215801,
+   "same_top_id": true
+  },
+  "wide": {
+   "shared_expert_slots": 280,
+   "cosine": 0.9999996140035577,
+   "argmax": 215801,
+   "same_top_id": true
+  }
+ }
+}
