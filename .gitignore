@@ -6,3 +6,6 @@ numeric.json
 my-*.json
 my-*.csv
 /hardware/build/
+/experiment/build/
+/experiment/input/
+/experiment/rtl/grid.mem

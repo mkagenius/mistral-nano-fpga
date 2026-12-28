@@ -3,3 +3,6 @@ results/*.csv text eol=crlf
 docs/index.html linguist-generated
 results/*.json linguist-generated
 vendor/* linguist-vendored
+experiment/logs/* linguist-generated
+docs/*.pdf binary
+docs/*.zip binary

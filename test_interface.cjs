@@ -25,9 +25,33 @@ const document = {
   getElementById:id=>items[id]
 };
 const box=vm.createContext({document,Blob,URL:{createObjectURL:b=>{exportBlob=b;return 'download'},revokeObjectURL(){}},setTimeout:fn=>fn()});
+items.trialClock.value='200';
+items.trialDisk.value='500';
 vm.runInContext(script,box);
+assert.equal(items.left24.textContent,'436.3');
+assert.equal(items.left40.textContent,'617.5');
+const budgets=fs.readFileSync(__dirname+'/experiment/logs/budget.csv','utf8').trim().split(/\r?\n/).slice(1);
+assert.equal(budgets.length,25);
+for(const row of budgets){
+  const [ram,mhz,speed,,matrix,io,left]=row.split(',').map(Number);
+  items.trialClock.value=mhz;
+  items.trialDisk.value=speed||500;
+  items.trialClock.hooks.change();
+  for (const [key,value] of Object.entries({matrix,io,left})){
+    assert(Math.abs(+items[key+ram].textContent-value)<=0.0501,row);
+  }
+}
+items.trialDisk.value=100;
+items.trialDisk.hooks.change();
+assert.equal(items.io24.textContent,'648.8');
+assert.equal(items.io40.textContent,'0.0');
+for(const name of ['nano-fpga-experiment.zip','nano-fpga-feasibility.pdf']){
+  assert(html.includes('href="'+name+'"'));
+  assert(fs.statSync(__dirname+'/docs/'+name).size>100000);
+}
 const selectMix=id=>items.rows.hooks.click({target:{closest:()=>({dataset:{id}})},detail:1});
 function checkDefault(){
+  assert.equal(items.ssdLink.hidden,true);
   assert.equal(items.primaryValue.textContent,'27.10');
   assert.equal(items.rateUnit.textContent,'GiB required');
   assert.equal(items.metricValue.textContent,'25.03 GiB');
@@ -55,6 +79,7 @@ exportBlob.text().then(text=>{
 assert.equal(items.spare.textContent,'12.90 GiB free');
 items.board.hooks.click({target:buttons[0]});
 assert.equal(items.fit.textContent,'Over capacity');
+assert.equal(items.ssdLink.hidden,false);
 assert.equal(items.primaryValue.textContent,'27.10');
 assert.equal(items.spare.textContent,'3.10 GiB short');
 assert.equal(items.plot.style['--limit'],'37.5%');
@@ -156,4 +181,4 @@ for(const row of scenarios){
   assert.equal(out.cycles,r.cycles===''?null:+r.cycles);
 }
 assert.equal(scenarios.length,450);
-console.log('Controls, export and all 450 reference cases passed.');
+console.log('Controls, downloads, export, 25 time budgets and all 450 reference cases passed.');

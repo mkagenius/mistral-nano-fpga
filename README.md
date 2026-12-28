@@ -1,12 +1,31 @@
 # Mistral 5 Nano on an FPGA
 
-[**Try the memory simulator**](https://mkagenius.github.io/mistral-nano-fpga/) · [Hardware code and tests](hardware/) · [5-second demo](https://mkagenius.github.io/mistral-nano-fpga/mistral-5-nano-memory.mp4) · [Evidence](EVIDENCE.md) · [Research credits](#research-credits)
+[**Live simulator**](https://mkagenius.github.io/mistral-nano-fpga/) · [Feasibility report (PDF)](https://mkagenius.github.io/mistral-nano-fpga/nano-fpga-feasibility.pdf) · [Experiment and logs](experiment/) · [Download ZIP](https://mkagenius.github.io/mistral-nano-fpga/nano-fpga-experiment.zip) · [5-second demo](https://mkagenius.github.io/mistral-nano-fpga/mistral-5-nano-memory.mp4) · [Research credits](#research-credits)
 
-**Would a RAM upgrade let the Hummingbird+ board run Mistral 5 Nano Preview?** The paper describes an upgrade from 24 to 40 GB on the same board. Our proposed IQ2 layout needs **27.10 GiB** at 4,096 tokens, including state and a 2 GiB reserve. That answers the storage question. Running the model also requires a new accelerator.
+**Can the original 24 GiB Hummingbird+ memory layout handle Mistral 5 Nano Preview?** Our custom IQ2 mix needs **27.10 GiB** with 4,096 token positions and 2 GiB reserved. We simulated two ways to store it. The first uses the original memory capacities plus a file standing in for the board’s SSD. The second keeps all weights in RAM with the paper’s proposed 40 GiB expansion.
 
-We wrote three circuits in SystemVerilog, simulated them with Verilator and synthesized them separately with Yosys. **No trained Nano checkpoint has run on this design.** We have no board measurements for speed, power or output quality.
+**All 262,144 output scores were bit-identical across those two layouts in one full-size synthetic step.** We wrote an independent matrix engine and ran the rest on a host CPU. The paper demonstrated Qwen. We have yet to run a trained Nano checkpoint or deploy the design on a physical FPGA.
 
-## What changed when we wrote the circuits
+## What the SSD changes
+
+| Memory layout | What lives outside RAM | File reads per step | Simulated matrix cycles |
+|---|---|---:|---:|
+| [8 + 16 GiB](experiment/logs/layout.json) | Input embeddings and four layers’ routed experts | 41 reads, 64,884,736 bytes | 86,779,884 |
+| [8 + 32 GiB](experiment/logs/resident.json) | All weights fit in RAM | 0 | 76,495,728 |
+
+The 24 GiB plan reads just the selected experts from those four layers. We also ran [three consecutive steps](experiment/logs/sequence.json) on this layout, carrying the state forward and feeding each chosen token into the next step. All **786,432 scores**, recurrent states and routing choices matched the CPU reference at the same precision. These tests check arithmetic and data movement. They say nothing about answer quality.
+
+The [SystemVerilog engine](experiment/rtl/nano_link.sv) uses 128 multipliers with 16-bit activations. Verilator simulated 989 matrix products per step. A host CPU handled the remaining work, including recurrent state, attention and routing. [Yosys mapped the matrix subsystem](experiment/logs/wide.json) to **141 of the XCZU3EG’s 360 DSP units**. That leaves an open engineering question about the rest of the system, including the DDR controllers, DMA, Arm software, routing and timing. Extra RAM alone cannot run Nano on the authors’ Qwen implementation.
+
+[Try the one-second budget](https://mkagenius.github.io/mistral-nano-fpga/#experiment) · [Check the arithmetic](EVIDENCE.md#two-memory-layouts) · [Compare output hashes](experiment/logs/output-digests.json) · [Rebuild the experiment](experiment/README.md#rebuild)
+
+Check the archived runs with Python 3.10 or later. This checks existing logs without downloading a model.
+
+```sh
+python3 experiment/verify.py
+```
+
+## Earlier circuit tests
 
 We withdrew the **4.91 tokens/s** estimate for this design. Our original event model allowed 29,112 cycles per recurrent layer for both the state update and convolution. Reusing one 16-column engine takes **98,976 cycles** for the state arithmetic alone, even with no stalls. That is 1,031 cycles × 4 tiles × 24 heads. The 3.40× gap applies to that operation. Dividing the original token rate by it would give a misleading answer.
 
@@ -16,7 +35,7 @@ We withdrew the **4.91 tokens/s** estimate for this design. Our original event m
 | [Recurrent state tile](hardware/rtl/gdp_tile.sv) | All 3,145,728 state values and 24,576 readouts matched a fixed-point reference over 16 synthetic steps. | 16 |
 | [Top-k selector](hardware/rtl/sparse_topk.sv) | 131,712 indices matched a stable sort of precomputed scores across the attention and expert modes. | 0 |
 
-The separate reports add up to 282 DSP units. The XCZU3EG has 360. The sum excludes other operations, data movement and integration. Only a complete design that passes placement, routing and timing checks can establish physical fit. [Read the circuit assumptions](hardware/README.md) · [Replay transcript](hardware/results/replay.txt) · [Mapping reports and warnings](hardware/results/)
+The separate reports add up to 282 DSP units. These are earlier, independent circuits. The 141-DSP design above uses a different matrix engine and delegates the other two operations to the CPU. The XCZU3EG has 360. The sum excludes other operations, data movement and integration. Only a complete design that passes placement, routing and timing checks can establish physical fit. [Read the circuit assumptions](hardware/README.md) · [Replay transcript](hardware/results/replay.txt) · [Mapping reports and warnings](hardware/results/)
 
 ## How this compares with Hummingbird+
 
@@ -24,8 +43,8 @@ The separate reports add up to 282 DSP units. The XCZU3EG has 360. The sum exclu
 
 | Scenario | Published evidence | What the simulator does |
 |---|---|---|
-| 24 GiB | Section 3.1 and Figure 8 show 8 GB onboard DDR4 and a 16 GB DDR4 SO-DIMM. | Models the prototype’s 8 + 16 GiB. At 4,096 tokens, IQ2 exceeds capacity even with no OS reserve. |
-| 40 GiB | Section 7 describes installing a 32 GB SO-DIMM on the same board. | Models the 8 + 32 GiB expansion. IQ2 fits in RAM. Whether the FPGA has enough logic is unknown. |
+| 24 GiB | Section 3.1 and Figure 8 show 8 GB onboard DDR4 and a 16 GB DDR4 SO-DIMM. | Models the prototype’s 8 + 16 GiB. At 4,096 positions, IQ2 exceeds RAM capacity even with no reserve. The SSD experiment fetches some weights on demand. |
+| 40 GiB | Section 7 describes installing a 32 GB SO-DIMM on the same board. | Models the 8 + 32 GiB expansion. IQ2 fits in RAM. The expansion still needs DDR controller and module validation. |
 | 64 GiB | This exceeds the published board range. | Proposes 32 + 32 GiB on a redesigned board. Memory support and layout require engineering validation. |
 
 The presets interpret nominal DRAM sizes in GB as GiB. The paper reports a combined peak of **34 GB/s**, clocks of 266 and 532 MHz and a bare-metal Qwen implementation (§§3.1–3.2, 6.2). Our original baseline assumes 24.528 GB/s on the two smaller boards, a 250 MHz core, 256 MACs and 256 unpacked weights per cycle, 70% bus efficiency and a 2 GiB reserve. Select **Hardware settings → Peak bandwidth → 34 GB/s (paper)** to change the memory rate while keeping the other assumptions fixed. The [worked comparison](EVIDENCE.md#using-the-bandwidth-from-the-paper) also tests a zero reserve.
@@ -56,6 +75,8 @@ Open [the built page](docs/index.html) locally to experiment without any network
 
 
 ## Memory required by each mix
+
+The table and main chart keep every weight in RAM. These are custom combinations of formats. A GGUF with a similar name can have a different size. For instance, the [file inventory](experiment/logs/summary.json) lists UD-IQ3_XXS at 41,400,149,536 bytes. Adding a 2 GiB reserve gives 40.56 GiB before state, exceeding the 40 GiB preset.
 
 Try IQ2_XXS with an 8-bit output head on 40 GiB. Compare with the 4-bit output head. The standard IQ2 case reads 454 MB of selected expert matrices but 856 MB in the output projection alone. Moving that projection to 4-bit saves about 403 MB per step. The corresponding input embedding table also shrinks, though only one row is read. Test the effect on answer quality with real weights before committing to this change.
 
@@ -125,9 +146,9 @@ node test_interface.cjs
 
 ## Publishing the simulator
 
-Run `python3 build.py` after editing the interface or the event model. Commit both the sources and `docs/index.html`. GitHub Pages serves the `/docs` directory of `main`. The built file is self-contained and the site makes no requests to inference services.
+Run `python3 build.py` after editing the interface or the event model. Commit both the sources and `docs/index.html`. GitHub Pages serves the `/docs` directory of `main`. The build embeds the [experiment summary](experiment/logs/summary.json) alongside the simulator. It checks the output digests before rendering. Both calculators work offline. Keep the PDF and ZIP beside the HTML for local downloads.
 
-## What actually runs
+## What the original CPU simulator runs
 
 1. The numerical program creates deterministic, legal packed blocks for every active matrix at its full dimensions. It uses the published 72-sublayer order. All 32 recurrent attention blocks, 8 sparse blocks, 4 dense feed-forward layers and 28 MoE layers execute. There are 40 attention blocks in all.
 2. Each MoE evaluates sigmoid routing for 512 candidates, applies a synthetic selection bias, takes ten distinct experts, normalizes the chosen scores and runs the selected 768 → 4,096 → 768 branches. It adds one shared branch through the uncompressed hidden dimension. It uses three residual streams, a 3,072-wide hidden state and the full 262,144-logit output. All 14,336 routed experts must fit even though only 280 are read.

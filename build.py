@@ -7,6 +7,16 @@ from simulate import workload,inventory,BOARDS,CLOCK,LAUNCH,PHASES
 
 def generate():
     data={'boards':BOARDS,'clock':CLOCK,'launch':LAUNCH,'phases':PHASES,'sets':{}}
+    logs=HERE/'experiment'/'logs'
+    study=json.loads((logs/'summary.json').read_text())
+    digests=json.loads((logs/'output-digests.json').read_text())
+    if digests['wide'] != digests['resident-wide']:
+        raise ValueError('The two memory placements have different output scores')
+    data['experiment']={
+        'staged':study['runs']['wide']['cycles'],
+        'resident':study['runs']['resident-wide']['cycles'],
+        'bytes':study['storage']['staged_step_bytes']
+    }
     for mix in MIXES:
         data['sets'][mix]={}
         for ctx in (363,1024,4096,16384,32768,131072,524288):
