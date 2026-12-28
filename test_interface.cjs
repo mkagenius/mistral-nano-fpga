@@ -49,6 +49,11 @@ for(const name of ['nano-fpga-experiment.zip','nano-fpga-feasibility.pdf']){
   assert(html.includes('href="'+name+'"'));
   assert(fs.statSync(__dirname+'/docs/'+name).size>100000);
 }
+assert(html.includes('controls muted playsinline preload="none"'));
+for(const file of ['nano-fpga-3d-poster.jpg','mistral-5-nano-fpga-3d.mp4','mistral-5-nano-fpga-3d-5s.mp4']){
+  assert(html.includes('="'+file+'"'));
+  assert(fs.statSync(__dirname+'/docs/'+file).size>10000);
+}
 const selectMix=id=>items.rows.hooks.click({target:{closest:()=>({dataset:{id}})},detail:1});
 function checkDefault(){
   assert.equal(items.ssdLink.hidden,true);

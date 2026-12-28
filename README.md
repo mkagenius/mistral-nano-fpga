@@ -1,10 +1,16 @@
 # Mistral 5 Nano on an FPGA
 
-[**Live simulator**](https://mkagenius.github.io/mistral-nano-fpga/) · [Feasibility report (PDF)](https://mkagenius.github.io/mistral-nano-fpga/nano-fpga-feasibility.pdf) · [Experiment and logs](experiment/) · [Download ZIP](https://mkagenius.github.io/mistral-nano-fpga/nano-fpga-experiment.zip) · [5-second demo](https://mkagenius.github.io/mistral-nano-fpga/mistral-5-nano-memory.mp4) · [Research credits](#research-credits)
+[**Live simulator**](https://mkagenius.github.io/mistral-nano-fpga/) · [Feasibility report (PDF)](https://mkagenius.github.io/mistral-nano-fpga/nano-fpga-feasibility.pdf) · [Experiment and logs](experiment/) · [Download ZIP](https://mkagenius.github.io/mistral-nano-fpga/nano-fpga-experiment.zip) · [Original simulator demo](https://mkagenius.github.io/mistral-nano-fpga/mistral-5-nano-memory.mp4) · [Research credits](#research-credits)
 
 **Can the original 24 GiB Hummingbird+ memory layout handle Mistral 5 Nano Preview?** Our custom IQ2 mix needs **27.10 GiB** with 4,096 token positions and 2 GiB reserved. We simulated two ways to store it. The first uses the original memory capacities plus a file standing in for the board’s SSD. The second keeps all weights in RAM with the paper’s proposed 40 GiB expansion.
 
 **All 262,144 output scores were bit-identical across those two layouts in one full-size synthetic step.** We wrote an independent matrix engine and ran the rest on a host CPU. The paper demonstrated Qwen. We have yet to run a trained Nano checkpoint or deploy the design on a physical FPGA.
+
+[**Watch the 3D replay**](https://mkagenius.github.io/mistral-nano-fpga/#experiment) · [16.5-second MP4](https://mkagenius.github.io/mistral-nano-fpga/mistral-5-nano-fpga-3d.mp4) · [Five-second cut](https://mkagenius.github.io/mistral-nano-fpga/mistral-5-nano-fpga-3d-5s.mp4) · [Animation code and credits](animation/)
+
+<a href="https://mkagenius.github.io/mistral-nano-fpga/#experiment"><img width="290" src="docs/nano-fpga-3d-poster.jpg" alt="Watch the 3D illustration of the Hummingbird+ board with a 16 GiB memory module, 8 GiB onboard and an SSD."></a>
+
+The animation follows the simulated matrix operations and file reads. We modeled the board from Figure 8 of [Hummingbird+ by Jindong Li and colleagues](https://doi.org/10.1145/3748173.3779189), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The pulses show the order of transfers at an illustrative speed.
 
 ## What the SSD changes
 

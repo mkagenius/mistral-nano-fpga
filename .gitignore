@@ -9,3 +9,11 @@ my-*.csv
 /experiment/build/
 /experiment/input/
 /experiment/rtl/grid.mem
+/animation/node_modules/
+/animation/frames/
+/animation/fonts/
+/animation/output/
+/animation/preview/
+/animation/tex*.rgba
+/animation/render
+/animation/camera.txt
