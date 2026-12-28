@@ -1,0 +1,3 @@
+pyosys==0.72
+verilator==5.54.0
+numpy==2.3.5
