@@ -1,5 +1,7 @@
 # Could Mistral 5 Nano run on the Hummingbird+ board?
 
+For the newer 24 GiB SSD and 40 GiB RAM comparison, see the [processor-assisted experiment](../experiment/) and [feasibility report](../docs/nano-fpga-feasibility.pdf). The 141-DSP matrix engine replaces the earlier dot product and moves recurrence and selection to the CPU.
+
 **Three isolated hardware blocks passed simulation. A complete accelerator is still unproven.** This directory contains SystemVerilog source, C++ tests, Yosys resource reports and a comparison with the [memory simulator](https://mkagenius.github.io/mistral-nano-fpga/). It contains no model weights or FPGA bitstream. The designs are independent of the Hummingbird+ authors.
 
 ## What changed after writing the hardware
