@@ -1,0 +1,65 @@
+{
+  "source": "https://github.com/mkagenius/mistral-nano-fpga/tree/02632ff3c9dc3eec23880f529d1bc9e25d749ce3",
+  "clock_assumption_hz": 250000000,
+  "gdp_layers": 32,
+  "repeated_event": {
+    "name": "recurrent state + conv",
+    "cat": "GDP",
+    "ph": "X",
+    "pid": 1,
+    "tid": 1,
+    "ts": 1884.892,
+    "dur": 116.448,
+    "args": {
+      "layer": 0,
+      "bytes": 1978368,
+      "macs": 1443840,
+      "tiles": 45,
+      "cycles": 29112,
+      "ps_bytes": 774312,
+      "pl_bytes": 1204056
+    }
+  },
+  "cases": [
+    {
+      "mix": "iq1",
+      "board": 24,
+      "context": 4096,
+      "reserve_gib": 2.0,
+      "required_bytes": 23462887996,
+      "weights_bytes": 21241807420,
+      "spare_bytes": 2306915780,
+      "fit": true
+    },
+    {
+      "mix": "iq2",
+      "board": 24,
+      "context": 4096,
+      "reserve_gib": 2.0,
+      "required_bytes": 29100032572,
+      "weights_bytes": 26878951996,
+      "spare_bytes": -3330228796,
+      "fit": false
+    },
+    {
+      "mix": "iq2",
+      "board": 40,
+      "context": 4096,
+      "reserve_gib": 2.0,
+      "required_bytes": 29100032572,
+      "weights_bytes": 26878951996,
+      "spare_bytes": 13849640388,
+      "fit": true
+    },
+    {
+      "mix": "iq3",
+      "board": 40,
+      "context": 4096,
+      "reserve_gib": 2.0,
+      "required_bytes": 40374321724,
+      "weights_bytes": 38153241148,
+      "spare_bytes": 2575351236,
+      "fit": true
+    }
+  ]
+}
