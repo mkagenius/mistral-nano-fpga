@@ -1,0 +1,108 @@
+{
+   "creator": "Yosys 0.72 (git sha1 fef57373c, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\iq2_dot256": {
+         "num_wires":         882,
+         "num_wire_bits":     5146,
+         "num_pub_wires":     26,
+         "num_pub_wire_bits": 4146,
+         "num_ports":         9,
+         "num_port_bits":     3657,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         637,
+         "num_submodules":       8,
+         "num_cells_by_type": {
+            "CARRY4": 68,
+            "DSP48E2": 2,
+            "FDRE": 284,
+            "FDSE": 1,
+            "INV": 11,
+            "LUT2": 243,
+            "LUT3": 10,
+            "LUT4": 1,
+            "LUT5": 1,
+            "SRL16E": 16,
+            "iq2_dot32": 8
+         }
+      },
+      "\\iq2_dot32": {
+         "num_wires":         2716,
+         "num_wire_bits":     6542,
+         "num_pub_wires":     70,
+         "num_pub_wire_bits": 2345,
+         "num_ports":         4,
+         "num_port_bits":     479,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2490,
+         "num_submodules":       4,
+         "num_cells_by_type": {
+            "CARRY4": 170,
+            "DSP48E2": 33,
+            "FDRE": 1668,
+            "LUT2": 615,
+            "SRL16E": 4,
+            "iq2_octet": 4
+         }
+      },
+      "\\iq2_octet": {
+         "num_wires":         221,
+         "num_wire_bits":     453,
+         "num_pub_wires":     13,
+         "num_pub_wire_bits": 136,
+         "num_ports":         4,
+         "num_port_bits":     72,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         239,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "CARRY4": 8,
+            "FDRE": 48,
+            "FDSE": 8,
+            "INV": 7,
+            "LUT2": 26,
+            "LUT3": 10,
+            "LUT4": 5,
+            "LUT5": 12,
+            "LUT6": 80,
+            "MUXF7": 27,
+            "MUXF8": 8
+         }
+      }
+   },
+      "design": {
+         "num_wires":         29682,
+         "num_wire_bits":     71978,
+         "num_pub_wires":     1002,
+         "num_pub_wire_bits": 27258,
+         "num_ports":         169,
+         "num_port_bits":     9793,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         28205,
+         "num_submodules":       8,
+         "num_cells_by_type": {
+            "CARRY4": 1684,
+            "DSP48E2": 266,
+            "FDRE": 15164,
+            "FDSE": 257,
+            "INV": 235,
+            "LUT2": 5995,
+            "LUT3": 330,
+            "LUT4": 161,
+            "LUT5": 385,
+            "LUT6": 2560,
+            "MUXF7": 864,
+            "MUXF8": 256,
+            "SRL16E": 48,
+            "iq2_dot32": 8
+         }
+      }
+}

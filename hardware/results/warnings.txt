@@ -1,0 +1,33 @@
+iq2_dot256
+ABC: Warning: The network is combinational.
+Found and reported 0 problems.
+Warning: Replacing memory \a with list of registers. See rtl/iq2_dot256.sv:69
+Warning: Replacing memory \b with list of registers. See rtl/iq2_dot256.sv:70
+Warning: Replacing memory \d with list of registers. See rtl/iq2_dot256.sv:67
+Warning: Replacing memory \p with list of registers. See rtl/iq2_dot256.sv:37
+Warning: Replacing memory \s16 with list of registers. See rtl/iq2_dot256.sv:41
+Warning: Replacing memory \s2 with list of registers. See rtl/iq2_dot256.sv:38
+Warning: Replacing memory \s4 with list of registers. See rtl/iq2_dot256.sv:39
+Warning: Replacing memory \s8 with list of registers. See rtl/iq2_dot256.sv:40
+Warning: Replacing memory \scale with list of registers. See rtl/iq2_dot256.sv:35
+gdp_tile
+ABC: Warning: The network is combinational.
+Found and reported 0 problems.
+sparse_topk
+ABC: Warning: The network is combinational.
+Found and reported 0 problems.
+Warning: Resizing cell port sparse_topk.scores.0.0.ADDRARDADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.ADDRBWRADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DINADIN from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DINPADINP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTADOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTBDOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTPADOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.0.DOUTPBDOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.ADDRARDADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.ADDRBWRADDR from 16 bits to 15 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DINADIN from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTADOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTBDOUT from 64 bits to 32 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTPADOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port sparse_topk.scores.0.1.DOUTPBDOUTP from 8 bits to 4 bits.

@@ -1,0 +1,82 @@
+{
+   "creator": "Yosys 0.72 (git sha1 fef57373c, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\gdp_lane": {
+         "num_wires":         477,
+         "num_wire_bits":     998,
+         "num_pub_wires":     14,
+         "num_pub_wire_bits": 260,
+         "num_ports":         9,
+         "num_port_bits":     92,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         352,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "CARRY4": 36,
+            "DSP48E2": 1,
+            "FDRE": 56,
+            "LUT2": 95,
+            "LUT3": 32,
+            "LUT4": 12,
+            "LUT5": 65,
+            "LUT6": 39,
+            "RAM128X1S": 16
+         }
+      },
+      "\\gdp_tile": {
+         "num_wires":         477,
+         "num_wire_bits":     2631,
+         "num_pub_wires":     18,
+         "num_pub_wire_bits": 1689,
+         "num_ports":         15,
+         "num_port_bits":     1677,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         476,
+         "num_submodules":       16,
+         "num_cells_by_type": {
+            "CARRY4": 2,
+            "FDRE": 19,
+            "INV": 1,
+            "LUT2": 13,
+            "LUT3": 35,
+            "LUT4": 39,
+            "LUT5": 327,
+            "LUT6": 20,
+            "RAM64M8": 20,
+            "gdp_lane": 16
+         }
+      }
+   },
+      "design": {
+         "num_wires":         8109,
+         "num_wire_bits":     18599,
+         "num_pub_wires":     242,
+         "num_pub_wire_bits": 5849,
+         "num_ports":         159,
+         "num_port_bits":     3149,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         6108,
+         "num_submodules":       16,
+         "num_cells_by_type": {
+            "CARRY4": 578,
+            "DSP48E2": 16,
+            "FDRE": 915,
+            "INV": 1,
+            "LUT2": 1533,
+            "LUT3": 547,
+            "LUT4": 231,
+            "LUT5": 1367,
+            "LUT6": 644,
+            "RAM128X1S": 256,
+            "RAM64M8": 20,
+            "gdp_lane": 16
+         }
+      }
+}

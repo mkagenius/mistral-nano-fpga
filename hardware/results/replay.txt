@@ -1,0 +1,33 @@
+Python 3.12.16
+c++ (Debian 14.2.0-19) 14.2.0
+Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+PASS 4 video cases and 32 recurrent events at 29,112 cycles in the Python simulator.
+PASS IQ2_XXS: 4096 finite 256-term dots exactly match GGML scalar decode + FP64 dot.
+PASS all 32768 grid/sign index combinations exercised, 2 non-finite scales flagged, 10 in-flight blocks flushed. 610 idle inputs including drain.
+PASS GDP tile: 3 directed heads, 413 clipping events, reset during work.
+PASS 16 consecutive synthetic steps x 24 heads x 128 x 64, 3 ordered updates per step.
+PASS 3145728 state and 24576 readout values exactly match fixed-point reference, 4215 input stalls.
+Random test: 0 clips, relative L2 vs FP64 recurrence on same quantized inputs 0.00281885.
+1031 cycles/tile excluding stalls. Four tiles per head.
+PASS selection: 64 x top 2048 of 4096, 64 x top 10 of 512. 131712 indices match stable sort, including ties and int16 extremes.
+PASS iq2_dot256 synthesized and Yosys check -assert completed
+PASS gdp_tile synthesized and Yosys check -assert completed
+PASS sparse_topk synthesized and Yosys check -assert completed
+Independent Yosys synth_xilinx xcup mappings, no placement, routing or timing.
+Module            DSP48E2   LUTs      FF  BRAM36   RAM128X1S   RAM64M8  SRL16E
+iq2_dot256          266    9431   15421      0           0         0      48
+gdp_tile             16    4322     915      0         256        20       0
+sparse_topk           0     149      77      2           0         0       0
+Sum of blocks       282   13902   16413      2         256        20      48
+LUT figure is only the sum of LUT1 to LUT6 primitives. It excludes LUT RAM and shift registers.
+DSP primitives in these blocks: 282 of 360 on ZU3EG. Integration costs are unknown.
+
+GDP state core per layer, one 16-column engine, no stalls: 1031 x 4 x 24 = 98,976 cycles.
+Simulator state + convolution allowance: 29,112 cycles. Ratio for this design: 3.40x.
+Selector, from first input through done, no stalls: 19N+19 cycles, or 77843 and 9747
+
+Simulator values for the video (separate from the RTL). 4,096 context positions, 2 GiB reserve.
+iq1  24 GiB: 21.85 GiB required, +2.15 GiB left.
+iq2  24 GiB: 27.10 GiB required, -3.10 GiB left.
+iq2  40 GiB: 27.10 GiB required, +12.90 GiB left.
+iq3  40 GiB: 37.60 GiB required, +2.40 GiB left.

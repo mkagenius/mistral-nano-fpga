@@ -1,0 +1,56 @@
+{
+   "creator": "Yosys 0.72 (git sha1 fef57373c, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\sparse_topk": {
+         "num_wires":         320,
+         "num_wire_bits":     859,
+         "num_pub_wires":     19,
+         "num_pub_wire_bits": 140,
+         "num_ports":         9,
+         "num_port_bits":     35,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         274,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "CARRY4": 21,
+            "FDRE": 75,
+            "FDSE": 2,
+            "INV": 25,
+            "LUT2": 53,
+            "LUT3": 16,
+            "LUT4": 30,
+            "LUT5": 30,
+            "LUT6": 20,
+            "RAMB36E2": 2
+         }
+      }
+   },
+      "design": {
+         "num_wires":         320,
+         "num_wire_bits":     859,
+         "num_pub_wires":     19,
+         "num_pub_wire_bits": 140,
+         "num_ports":         9,
+         "num_port_bits":     35,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         274,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "CARRY4": 21,
+            "FDRE": 75,
+            "FDSE": 2,
+            "INV": 25,
+            "LUT2": 53,
+            "LUT3": 16,
+            "LUT4": 30,
+            "LUT5": 30,
+            "LUT6": 20,
+            "RAMB36E2": 2
+         }
+      }
+}
